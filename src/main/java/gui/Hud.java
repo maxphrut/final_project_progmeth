@@ -78,7 +78,7 @@ public class Hud extends VBox {
     private final HBox stagePips = new HBox(3);
     private final Label hint = text("\u25B6 CLICK A POKEMON", 11, SOFT);
     private final Button evolve = new Button("EVOLVE");
-    /** One button per form when the line splits (Mega X / Mega Y, the eight Eevee forms). */
+    /** One button per form when the line splits (Mega X / Mega Y, Ash / Mega Greninja). */
     private final TilePane evolveChoices = new TilePane(4, 4);
     private String choicesFor;
     private IntConsumer onEvolveOption = i -> { };
@@ -407,7 +407,7 @@ public class Hud extends VBox {
         if (!key.equals(choicesFor)) {
             choicesFor = key;
             evolveChoices.getChildren().clear();
-            // Two forms: picture + name + cost side by side. Many forms (Eevee): a 4 x 2 grid of
+            // Two forms: picture + name + cost side by side. Many forms: a 4 x 2 grid of
             // pictures with the cost under each, so the panel still fits; the name is in the tooltip.
             evolveChoices.setPrefColumns(many ? 4 : 2);
             for (int i = 0; i < options.size(); i++) {

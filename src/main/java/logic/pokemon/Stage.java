@@ -14,7 +14,7 @@ package logic.pokemon;
 public record Stage(String name, String move, int damage, double range, double cooldown, int evolveCost,
                     double heightM) {
 
-    /** Smallest drawn size, in tiles (a 0.3 m Pokemon like Pichu). */
+    /** Smallest drawn size, in tiles (a 0.3 m Pokemon like Caterpie). */
     public static final double MIN_SCALE = 0.75;
     /** Largest drawn size, in tiles (a giant like Gigantamax Snorlax is capped here). */
     public static final double MAX_SCALE = 2.0;

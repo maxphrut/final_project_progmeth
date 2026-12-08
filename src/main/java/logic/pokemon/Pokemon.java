@@ -35,8 +35,8 @@ public abstract class Pokemon extends Entity implements Evolvable {
     /** Forms to choose from after the last stage (e.g. Mega Charizard X or Y); empty if none. */
     private final List<Stage> branches;
     /**
-     * The form each branch evolves into next, by branch name (Gardevoir -> Mega Gardevoir,
-     * Gallade -> Mega Gallade; both Mega Charizards -> Gigantamax Charizard). Empty if none.
+     * The form each branch evolves into next, by branch name (both Mega Charizards ->
+     * Gigantamax Charizard). Empty if none.
      */
     private final java.util.Map<String, Stage> afterBranch;
     /** The form reached after the branch, or null while still at the branch (or before it). */
@@ -71,7 +71,7 @@ public abstract class Pokemon extends Entity implements Evolvable {
 
     /**
      * A line that evolves through stages and then splits: after the last stage the player picks
-     * one of branches (two Mega forms, or the eight Eevee evolutions).
+     * one of branches (Mega X or Mega Y, Ash or Mega Greninja).
      */
     protected Pokemon(double x, double y, List<Stage> stages, List<Stage> branches) {
         this(x, y, stages, branches, java.util.Map.of());
@@ -86,8 +86,8 @@ public abstract class Pokemon extends Entity implements Evolvable {
     }
 
     /**
-     * A line whose branches each evolve once more into their own form, e.g. Ralts: Gardevoir
-     * then Mega Gardevoir, or Gallade then Mega Gallade.
+     * A line whose branches each evolve once more into their own form (each branch name maps to
+     * the form after it).
      *
      * @param afterBranch the next form for each branch, keyed by the branch's name
      */
@@ -399,7 +399,7 @@ public abstract class Pokemon extends Entity implements Evolvable {
         return "";
     }
 
-    /** The form a branch evolves into next (Mega Gardevoir after Gardevoir), or null. */
+    /** The form a branch evolves into next (Gigantamax Charizard after a Mega Charizard), or null. */
     public Stage getAfterBranch(String branchName) {
         return afterBranch.get(branchName);
     }

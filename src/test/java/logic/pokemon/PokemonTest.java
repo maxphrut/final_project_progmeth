@@ -1,7 +1,6 @@
 package logic.pokemon;
 
 import effect.AttackEffect;
-import effect.BoltEffect;
 import effect.DamageText;
 import effect.FlameEffect;
 import effect.MoveNameText;

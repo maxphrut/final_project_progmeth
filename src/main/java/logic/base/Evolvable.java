@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Something the player can pay to evolve into a stronger form. Most evolve one way; some lines
- * split (Charizard into Mega X or Mega Y, Eevee into eight forms), so the options are a list.
+ * split (Charizard into Mega X or Mega Y, Greninja into Ash or Mega), so the options are a list.
  * The HUD's Evolve buttons work with any Evolvable without knowing what it is.
  */
 public interface Evolvable {

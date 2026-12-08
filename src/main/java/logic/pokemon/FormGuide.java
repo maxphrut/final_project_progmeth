@@ -17,7 +17,7 @@ import java.util.Map;
  */
 public final class FormGuide {
 
-    /** Branches per line when a line splits into many forms (Eevee), to keep the guide short. */
+    /** Branches per line when a line splits into many forms, to keep the guide short. */
     private static final int BRANCHES_PER_LINE = 2;
 
     private static Map<String, String> notes;
@@ -69,7 +69,7 @@ public final class FormGuide {
                 if (shared != null) { // G-Max Charizard: reached from either Mega
                     lines.add("Lv" + (level + 1) + " from any of them: " + formText(shared, ""));
                 }
-            } else { // many choices (Eevee): two short ones per line
+            } else { // many choices: two short ones per line
                 lines.add("Lv" + level + " choose one of " + branches.size() + ":");
                 for (int i = 0; i < branches.size(); i += BRANCHES_PER_LINE) {
                     StringBuilder row = new StringBuilder("  ");

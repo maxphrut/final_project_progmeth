@@ -61,10 +61,8 @@ class EffectTest {
         List<AttackEffect> all = List.of(
                 new SlashEffect(0, 0, "#ff7043", 3, 22, false),
                 new ProjectileEffect(0, 0, 10, 10, "#29b6f6", 10, ProjectileEffect.Style.SHURIKEN),
-                new BoltEffect(0, 0, 10, 10, "#fdd835", 1),
                 new BeamEffect(0, 0, 10, 10, "#1e88e5", 6),
                 new FlameEffect(0, 0, 10, 10, 1),
-                new VineEffect(0, 0, 10, 10, "#43a047", 4),
                 new WaveEffect(0, 0, "#42a5f5", 26, 0),
                 new PopEffect(0, 0, "#e53935"),
                 new EvolveEffect(0, 0),
