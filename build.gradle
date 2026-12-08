@@ -1,0 +1,57 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'pokemontd'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+// JavaFX ships separate jars per operating system, so pick the one for this machine.
+def fxVersion = '21.0.6'
+def osName = System.getProperty('os.name').toLowerCase()
+def fxPlatform = osName.contains('win') ? 'win' : (osName.contains('mac') ? 'mac' : 'linux')
+
+dependencies {
+    ['base', 'graphics', 'controls', 'media'].each { module ->
+        implementation "org.openjfx:javafx-${module}:${fxVersion}:${fxPlatform}"
+    }
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+application {
+    mainClass = 'application.Launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+}
+
+// One runnable jar with JavaFX and every image/sound inside it,
+// so it runs when copied alone into a new folder (scoring sheet: jar 5 pts).
+jar {
+    manifest {
+        attributes 'Main-Class': 'application.Launcher'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
+}
