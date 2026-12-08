@@ -1,0 +1,10 @@
+application
+effect
+gui
+logic.ball
+logic.base
+logic.boss
+logic.game
+logic.pokemon
+logic.ultimate
+sharedobject
