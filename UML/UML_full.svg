@@ -41,8 +41,8 @@
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_logic.game</title>
-<path fill="none" stroke="#90a4ae" stroke-dasharray="5,2" d="M3399,-550C3399,-550 6233,-550 6233,-550 6239,-550 6245,-556 6245,-562 6245,-562 6245,-2604.5 6245,-2604.5 6245,-2610.5 6239,-2616.5 6233,-2616.5 6233,-2616.5 3399,-2616.5 3399,-2616.5 3393,-2616.5 3387,-2610.5 3387,-2604.5 3387,-2604.5 3387,-562 3387,-562 3387,-556 3393,-550 3399,-550"/>
-<text text-anchor="middle" x="4816" y="-557.8" font-family="Helvetica,sans-Serif" font-size="14.00">logic.game</text>
+<path fill="none" stroke="#90a4ae" stroke-dasharray="5,2" d="M3399,-509C3399,-509 6233,-509 6233,-509 6239,-509 6245,-515 6245,-521 6245,-521 6245,-2604.5 6245,-2604.5 6245,-2610.5 6239,-2616.5 6233,-2616.5 6233,-2616.5 3399,-2616.5 3399,-2616.5 3393,-2616.5 3387,-2610.5 3387,-2604.5 3387,-2604.5 3387,-521 3387,-521 3387,-515 3393,-509 3399,-509"/>
+<text text-anchor="middle" x="4816" y="-516.8" font-family="Helvetica,sans-Serif" font-size="14.00">logic.game</text>
 </g>
 <g id="clust8" class="cluster">
 <title>cluster_logic.pokemon</title>
@@ -608,79 +608,83 @@
 <!-- logic.game.GameLogic -->
 <g id="node35" class="node">
 <title>logic.game.GameLogic</title>
-<polygon fill="#e8f5e9" stroke="transparent" points="5528,-1243.5 5528,-1262.5 5835,-1262.5 5835,-1243.5 5528,-1243.5"/>
-<polygon fill="none" stroke="black" points="5528,-1243.5 5528,-1262.5 5835,-1262.5 5835,-1243.5 5528,-1243.5"/>
-<text text-anchor="start" x="5650" y="-1251.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">GameLogic</text>
-<polygon fill="none" stroke="black" points="5528,-1035.5 5528,-1243.5 5835,-1243.5 5835,-1035.5 5528,-1035.5"/>
-<text text-anchor="start" x="5532" y="-1232.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ START_COINS : int</text>
-<text text-anchor="start" x="5532" y="-1222.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ START_LIVES : int</text>
-<text text-anchor="start" x="5532" y="-1212.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ FINAL_WAVE : int</text>
-<text text-anchor="start" x="5532" y="-1202.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ MIN_DISTANCE_BETWEEN_POKEMON : double</text>
-<text text-anchor="start" x="5532" y="-1192.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ BLOCK_REACH : double</text>
-<text text-anchor="start" x="5532" y="-1182.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ TANK_SNAP : double</text>
-<text text-anchor="start" x="5532" y="-1172.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ MAX_SPEED : int</text>
-<text text-anchor="start" x="5532" y="-1162.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; map : GameMap</text>
-<text text-anchor="start" x="5532" y="-1152.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; team : List&lt;PokemonSpecies&gt;</text>
-<text text-anchor="start" x="5532" y="-1142.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; wallet : Wallet</text>
-<text text-anchor="start" x="5532" y="-1132.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; waves : WaveManager</text>
-<text text-anchor="start" x="5532" y="-1122.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pokemon : List&lt;Pokemon&gt;</text>
-<text text-anchor="start" x="5532" y="-1112.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; enemies : List&lt;Enemy&gt;</text>
-<text text-anchor="start" x="5532" y="-1102.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; effects : List&lt;AttackEffect&gt;</text>
-<text text-anchor="start" x="5532" y="-1092.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lives : int</text>
-<text text-anchor="start" x="5532" y="-1082.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lastReward : int</text>
-<text text-anchor="start" x="5532" y="-1072.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; popped : int</text>
-<text text-anchor="start" x="5532" y="-1062.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; paused : boolean</text>
-<text text-anchor="start" x="5532" y="-1052.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; speed : int</text>
-<text text-anchor="start" x="5532" y="-1042.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; itemTime : Map&lt;Item, Double&gt;</text>
-<polygon fill="none" stroke="black" points="5528,-607.5 5528,-1035.5 5835,-1035.5 5835,-607.5 5528,-607.5"/>
+<polygon fill="#e8f5e9" stroke="transparent" points="5528,-1284.5 5528,-1303.5 5835,-1303.5 5835,-1284.5 5528,-1284.5"/>
+<polygon fill="none" stroke="black" points="5528,-1284.5 5528,-1303.5 5835,-1303.5 5835,-1284.5 5528,-1284.5"/>
+<text text-anchor="start" x="5650" y="-1292.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">GameLogic</text>
+<polygon fill="none" stroke="black" points="5528,-1036.5 5528,-1284.5 5835,-1284.5 5835,-1036.5 5528,-1036.5"/>
+<text text-anchor="start" x="5532" y="-1273.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ START_COINS : int</text>
+<text text-anchor="start" x="5532" y="-1263.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ START_LIVES : int</text>
+<text text-anchor="start" x="5532" y="-1253.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ FINAL_WAVE : int</text>
+<text text-anchor="start" x="5532" y="-1243.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ MIN_DISTANCE_BETWEEN_POKEMON : double</text>
+<text text-anchor="start" x="5532" y="-1233.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ BLOCK_REACH : double</text>
+<text text-anchor="start" x="5532" y="-1223.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ TANK_SNAP : double</text>
+<text text-anchor="start" x="5532" y="-1213.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ COINS_PER_SECOND : int</text>
+<text text-anchor="start" x="5532" y="-1203.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ WAVE_BREAK : double</text>
+<text text-anchor="start" x="5532" y="-1193.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ MAX_SPEED : int</text>
+<text text-anchor="start" x="5532" y="-1183.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; map : GameMap</text>
+<text text-anchor="start" x="5532" y="-1173.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; team : List&lt;PokemonSpecies&gt;</text>
+<text text-anchor="start" x="5532" y="-1163.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; wallet : Wallet</text>
+<text text-anchor="start" x="5532" y="-1153.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; waves : WaveManager</text>
+<text text-anchor="start" x="5532" y="-1143.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pokemon : List&lt;Pokemon&gt;</text>
+<text text-anchor="start" x="5532" y="-1133.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; enemies : List&lt;Enemy&gt;</text>
+<text text-anchor="start" x="5532" y="-1123.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; effects : List&lt;AttackEffect&gt;</text>
+<text text-anchor="start" x="5532" y="-1113.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; lives : int</text>
+<text text-anchor="start" x="5532" y="-1103.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; incomeTimer : double</text>
+<text text-anchor="start" x="5532" y="-1093.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; autoWaves : boolean</text>
+<text text-anchor="start" x="5532" y="-1083.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; breakTimer : double</text>
+<text text-anchor="start" x="5532" y="-1073.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; popped : int</text>
+<text text-anchor="start" x="5532" y="-1063.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; paused : boolean</text>
+<text text-anchor="start" x="5532" y="-1053.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; speed : int</text>
+<text text-anchor="start" x="5532" y="-1043.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; itemTime : Map&lt;Item, Double&gt;</text>
+<polygon fill="none" stroke="black" points="5528,-566.5 5528,-1036.5 5835,-1036.5 5835,-566.5 5528,-566.5"/>
 <text text-anchor="start" x="5532" y="-1024.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GameLogic(GameMap, List&lt;PokemonSpecies&gt;)</text>
-<text text-anchor="start" x="5532" y="-1014.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ update(double) : void</text>
-<text text-anchor="start" x="5532" y="-1004.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; blockByTanks(double) : void</text>
-<text text-anchor="start" x="5532" y="-994.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ hasTanks() : boolean</text>
-<text text-anchor="start" x="5532" y="-984.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ canPlace(PokemonSpecies, double, double) : boolean</text>
-<text text-anchor="start" x="5532" y="-974.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; removeFinishedEnemies() : List&lt;Enemy&gt;</text>
-<text text-anchor="start" x="5532" y="-964.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ step(double) : void</text>
-<text text-anchor="start" x="5532" y="-954.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ cycleSpeed() : int</text>
-<text text-anchor="start" x="5532" y="-944.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSpeed() : int</text>
-<text text-anchor="start" x="5532" y="-934.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ placePokemon(PokemonSpecies, double, double) : boolean</text>
-<text text-anchor="start" x="5532" y="-924.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ sellPokemon(Pokemon) : int</text>
-<text text-anchor="start" x="5532" y="-914.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ buyItem(Item) : boolean</text>
-<text text-anchor="start" x="5532" y="-904.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getItemTime(Item) : double</text>
-<text text-anchor="start" x="5532" y="-894.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isItemActive(Item) : boolean</text>
-<text text-anchor="start" x="5532" y="-884.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ canPlaceAt(double, double) : boolean</text>
-<text text-anchor="start" x="5532" y="-874.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ evolvePokemon(Pokemon) : boolean</text>
-<text text-anchor="start" x="5532" y="-864.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ evolvePokemon(Pokemon, int) : boolean</text>
-<text text-anchor="start" x="5532" y="-854.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setTargetMode(Pokemon, TargetMode) : void</text>
-<text text-anchor="start" x="5532" y="-844.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ startNextWave() : boolean</text>
-<text text-anchor="start" x="5532" y="-834.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ coinsForWave(int) : int</text>
-<text text-anchor="start" x="5532" y="-824.5" font-family="Helvetica,sans-Serif" font-size="10.00">~ grantCoins(int) : void</text>
-<text text-anchor="start" x="5532" y="-814.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLastReward() : int</text>
-<text text-anchor="start" x="5532" y="-804.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ hasStarted() : boolean</text>
-<text text-anchor="start" x="5532" y="-794.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ canStartWave() : boolean</text>
-<text text-anchor="start" x="5532" y="-784.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isVictory() : boolean</text>
-<text text-anchor="start" x="5532" y="-774.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPaused(boolean) : void</text>
-<text text-anchor="start" x="5532" y="-764.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isPaused() : boolean</text>
-<text text-anchor="start" x="5532" y="-754.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ pokemonAt(double, double, double) : Pokemon</text>
-<text text-anchor="start" x="5532" y="-744.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ addEnemy(Enemy) : void</text>
-<text text-anchor="start" x="5532" y="-734.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isGameOver() : boolean</text>
-<text text-anchor="start" x="5532" y="-724.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isWaveRunning() : boolean</text>
-<text text-anchor="start" x="5532" y="-714.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPokemon() : List&lt;Pokemon&gt;</text>
-<text text-anchor="start" x="5532" y="-704.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getEnemies() : List&lt;Enemy&gt;</text>
-<text text-anchor="start" x="5532" y="-694.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ addEffect(AttackEffect) : void</text>
-<text text-anchor="start" x="5532" y="-684.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getEffects() : List&lt;AttackEffect&gt;</text>
-<text text-anchor="start" x="5532" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getShake() : double</text>
-<text text-anchor="start" x="5532" y="-664.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTeam() : List&lt;PokemonSpecies&gt;</text>
-<text text-anchor="start" x="5532" y="-654.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getMap() : GameMap</text>
-<text text-anchor="start" x="5532" y="-644.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getCoins() : int</text>
-<text text-anchor="start" x="5532" y="-634.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLives() : int</text>
-<text text-anchor="start" x="5532" y="-624.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getWave() : int</text>
-<text text-anchor="start" x="5532" y="-614.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPopped() : int</text>
+<text text-anchor="start" x="5532" y="-1013.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ update(double) : void</text>
+<text text-anchor="start" x="5532" y="-1002.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; blockByTanks(double) : void</text>
+<text text-anchor="start" x="5532" y="-991.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ hasTanks() : boolean</text>
+<text text-anchor="start" x="5532" y="-980.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ canPlace(PokemonSpecies, double, double) : boolean</text>
+<text text-anchor="start" x="5532" y="-969.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; removeFinishedEnemies() : List&lt;Enemy&gt;</text>
+<text text-anchor="start" x="5532" y="-958.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ step(double) : void</text>
+<text text-anchor="start" x="5532" y="-947.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ cycleSpeed() : int</text>
+<text text-anchor="start" x="5532" y="-936.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSpeed() : int</text>
+<text text-anchor="start" x="5532" y="-925.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ placePokemon(PokemonSpecies, double, double) : boolean</text>
+<text text-anchor="start" x="5532" y="-914.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ sellPokemon(Pokemon) : int</text>
+<text text-anchor="start" x="5532" y="-903.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ buyItem(Item) : boolean</text>
+<text text-anchor="start" x="5532" y="-892.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getItemTime(Item) : double</text>
+<text text-anchor="start" x="5532" y="-881.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isItemActive(Item) : boolean</text>
+<text text-anchor="start" x="5532" y="-870.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ canPlaceAt(double, double) : boolean</text>
+<text text-anchor="start" x="5532" y="-859.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ evolvePokemon(Pokemon) : boolean</text>
+<text text-anchor="start" x="5532" y="-848.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ evolvePokemon(Pokemon, int) : boolean</text>
+<text text-anchor="start" x="5532" y="-837.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setTargetMode(Pokemon, TargetMode) : void</text>
+<text text-anchor="start" x="5532" y="-826.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ startNextWave() : boolean</text>
+<text text-anchor="start" x="5532" y="-815.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; launchWave() : void</text>
+<text text-anchor="start" x="5532" y="-804.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getBreakTimeLeft() : double</text>
+<text text-anchor="start" x="5532" y="-793.5" font-family="Helvetica,sans-Serif" font-size="10.00">~ grantCoins(int) : void</text>
+<text text-anchor="start" x="5532" y="-782.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ hasStarted() : boolean</text>
+<text text-anchor="start" x="5532" y="-771.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ canStartWave() : boolean</text>
+<text text-anchor="start" x="5532" y="-760.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isVictory() : boolean</text>
+<text text-anchor="start" x="5532" y="-749.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPaused(boolean) : void</text>
+<text text-anchor="start" x="5532" y="-738.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isPaused() : boolean</text>
+<text text-anchor="start" x="5532" y="-727.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ pokemonAt(double, double, double) : Pokemon</text>
+<text text-anchor="start" x="5532" y="-716.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ addEnemy(Enemy) : void</text>
+<text text-anchor="start" x="5532" y="-705.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isGameOver() : boolean</text>
+<text text-anchor="start" x="5532" y="-694.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isWaveRunning() : boolean</text>
+<text text-anchor="start" x="5532" y="-683.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPokemon() : List&lt;Pokemon&gt;</text>
+<text text-anchor="start" x="5532" y="-672.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getEnemies() : List&lt;Enemy&gt;</text>
+<text text-anchor="start" x="5532" y="-661.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ addEffect(AttackEffect) : void</text>
+<text text-anchor="start" x="5532" y="-650.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getEffects() : List&lt;AttackEffect&gt;</text>
+<text text-anchor="start" x="5532" y="-639.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getShake() : double</text>
+<text text-anchor="start" x="5532" y="-628.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTeam() : List&lt;PokemonSpecies&gt;</text>
+<text text-anchor="start" x="5532" y="-617.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getMap() : GameMap</text>
+<text text-anchor="start" x="5532" y="-606.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getCoins() : int</text>
+<text text-anchor="start" x="5532" y="-595.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLives() : int</text>
+<text text-anchor="start" x="5532" y="-584.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getWave() : int</text>
+<text text-anchor="start" x="5532" y="-573.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPopped() : int</text>
 </g>
 <!-- gui.GameScreen&#45;&gt;logic.game.GameLogic -->
 <g id="edge16" class="edge">
 <title>gui.GameScreen&#45;&gt;logic.game.GameLogic</title>
-<path fill="none" stroke="#78909c" d="M3215.22,-705.41C3256.64,-639.47 3311.42,-575.48 3381,-538.5 3586.26,-429.41 5274.12,-418.18 5473,-538.5 5498.57,-553.97 5521.15,-573.73 5541.06,-596.16"/>
-<polygon fill="#78909c" stroke="#78909c" points="5547.71,-603.86 5537.77,-599.23 5544.44,-600.08 5541.18,-596.29 5541.18,-596.29 5541.18,-596.29 5544.44,-600.08 5544.58,-593.35 5547.71,-603.86 5547.71,-603.86"/>
+<path fill="none" stroke="#78909c" d="M3215.22,-705.41C3256.64,-639.47 3311.42,-575.48 3381,-538.5 3586.26,-429.41 5274.12,-418.18 5473,-538.5 5486.78,-546.84 5499.7,-556.43 5511.79,-567"/>
+<polygon fill="#78909c" stroke="#78909c" points="5519.22,-573.72 5508.78,-570.35 5515.51,-570.36 5511.8,-567.01 5511.8,-567.01 5511.8,-567.01 5515.51,-570.36 5514.82,-563.67 5519.22,-573.72 5519.22,-573.72"/>
 <text text-anchor="middle" x="4117" y="-452.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#546e7a">game</text>
 </g>
 <!-- logic.pokemon.Pokemon -->
@@ -1438,9 +1442,9 @@
 <text text-anchor="start" x="9046" y="-964.5" font-family="Helvetica,sans-Serif" font-size="10.00">SPECTRIER, CALYREX, ENAMORUS, WO_CHIEN, CHIEN_PAO</text>
 <text text-anchor="start" x="9046" y="-953.5" font-family="Helvetica,sans-Serif" font-size="10.00">TING_LU, CHI_YU, KORAIDON, MIRAIDON, OKIDOGI</text>
 <text text-anchor="start" x="9046" y="-942.5" font-family="Helvetica,sans-Serif" font-size="10.00">MUNKIDORI, FEZANDIPITI, OGERPON, TERAPAGOS</text>
-<text text-anchor="start" x="9046" y="-931.5" font-family="Helvetica,sans-Serif" font-size="10.00">PECHARUNT, ARMORED_MEWTWO, MEGA_MEWTWO_Y</text>
-<text text-anchor="start" x="9046" y="-920.5" font-family="Helvetica,sans-Serif" font-size="10.00">MEGA_MEWTWO_X, PRIMAL_KYOGRE, PRIMAL_GROUDON</text>
-<text text-anchor="start" x="9046" y="-909.5" font-family="Helvetica,sans-Serif" font-size="10.00">MEGA_RAYQUAZA, ORIGIN_DIALGA, ORIGIN_PALKIA</text>
+<text text-anchor="start" x="9046" y="-931.5" font-family="Helvetica,sans-Serif" font-size="10.00">PECHARUNT, ARMORED_MEWTWO, MEGA_RAYQUAZA</text>
+<text text-anchor="start" x="9046" y="-920.5" font-family="Helvetica,sans-Serif" font-size="10.00">MEGA_MEWTWO_Y, MEGA_MEWTWO_X, PRIMAL_KYOGRE</text>
+<text text-anchor="start" x="9046" y="-909.5" font-family="Helvetica,sans-Serif" font-size="10.00">PRIMAL_GROUDON, ORIGIN_DIALGA, ORIGIN_PALKIA</text>
 <text text-anchor="start" x="9046" y="-898.5" font-family="Helvetica,sans-Serif" font-size="10.00">ORIGIN_GIRATINA, WHITE_KYUREM, BLACK_KYUREM</text>
 <text text-anchor="start" x="9046" y="-887.5" font-family="Helvetica,sans-Serif" font-size="10.00">HOOPA_UNBOUND, MEGA_ZYGARDE, ULTRA_NECROZMA</text>
 <text text-anchor="start" x="9046" y="-876.5" font-family="Helvetica,sans-Serif" font-size="10.00">CROWNED_ZACIAN, CROWNED_ZAMAZENTA</text>
@@ -1511,7 +1515,7 @@
 <!-- logic.game.GameLogic&#45;&gt;logic.game.Item -->
 <g id="edge41" class="edge">
 <title>logic.game.GameLogic&#45;&gt;logic.game.Item</title>
-<path fill="none" stroke="#78909c" d="M5547.71,-603.86C5526.22,-578.26 5501.46,-555.72 5473,-538.5 5365,-473.16 5288,-460.2 5189,-538.5 5103.86,-605.84 5086.97,-734.83 5087.13,-827.52"/>
+<path fill="none" stroke="#78909c" d="M5519.22,-573.72C5505.02,-560.46 5489.64,-548.57 5473,-538.5 5365,-473.16 5288,-460.2 5189,-538.5 5103.86,-605.84 5086.97,-734.83 5087.13,-827.52"/>
 <polygon fill="#78909c" stroke="#78909c" points="5087.21,-837.79 5082.63,-827.83 5087.17,-832.79 5087.13,-827.79 5087.13,-827.79 5087.13,-827.79 5087.17,-832.79 5091.63,-827.75 5087.21,-837.79 5087.21,-837.79"/>
 <text text-anchor="middle" x="5348" y="-452.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#546e7a">itemTime 0..*</text>
 </g>
@@ -1533,7 +1537,7 @@
 <!-- logic.game.GameLogic&#45;&gt;logic.game.Wallet -->
 <g id="edge42" class="edge">
 <title>logic.game.GameLogic&#45;&gt;logic.game.Wallet</title>
-<path fill="none" stroke="#78909c" d="M5547.71,-603.86C5526.22,-578.26 5501.46,-555.72 5473,-538.5 5351.89,-465.22 4331.35,-488.29 4199,-538.5 4021.74,-605.74 3869.61,-778.76 3796.81,-872.65"/>
+<path fill="none" stroke="#78909c" d="M5519.22,-573.72C5505.02,-560.46 5489.64,-548.57 5473,-538.5 5351.89,-465.22 4331.35,-488.29 4199,-538.5 4021.74,-605.74 3869.61,-778.76 3796.81,-872.65"/>
 <polygon fill="#78909c" stroke="#78909c" points="3790.65,-880.65 3793.18,-869.98 3793.7,-876.69 3796.75,-872.73 3796.75,-872.73 3796.75,-872.73 3793.7,-876.69 3800.32,-875.47 3790.65,-880.65 3790.65,-880.65"/>
 <text text-anchor="middle" x="3864" y="-452.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#546e7a">wallet</text>
 </g>
@@ -1563,7 +1567,7 @@
 <!-- logic.game.GameLogic&#45;&gt;logic.game.WaveManager -->
 <g id="edge43" class="edge">
 <title>logic.game.GameLogic&#45;&gt;logic.game.WaveManager</title>
-<path fill="none" stroke="#78909c" d="M5547.71,-603.86C5526.22,-578.26 5501.46,-555.72 5473,-538.5 5300.93,-434.4 3827.16,-422.32 3663,-538.5 3569.9,-604.39 3538.28,-737.48 3527.78,-831.36"/>
+<path fill="none" stroke="#78909c" d="M5519.22,-573.72C5505.02,-560.46 5489.64,-548.57 5473,-538.5 5300.93,-434.4 3827.16,-422.32 3663,-538.5 3569.9,-604.39 3538.28,-737.48 3527.78,-831.36"/>
 <polygon fill="#78909c" stroke="#78909c" points="3526.72,-841.46 3523.29,-831.04 3527.24,-836.49 3527.77,-831.51 3527.77,-831.51 3527.77,-831.51 3527.24,-836.49 3532.24,-831.98 3526.72,-841.46 3526.72,-841.46"/>
 <text text-anchor="middle" x="3919" y="-452.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#546e7a">waves</text>
 </g>
@@ -1856,4 +1860,4 @@
 </g>
 <!-- sharedobject.ResourceLoader&#45;&gt;sharedobject.SoundManager -->
 </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjYzU4NzIyZC0wNGU2LTQ2YjgtOGRiMC1hYjJjOGJhZWU4NDMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHoQxFYP1SO5h5MbEgjt208AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNjYwYzI4MC1iN2I5LTRiZTQtYjY5MC0zNjdmMTI4NTNiMzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoXsA3O1bx4tofWSxG89hoAgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg4kM0t7eZbcR6vF3dCMzkXzBilq1dkXlq5pTvL05YHEKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCDsPeOpzZsOOMurqhWAaaYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCDE06H3lRdNh3iGMGwGV5X2NmCpRH/EmFtR9TzQi/VsfmRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAzDfZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNjNTg3MjJkLTA0ZTYtNDZiOC04ZGIwLWFiMmM4YmFlZTg0My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU3ODEzMmE3LTRkYmYtNDk0NS1hMGU4LTEwZTU2Y2Q5YzIyOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDiQzS3t5ltxHq8Xd0IzORfMGKWrV2ReWrmlO8vTlgcQqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggqvTTmqBXmtS4lPMDcdLMwo3Bpu3/2xn1c/bxr/eO8VeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggrR/TJdOdFqFqFr81KJsyOhlPPzqjVQRSCdl+a+bwmBJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMHKY2w9lgHQDGJkAEJzjig9o41HAAGmmOkeRiAleumAQFjYmIkBsDEyQ3DoWCUsQdtRREZOgsIhuWRY8jTLidY=</c2pa:manifest></metadata></svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphZGNkNzMxYS00YmFlLTRjZjQtODljMC1lNjYyNTFlZDExNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMhm0cDE+1ffpda+r5YvWoEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4MjAzN2RmNS0zMzI1LTQ2YjctOWUyMy1kYTJjNmZjZTA1ZjVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo48b7+f9F8zhb/N5tTCcWnAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggYi0tO1YyYtHrfQxmpkffl2dnjKF0pXZcjOaLeZWgH/ykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJE6dTPJ1r5y+1QRxKGFiSoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCCe0Ek5kDF8TYPHDSm/B3gePYv7PAVWUJCUKVgDKhNbc2RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAzMNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFkY2Q3MzFhLTRiYWUtNGNmNC04OWMwLWU2NjI1MWVkMTE0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI2NjkwNDBjLTFhNTctNGU5OS05ZDY4LTQyYWYyMmQ5NDE5ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBiLS07VjJi0et9DGamR9+XZ2eMoXSldlyM5ot5laAf/KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggYMqTHKDOm+q9K93ZgAVpdHjhdxedBfRKrKqysYbHxUeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggq5ZGTeurJZecmMjC5Pn2px3Sd0ZyiauSWABGLqqglIx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQO9eAdviDqltsI+u4ZK25+B164Xk+peT9mdYL1z1gs0z+YjuF3IxgQ24/SseSYPoIthJFJwrM386uBGd3SbF4KU=</c2pa:manifest></metadata></svg>

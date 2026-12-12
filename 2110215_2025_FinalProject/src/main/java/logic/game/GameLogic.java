@@ -37,6 +37,10 @@ public class GameLogic {
     public static final double BLOCK_REACH = 26;
     /** A tank must be placed this close to the middle of the road. */
     public static final double TANK_SNAP = GameMap.TILE * 0.55;
+    /** Coins earned every second once the game has started. */
+    public static final int COINS_PER_SECOND = 1;
+    /** Seconds of rest between two waves once the game has started; then the next wave comes by itself. */
+    public static final double WAVE_BREAK = 3.0;
     /** Fastest game speed (x3). */
     public static final int MAX_SPEED = 3;
 
@@ -48,8 +52,12 @@ public class GameLogic {
     private final List<Enemy> enemies = new ArrayList<>();
     private final List<AttackEffect> effects = new ArrayList<>();
     private int lives = START_LIVES;
-    /** Coins the last START paid. */
-    private int lastReward;
+    /** Time since the last +1 coin of income. */
+    private double incomeTimer;
+    /** True once START has been pressed: from then on the waves come by themselves. */
+    private boolean autoWaves;
+    /** Seconds the map has been clear since the last wave ended. */
+    private double breakTimer;
     private int popped;
     private boolean paused;
     /** Game speed: 1, 2 or 3 updates per frame. */
@@ -71,6 +79,22 @@ public class GameLogic {
     public void update(double dt) {
         if (isGameOver() || paused) {
             return;
+        }
+        // After START a coin comes in every second.
+        if (autoWaves) {
+            incomeTimer += dt;
+            while (incomeTimer >= 1.0) {
+                incomeTimer -= 1.0;
+                wallet.earn(COINS_PER_SECOND);
+            }
+        }
+        // After the first START the waves keep coming: a short break once the map is clear, then the next.
+        if (autoWaves && !isWaveRunning() && getWave() < FINAL_WAVE) {
+            breakTimer += dt;
+            if (breakTimer >= WAVE_BREAK) {
+                breakTimer = 0;
+                launchWave();
+            }
         }
         for (Item item : Item.values()) {
             itemTime.put(item, Math.max(0, getItemTime(item) - dt));
@@ -169,9 +193,11 @@ public class GameLogic {
                 // Polymorphism: a ball costs its hit points left, a boss a fixed number of lives.
                 lives = Math.max(0, lives - b.getEscapeCost());
             } else {
-                // no coins for breaking balls: coins only come when START is pressed
+                // breaking a ball (or beating a boss) pays its coins (polymorphism: each kind says how many)
                 popped++;
+                wallet.earn(b.getCoin());
                 effects.add(new PopEffect(b.getX(), b.getY(), b.getEffectColor()));
+                effects.add(new CoinText(b.getX(), b.getY(), b.getCoin()));
                 released.addAll(b.breakOpen());
             }
             it.remove();
@@ -302,47 +328,42 @@ public class GameLogic {
     }
 
     /**
-     * Starts the next wave once the map is clear, and pays the coins for it. This is the only way to
-     * earn coins: breaking balls and bosses gives nothing, so every wave the player decides how to
-     * spend what START gave. After wave {@link #FINAL_WAVE} there is no next wave.
+     * START: begins the first wave. From then on the waves come by themselves ({@link #WAVE_BREAK}
+     * seconds after the map is clear), so this only works once. Returns false if the game has
+     * already started or is over.
      */
     public boolean startNextWave() {
-        if (isWaveRunning() || isGameOver() || getWave() >= FINAL_WAVE) {
+        if (autoWaves || isWaveRunning() || isGameOver() || getWave() >= FINAL_WAVE) {
             return false;
         }
-        int reward = coinsForWave(getWave() + 1);
-        waves.startNextWave();
-        wallet.earn(reward);
-        lastReward = reward;
+        autoWaves = true;
+        launchWave();
         return true;
     }
 
-    /**
-     * Coins START pays for wave w: 40 + 10w + 4w^2 (54 for wave 1, 540 for wave 10, 1840 for
-     * wave 20). It matches what a wave used to bring in through income and broken balls.
-     */
-    public static int coinsForWave(int w) {
-        return 40 + 10 * w + 4 * w * w;
+    /** Sends the next wave. */
+    private void launchWave() {
+        waves.startNextWave();
     }
 
-    /** Gives coins straight away. Only the tests in this package use it; in the game START is the only source. */
+    /** Seconds until the next wave comes by itself (0 while a wave is running or before START). */
+    public double getBreakTimeLeft() {
+        return autoWaves && !isWaveRunning() && !isGameOver() ? Math.max(0, WAVE_BREAK - breakTimer) : 0;
+    }
+
+    /** Gives coins straight away. Only the tests in this package use it. */
     void grantCoins(int amount) {
         wallet.earn(amount);
     }
 
-    /** Coins the last START paid (0 before the first). */
-    public int getLastReward() {
-        return lastReward;
-    }
-
-    /** True once the first wave has been started. */
+    /** True once START has been pressed (the waves now come by themselves). */
     public boolean hasStarted() {
-        return getWave() > 0;
+        return autoWaves;
     }
 
-    /** True when the next wave can be started (the map is clear and the game is still on). */
+    /** True while START can still be pressed: only before the first wave. */
     public boolean canStartWave() {
-        return !isWaveRunning() && !isGameOver() && getWave() < FINAL_WAVE;
+        return !autoWaves && !isWaveRunning() && !isGameOver();
     }
 
     /** All {@link #FINAL_WAVE} waves are cleared with HP left. */

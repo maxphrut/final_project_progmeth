@@ -36,16 +36,20 @@ class GameLogicTest {
     }
 
     @Test
-    void coinsOnlyComeFromPressingStart() {
+    void incomeOfOneCoinPerSecondStartsWithStart() {
         GameLogic g = newGame();
         assertEquals(50, g.getCoins());
-        run(g, 5);
-        assertEquals(50, g.getCoins()); // no income over time
+        g.update(5.0);
+        assertEquals(50, g.getCoins()); // nothing before START
         assertTrue(g.startNextWave());
-        assertEquals(50 + GameLogic.coinsForWave(1), g.getCoins());
-        assertEquals(GameLogic.coinsForWave(1), g.getLastReward());
-        assertEquals(54, GameLogic.coinsForWave(1));
-        assertEquals(1840, GameLogic.coinsForWave(20));
+        assertEquals(50, g.getCoins()); // START itself pays nothing
+        g.update(1.0);
+        assertEquals(51, g.getCoins());
+        g.update(0.5);
+        assertEquals(51, g.getCoins());
+        g.update(0.5);
+        assertEquals(52, g.getCoins());
+        assertFalse(g.startNextWave()); // START only works once
     }
 
     @Test
@@ -59,36 +63,40 @@ class GameLogicTest {
     }
 
     @Test
-    void poppingABallPaysNoCoins() {
+    void poppingABallPaysItsCoins() {
         GameLogic g = newGame();
-        Ball b = new Ball(BallType.POKE, g.getMap().getPath());
+        Ball b = new Ball(BallType.ULTRA, g.getMap().getPath());
         g.addEnemy(b);
         b.takeDamage(99);
         g.update(0.01);
-        assertEquals(50, g.getCoins());
+        assertEquals(50 + BallType.ULTRA.getCoin(), g.getCoins());
         assertEquals(1, g.getPopped());
         assertTrue(g.getEffects().stream().anyMatch(e -> e instanceof PopEffect));
-        assertFalse(g.getEffects().stream().anyMatch(e -> e instanceof effect.CoinText));
+        assertTrue(g.getEffects().stream().anyMatch(e -> e instanceof effect.CoinText));
     }
 
     @Test
-    void wavesOnlyStartWithStartAndTheGameIsWonAfterWave20() {
+    void afterStartTheWavesComeByThemselvesAndTheGameIsWonAfterWave20() {
         GameLogic g = newGame();
         assertTrue(g.canStartWave());
+        run(g, 10);
+        assertEquals(0, g.getWave()); // nothing happens before START
+        assertTrue(g.startNextWave());
+        assertFalse(g.canStartWave());
         for (int w = 1; w <= GameLogic.FINAL_WAVE; w++) {
-            assertTrue(g.startNextWave(), "wave " + w);
-            assertFalse(g.canStartWave()); // the wave is running
             clear(g);
             assertEquals(w, g.getWave());
             if (w < GameLogic.FINAL_WAVE) {
                 assertFalse(g.isGameOver());
-                run(g, 5);
-                assertEquals(w, g.getWave()); // no wave starts by itself
+                assertTrue(g.getBreakTimeLeft() > 0); // a short break between waves
+                run(g, GameLogic.WAVE_BREAK + 0.1);
+                assertEquals(w + 1, g.getWave(), "the next wave comes by itself");
             }
         }
         assertTrue(g.isVictory());
         assertTrue(g.isGameOver());
-        assertFalse(g.startNextWave()); // there is no wave 21
+        run(g, 10);
+        assertEquals(GameLogic.FINAL_WAVE, g.getWave()); // there is no wave 21
     }
 
     /** Lets the current wave spawn and breaks everything that comes, so the wave ends. */
@@ -174,6 +182,6 @@ class GameLogicTest {
             assertTrue(inside.getDistanceTravelled() <= where + 1);
             assertTrue(inside.getDistanceTravelled() >= where - Ball.CHILD_GAP - 1);
         }
-        assertEquals(50, g.getCoins()); // breaking balls pays nothing
+        assertEquals(50 + BallType.LUXURY.getCoin(), g.getCoins()); // the Luxury Ball paid its coins
     }
 }

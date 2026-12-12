@@ -43,7 +43,7 @@ gradlew jar        # สร้าง build/libs/PokemonTowerDefense-1.0.jar
 
 | ปุ่ม | ทำอะไร |
 | --- | --- |
-| SPACE | เริ่ม wave (รับเหรียญ) / หยุด / เล่นต่อ |
+| SPACE | เริ่มเกม (wave ต่อไปมาเอง) / หยุด / เล่นต่อ |
 | 1–3 | เลือกโปเกม่อนในร้าน แล้วคลิกบนแมพเพื่อวาง |
 | E / S | Evolve / ขายตัวที่เลือก |
 | Q / W / H | ซื้อ X Attack / X Speed / X HP |

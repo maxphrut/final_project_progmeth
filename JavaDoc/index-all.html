@@ -199,7 +199,7 @@ else on free grass.</div>
 </dd>
 <dt><a href="logic/game/GameLogic.html#canStartWave()" class="member-name-link">canStartWave()</a> - Method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
 <dd>
-<div class="block">True when the next wave can be started (the map is clear and the game is still on).</div>
+<div class="block">True while START can still be pressed: only before the first wave.</div>
 </dd>
 <dt><a href="logic/game/Theme.html#CAVE" class="member-name-link">CAVE</a> - Enum constant in enum class logic.game.<a href="logic/game/Theme.html" title="enum class in logic.game">Theme</a></dt>
 <dd>
@@ -243,10 +243,9 @@ Mega Charizard X (Dragon Claw, a fast glowing melee hit) or Mega Charizard Y
 <dd>
 <div class="block">Coins for beating the boss: 10 + 3 per wave (a boss comes every wave now).</div>
 </dd>
-<dt><a href="logic/game/GameLogic.html#coinsForWave(int)" class="member-name-link">coinsForWave(int)</a> - Static method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
+<dt><a href="logic/game/GameLogic.html#COINS_PER_SECOND" class="member-name-link">COINS_PER_SECOND</a> - Static variable in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
 <dd>
-<div class="block">Coins START pays for wave w: 40 + 10w + 4w^2 (54 for wave 1, 540 for wave 10, 1840 for
-wave 20).</div>
+<div class="block">Coins earned every second once the game has started.</div>
 </dd>
 <dt><a href="effect/CoinText.html" class="type-name-link" title="class in effect">CoinText</a> - Class in <a href="effect/package-summary.html">effect</a></dt>
 <dd>
@@ -567,6 +566,10 @@ into actions (place, select).</div>
 <dd>
 <div class="block">The branch form this Pokemon took (also after it evolved past it), or null.</div>
 </dd>
+<dt><a href="logic/game/GameLogic.html#getBreakTimeLeft()" class="member-name-link">getBreakTimeLeft()</a> - Method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
+<dd>
+<div class="block">Seconds until the next wave comes by itself (0 while a wave is running or before START).</div>
+</dd>
 <dt><a href="logic/ball/BallType.html#getChild()" class="member-name-link">getChild()</a> - Method in enum class logic.ball.<a href="logic/ball/BallType.html" title="enum class in logic.ball">BallType</a></dt>
 <dd>
 <div class="block">The kind of ball inside, or null for the plain Poke Ball.</div>
@@ -756,10 +759,6 @@ different sizes, so the canvas size says little about how big the Pokemon looks)
 <dd>&nbsp;</dd>
 <dt><a href="logic/pokemon/Role.html#getLabel()" class="member-name-link">getLabel()</a> - Method in enum class logic.pokemon.<a href="logic/pokemon/Role.html" title="enum class in logic.pokemon">Role</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="logic/game/GameLogic.html#getLastReward()" class="member-name-link">getLastReward()</a> - Method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
-<dd>
-<div class="block">Coins the last START paid (0 before the first).</div>
-</dd>
 <dt><a href="logic/boss/Boss.html#getLegendary()" class="member-name-link">getLegendary()</a> - Method in class logic.boss.<a href="logic/boss/Boss.html" title="class in logic.boss">Boss</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="logic/pokemon/Role.html#getLight()" class="member-name-link">getLight()</a> - Method in enum class logic.pokemon.<a href="logic/pokemon/Role.html" title="enum class in logic.pokemon">Role</a></dt>
@@ -1052,7 +1051,7 @@ silent effect.</div>
 <dd>&nbsp;</dd>
 <dt><a href="logic/game/GameLogic.html#hasStarted()" class="member-name-link">hasStarted()</a> - Method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
 <dd>
-<div class="block">True once the first wave has been started.</div>
+<div class="block">True once START has been pressed (the waves now come by themselves).</div>
 </dd>
 <dt><a href="logic/game/GameLogic.html#hasTanks()" class="member-name-link">hasTanks()</a> - Method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
 <dd>
@@ -1808,7 +1807,7 @@ game with the chosen team and map.</div>
 </dd>
 <dt><a href="logic/game/GameLogic.html#startNextWave()" class="member-name-link">startNextWave()</a> - Method in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
 <dd>
-<div class="block">Starts the next wave once the map is clear, and pays the coins for it.</div>
+<div class="block">START: begins the first wave.</div>
 </dd>
 <dt><a href="logic/game/WaveManager.html#startNextWave()" class="member-name-link">startNextWave()</a> - Method in class logic.game.<a href="logic/game/WaveManager.html" title="class in logic.game">WaveManager</a></dt>
 <dd>
@@ -2119,6 +2118,10 @@ the order they are declared.</div>
 <dt><a href="logic/game/Decoration.Kind.html#WATER" class="member-name-link">WATER</a> - Enum constant in enum class logic.game.<a href="logic/game/Decoration.Kind.html" title="enum class in logic.game">Decoration.Kind</a></dt>
 <dd>
 <div class="block">Sea around an island.</div>
+</dd>
+<dt><a href="logic/game/GameLogic.html#WAVE_BREAK" class="member-name-link">WAVE_BREAK</a> - Static variable in class logic.game.<a href="logic/game/GameLogic.html" title="class in logic.game">GameLogic</a></dt>
+<dd>
+<div class="block">Seconds of rest between two waves once the game has started; then the next wave comes by itself.</div>
 </dd>
 <dt><a href="effect/WaveEffect.html" class="type-name-link" title="class in effect">WaveEffect</a> - Class in <a href="effect/package-summary.html">effect</a></dt>
 <dd>

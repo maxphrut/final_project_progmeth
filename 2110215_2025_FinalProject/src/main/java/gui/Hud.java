@@ -288,7 +288,7 @@ public class Hud extends VBox {
             itemButtons.get(item).setDisable(game.isGameOver() || full || useless
                     || game.getCoins() < item.getCost());
         }
-        startWave.setText(game.canStartWave() ? "START +" + GameLogic.coinsForWave(game.getWave() + 1) + " [SPACE]"
+        startWave.setText(game.canStartWave() ? "START [SPACE]"
                 : game.isPaused() ? "RESUME [SPACE]" : "PAUSE [SPACE]");
 
         hint.setVisible(selected == null);

@@ -56,7 +56,7 @@ public class GameScreen extends BorderPane {
     private final Image background;
     private final Runnable onBackToMenu;
     private Pokemon selected;
-    /** Seconds the "+coins" banner stays after START. */
+    /** Seconds the "WAVE n" banner stays when a wave begins. */
     private static final double REWARD_FLASH_TIME = 2.0;
     private double rewardFlash;
     private AnimationTimer loop;
@@ -105,12 +105,11 @@ public class GameScreen extends BorderPane {
                 game.setTargetMode(selected, mode);
             }
         });
-        // Between waves START (or SPACE) starts the next wave and pays its coins - the only way to
-        // earn coins. While a wave runs the same button pauses and resumes.
+        // START (or SPACE) begins the first wave; after that the waves come by themselves and the
+        // same button pauses and resumes.
         hud.getStartWaveButton().setOnAction(e -> {
             if (game.canStartWave()) {
                 if (game.startNextWave()) {
-                    rewardFlash = REWARD_FLASH_TIME;
                     SoundManager.play("place");
                 }
             } else {
@@ -198,6 +197,7 @@ public class GameScreen extends BorderPane {
     private void playNewSounds() {
         if (game.getWave() != lastWave) {
             lastWave = game.getWave();
+            rewardFlash = REWARD_FLASH_TIME; // "WAVE n" for every new wave
             SoundManager.play("wavestart"); // the first wave and every wave that starts by itself
         }
         for (AttackEffect e : game.getEffects()) {
@@ -293,12 +293,14 @@ public class GameScreen extends BorderPane {
         ambience.drawSky(gc, time);
         gc.restore();
         if (rewardFlash > 0) {
-            drawBanner(gc, "WAVE " + game.getWave() + "  +" + game.getLastReward() + " COINS", 26, 70);
+            drawBanner(gc, game.getWave() == GameLogic.FINAL_WAVE ? "FINAL WAVE" : "WAVE " + game.getWave(), 26, 70);
         }
         if (game.canStartWave() && !game.isPaused()) {
+            drawBanner(gc, "PLACE YOUR POKEMON - SPACE: START", 20, GameMap.HEIGHT - 40);
+        } else if (game.getBreakTimeLeft() > 0 && !game.isPaused()) {
             int next = game.getWave() + 1;
             drawBanner(gc, (next == GameLogic.FINAL_WAVE ? "FINAL WAVE" : "WAVE " + next + " / " + GameLogic.FINAL_WAVE)
-                    + " - SPACE: START (+" + GameLogic.coinsForWave(next) + " COINS)", 20, GameMap.HEIGHT - 40);
+                    + " IN " + (int) Math.ceil(game.getBreakTimeLeft()) + "...", 20, GameMap.HEIGHT - 40);
         }
         if (game.isPaused()) {
             gc.setFill(Color.web("#000000", 0.35));
