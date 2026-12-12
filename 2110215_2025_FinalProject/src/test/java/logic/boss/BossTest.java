@@ -36,8 +36,8 @@ class BossTest {
         assertEquals(Legendary.LUGIA, Legendary.forWave(9));
         assertEquals(Legendary.ARMORED_MEWTWO, Legendary.forWave(10)); // titan
         assertEquals(Legendary.HO_OH, Legendary.forWave(11));
-        assertEquals(Legendary.MEGA_MEWTWO_Y, Legendary.forWave(20));
-        assertEquals(Legendary.MEGA_MEWTWO_X, Legendary.forWave(30));
+        assertEquals(Legendary.MEGA_RAYQUAZA, Legendary.forWave(20));
+        assertEquals(Legendary.MEGA_MEWTWO_Y, Legendary.forWave(30));
         for (int w = 1; w <= 2000; w++) {
             assertTrue(Legendary.forWave(w) != null, "wave " + w);
         }

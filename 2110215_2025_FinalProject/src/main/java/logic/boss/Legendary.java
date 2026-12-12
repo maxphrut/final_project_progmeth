@@ -10,7 +10,7 @@ import java.util.List;
  *   (Mew, Articuno, Zapdos, Moltres, Mewtwo, Raikou, Entei, Suicune, Lugia ... up to Pecharunt),
  *   then round again. Ordinary Pokemon and pseudo-legendaries are never bosses.</li>
  *   <li>Every 10th wave (10, 20, 30 ...): a <b>titan</b> instead, the strongest form of a legendary
- *   (Armored Mewtwo, Mega Mewtwo Y, Primal Kyogre, the Origin Forme trio, Ultra Necrozma ...), with {@link #TITAN_HP_MULTIPLIER} times the
+ *   (Armored Mewtwo, Mega Rayquaza, Mega Mewtwo Y, Primal Kyogre, the Origin Forme trio, Ultra Necrozma ...), with {@link #TITAN_HP_MULTIPLIER} times the
  *   health, then round again.</li>
  * </ul>
  */
@@ -106,11 +106,11 @@ public enum Legendary {
 
     // Titans: every 10th wave (10, 20, 30 ...)
     ARMORED_MEWTWO("Armored Mewtwo", "armoredmewtwo", 34, true),
+    MEGA_RAYQUAZA("Mega Rayquaza", "megarayquaza", 38, true),
     MEGA_MEWTWO_Y("Mega Mewtwo Y", "megamewtwoy", 40, true),
     MEGA_MEWTWO_X("Mega Mewtwo X", "megamewtwox", 38, true),
     PRIMAL_KYOGRE("Primal Kyogre", "primalkyogre", 30, true),
     PRIMAL_GROUDON("Primal Groudon", "primalgroudon", 28, true),
-    MEGA_RAYQUAZA("Mega Rayquaza", "megarayquaza", 38, true),
     ORIGIN_DIALGA("Origin Dialga", "origindialga", 30, true),
     ORIGIN_PALKIA("Origin Palkia", "originpalkia", 32, true),
     ORIGIN_GIRATINA("Origin Giratina", "origingiratina", 38, true),
