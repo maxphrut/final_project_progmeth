@@ -3,10 +3,10 @@ package logic.pokemon;
 import java.util.List;
 
 /**
- * Onix line (Rock, later Steel, tank): the sturdiest wall from the start, 50, 110 and 180 health.
- * Like every tank it never attacks; it only stops the balls until it faints.
+ * Onix line (Rock, later Steel, defender): the sturdiest wall from the start, 50, 110 and 180 health.
+ * Like every defender it never attacks; it only stops the balls until it faints.
  */
-public class Onix extends TankPokemon {
+public class Onix extends DefensePokemon {
 
     public Onix(double x, double y) {
         super(x, y, List.of(

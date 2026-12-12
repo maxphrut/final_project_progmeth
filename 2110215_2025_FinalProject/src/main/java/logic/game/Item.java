@@ -9,8 +9,8 @@ public enum Item {
     X_ATTACK("X Attack", 120, "All Pokemon deal 1.5x damage for 20 s", "#e53935"),
     /** Every Pokemon attacks more often. */
     X_SPEED("X Speed", 120, "All Pokemon attack 1.5x faster for 20 s", "#1e88e5"),
-    /** Heals every tank to full at once and wakes up fainted ones. */
-    X_HP("X HP", 100, "Heals every tank to full health right away", "#43a047");
+    /** Heals every defender to full at once and wakes up fainted ones. */
+    X_HP("X HP", 100, "Heals every defender to full health right away", "#43a047");
 
     /** How much stronger (X Attack) or faster (X Speed) the Pokemon get. */
     public static final double BOOST = 1.5;

@@ -6,7 +6,7 @@ import logic.pokemon.Munchlax;
 import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
 import logic.pokemon.Role;
-import logic.pokemon.TankPokemon;
+import logic.pokemon.DefensePokemon;
 import logic.pokemon.Stage;
 import org.junit.jupiter.api.Test;
 
@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Roles, and tanks that stand on the road and must be broken before the balls can pass. */
-class TankTest {
+/** Roles, and defenders that stand on the road and must be broken before the balls can pass. */
+class DefenseTest {
 
     /** A spot in the middle of Pallet Meadow's first straight road. */
     private static final double RX = 3.5 * GameMap.TILE;
@@ -37,8 +37,8 @@ class TankTest {
         assertEquals(Role.ATTACK, PokemonSpecies.GIBLE.getRole());
         assertEquals(Role.ATTACK, PokemonSpecies.FROAKIE.getRole());
         for (PokemonSpecies s : PokemonSpecies.values()) {
-            // a line is a tank exactly when its Pokemon class is a TankPokemon
-            assertEquals(s.getRole() == Role.DEFENSE, s.create(0, 0) instanceof TankPokemon, s.name());
+            // a line is a defender exactly when its Pokemon class is a DefensePokemon
+            assertEquals(s.getRole() == Role.DEFENSE, s.create(0, 0) instanceof DefensePokemon, s.name());
             assertTrue(getClass().getResource("/icons/" + s.getRole().getIconKey() + ".png") != null);
         }
     }
@@ -61,7 +61,7 @@ class TankTest {
         GameLogic g = game();
         g.grantCoins(100);
         assertTrue(g.placePokemon(PokemonSpecies.MUNCHLAX, RX, RY));
-        TankPokemon tank = (TankPokemon) g.getPokemon().get(0);
+        DefensePokemon tank = (DefensePokemon) g.getPokemon().get(0);
         double tankAt = tank.getPathDistance();
         Ball master = new Ball(BallType.MASTER, GameMap.PALLET_MEADOW.getPath(), tankAt - 50);
         g.addEnemy(master);
@@ -71,7 +71,7 @@ class TankTest {
         assertTrue(master.isBlocked());
         assertTrue(master.getDistanceTravelled() <= tankAt);
         assertTrue(tank.getHp() < tank.getMaxHp());
-        // keep pushing until the tank faints, then the ball walks on
+        // keep pushing until the defender faints, then the ball walks on
         for (int i = 0; i < 100 && !tank.isDead(); i++) {
             g.update(0.1);
         }
@@ -80,7 +80,7 @@ class TankTest {
         g.update(0.5);
         assertTrue(master.getDistanceTravelled() > tankAt);
         // it stands up again later with full health
-        g.update(TankPokemon.REVIVE_TIME);
+        g.update(DefensePokemon.REVIVE_TIME);
         assertFalse(tank.isDead());
         assertEquals(tank.getMaxHp(), tank.getHp());
     }
@@ -89,9 +89,9 @@ class TankTest {
     void xHpHealsTanksAndNeedsOne() {
         GameLogic g = game();
         g.grantCoins(1000);
-        assertFalse(g.buyItem(Item.X_HP)); // no tank yet: nothing to heal, no coins taken
+        assertFalse(g.buyItem(Item.X_HP)); // no defender yet: nothing to heal, no coins taken
         assertTrue(g.placePokemon(PokemonSpecies.MUNCHLAX, RX, RY));
-        TankPokemon tank = (TankPokemon) g.getPokemon().get(0);
+        DefensePokemon tank = (DefensePokemon) g.getPokemon().get(0);
         tank.takeHit(tank.getMaxHp()); // faints
         assertTrue(tank.isDead());
         int coins = g.getCoins();
@@ -107,7 +107,7 @@ class TankTest {
         int small = m.getMaxHp();
         m.evolve();
         assertTrue(m.getMaxHp() > small);
-        assertInstanceOf(TankPokemon.class, m);
+        assertInstanceOf(DefensePokemon.class, m);
     }
 
     @Test
@@ -115,7 +115,7 @@ class TankTest {
         GameLogic g = game();
         g.grantCoins(1000);
         assertTrue(g.placePokemon(PokemonSpecies.MUNCHLAX, RX, RY));
-        TankPokemon tank = (TankPokemon) g.getPokemon().get(0);
+        DefensePokemon tank = (DefensePokemon) g.getPokemon().get(0);
         tank.evolve();
         tank.evolve(); // even Gigantamax Snorlax
         Ball poke = new Ball(BallType.POKE, GameMap.PALLET_MEADOW.getPath(), tank.getPathDistance() - 40);
@@ -123,7 +123,7 @@ class TankTest {
         for (int i = 0; i < 40; i++) {
             g.update(0.1);
         }
-        assertFalse(poke.isDestroyed()); // stopped at the tank, but never hurt
+        assertFalse(poke.isDestroyed()); // stopped at the defender, but never hurt
         assertEquals(BallType.POKE.getHp(), poke.getHp());
         assertEquals(0, tank.getDamage());
         assertFalse(tank.tryAttack(List.of(poke), new java.util.ArrayList<>()));

@@ -148,7 +148,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="Charmander.html" title="class in logic.pokemon">Charmander</a>, <a href="Froakie.html" title="class in logic.pokemon">Froakie</a>, <a href="Gible.html" title="class in logic.pokemon">Gible</a>, <a href="TankPokemon.html" title="class in logic.pokemon">TankPokemon</a></code></dd>
+<dd><code><a href="Charmander.html" title="class in logic.pokemon">Charmander</a>, <a href="DefensePokemon.html" title="class in logic.pokemon">DefensePokemon</a>, <a href="Froakie.html" title="class in logic.pokemon">Froakie</a>, <a href="Gible.html" title="class in logic.pokemon">Gible</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -281,7 +281,7 @@ the form after it).</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blocksRoad()" class="member-name-link">blocksRoad</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Only tanks stand on the road and block the balls; everyone else stands on the grass.</div>
+<div class="block">Only defenders stand on the road and block the balls; everyone else stands on the grass.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canEvolve()" class="member-name-link">canEvolve</a>()</code></div>
@@ -1021,8 +1021,8 @@ Pictures of the attack are added to effects. Returns true if it attacked.</div>
 <h3>describeStage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">describeStage</span><wbr><span class="parameters">(int&nbsp;stageIndex)</span></div>
-<div class="block">Extra facts about one form for the team select guide, e.g. a tank's health.
-Most Pokemon have none; TankPokemon overrides this (polymorphism).</div>
+<div class="block">Extra facts about one form for the team select guide, e.g. a defender's health.
+Most Pokemon have none; DefensePokemon overrides this (polymorphism).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stageIndex</code> - index in <a href="#getStages()"><code>getStages()</code></a></dd>
@@ -1199,7 +1199,7 @@ Most Pokemon have none; TankPokemon overrides this (polymorphism).</div>
 <h3>blocksRoad</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">blocksRoad</span>()</div>
-<div class="block">Only tanks stand on the road and block the balls; everyone else stands on the grass.</div>
+<div class="block">Only defenders stand on the road and block the balls; everyone else stands on the grass.</div>
 </div>
 </section>
 </li>

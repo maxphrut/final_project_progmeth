@@ -3,10 +3,10 @@ package logic.pokemon;
 import java.util.List;
 
 /**
- * Munchlax line (Normal, tank): a wall on the road with 30, 80 and 200 health. Like every tank it
+ * Munchlax line (Normal, defender): a wall on the road with 30, 80 and 200 health. Like every defender it
  * never attacks; it only stops the balls until it faints.
  */
-public class Munchlax extends TankPokemon {
+public class Munchlax extends DefensePokemon {
 
     public Munchlax(double x, double y) {
         super(x, y, List.of(

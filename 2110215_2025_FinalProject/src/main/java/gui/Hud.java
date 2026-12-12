@@ -284,7 +284,7 @@ public class Hud extends VBox {
             double left = game.getItemTime(item);
             itemTimers.get(item).setText(left > 0 ? (int) Math.ceil(left) + "s" : "");
             boolean full = !item.isInstant() && left + Item.DURATION > Item.MAX_TIME;
-            boolean useless = item.isInstant() && !game.hasTanks(); // X HP needs a tank on the road
+            boolean useless = item.isInstant() && !game.hasDefenders(); // X HP needs a defender on the road
             itemButtons.get(item).setDisable(game.isGameOver() || full || useless
                     || game.getCoins() < item.getCost());
         }
@@ -320,7 +320,7 @@ public class Hud extends VBox {
         }
         selName.setText(p.getName().toUpperCase());
         selMove.setText("MOVE  " + p.getStage().move().toUpperCase());
-        if (p instanceof logic.pokemon.TankPokemon tank) { // tanks never attack: show their health instead
+        if (p instanceof logic.pokemon.DefensePokemon tank) { // defenders never attack: show their health instead
             selStats.setText(tank.isDead() ? String.format("FAINTED - up in %.0fs", Math.ceil(tank.getReviveIn()))
                     : String.format("HP %d / %d   BLOCKS THE ROAD", tank.getHp(), tank.getMaxHp()));
         } else {

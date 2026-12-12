@@ -54,7 +54,7 @@ class GameMapTest {
     }
 
     @Test
-    void housesTreesAndWaterBlockPlacingButFlowersDoNot() {
+    void housesTreesAndPondsBlockPlacingButFlowersDoNot() {
         for (GameMap map : GameMap.values()) {
             for (Decoration d : map.getDecorations()) {
                 double x = (d.col() + 0.5) * GameMap.TILE;
@@ -74,8 +74,7 @@ class GameMapTest {
         for (GameMap map : GameMap.values()) {
             long houses = map.getDecorations().stream().filter(d -> d.kind().name().startsWith("HOUSE")
                     || d.kind() == Decoration.Kind.POKEMON_CENTER || d.kind() == Decoration.Kind.POKE_MART).count();
-            long trees = map.getDecorations().stream().filter(d -> d.kind() == Decoration.Kind.TREE
-                    || d.kind() == Decoration.Kind.WATER).count();
+            long trees = map.getDecorations().stream().filter(d -> d.kind() == Decoration.Kind.TREE).count();
             assertTrue(houses >= 1, map.name());
             assertTrue(trees >= 10, map.name());
         }

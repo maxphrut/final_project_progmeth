@@ -63,7 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#FINAL_WAVE" tabindex="0">FINAL_WAVE</a></li>
 <li><a href="#MIN_DISTANCE_BETWEEN_POKEMON" tabindex="0">MIN_DISTANCE_BETWEEN_POKEMON</a></li>
 <li><a href="#BLOCK_REACH" tabindex="0">BLOCK_REACH</a></li>
-<li><a href="#TANK_SNAP" tabindex="0">TANK_SNAP</a></li>
+<li><a href="#DEFENSE_SNAP" tabindex="0">DEFENSE_SNAP</a></li>
 <li><a href="#COINS_PER_SECOND" tabindex="0">COINS_PER_SECOND</a></li>
 <li><a href="#WAVE_BREAK" tabindex="0">WAVE_BREAK</a></li>
 <li><a href="#MAX_SPEED" tabindex="0">MAX_SPEED</a></li>
@@ -77,7 +77,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#update(double)" tabindex="0">update(double)</a></li>
-<li><a href="#hasTanks()" tabindex="0">hasTanks()</a></li>
+<li><a href="#hasDefenders()" tabindex="0">hasDefenders()</a></li>
 <li><a href="#canPlace(logic.pokemon.PokemonSpecies,double,double)" tabindex="0">canPlace(PokemonSpecies, double, double)</a></li>
 <li><a href="#step(double)" tabindex="0">step(double)</a></li>
 <li><a href="#cycleSpeed()" tabindex="0">cycleSpeed()</a></li>
@@ -148,37 +148,37 @@ The screen calls update(dt) every frame and draws what it finds here.</div>
 <div class="col-first even-row-color"><code>static final double</code></div>
 <div class="col-second even-row-color"><code><a href="#BLOCK_REACH" class="member-name-link">BLOCK_REACH</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">A ball this far (pixels along the road) behind a tank is pushing against it.</div>
+<div class="block">A ball this far (pixels along the road) behind a defender is pushing against it.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#COINS_PER_SECOND" class="member-name-link">COINS_PER_SECOND</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">Coins earned every second once the game has started.</div>
 </div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#FINAL_WAVE" class="member-name-link">FINAL_WAVE</a></code></div>
+<div class="col-first even-row-color"><code>static final double</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFENSE_SNAP" class="member-name-link">DEFENSE_SNAP</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">A defender must be placed this close to the middle of the road.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#FINAL_WAVE" class="member-name-link">FINAL_WAVE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The game is won once this wave is cleared.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#MAX_SPEED" class="member-name-link">MAX_SPEED</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_SPEED" class="member-name-link">MAX_SPEED</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Fastest game speed (x3).</div>
 </div>
-<div class="col-first even-row-color"><code>static final double</code></div>
-<div class="col-second even-row-color"><code><a href="#MIN_DISTANCE_BETWEEN_POKEMON" class="member-name-link">MIN_DISTANCE_BETWEEN_POKEMON</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#START_COINS" class="member-name-link">START_COINS</a></code></div>
+<div class="col-first odd-row-color"><code>static final double</code></div>
+<div class="col-second odd-row-color"><code><a href="#MIN_DISTANCE_BETWEEN_POKEMON" class="member-name-link">MIN_DISTANCE_BETWEEN_POKEMON</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#START_LIVES" class="member-name-link">START_LIVES</a></code></div>
+<div class="col-second even-row-color"><code><a href="#START_COINS" class="member-name-link">START_COINS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final double</code></div>
-<div class="col-second odd-row-color"><code><a href="#TANK_SNAP" class="member-name-link">TANK_SNAP</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">A tank must be placed this close to the middle of the road.</div>
-</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#START_LIVES" class="member-name-link">START_LIVES</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final double</code></div>
 <div class="col-second even-row-color"><code><a href="#WAVE_BREAK" class="member-name-link">WAVE_BREAK</a></code></div>
 <div class="col-last even-row-color">
@@ -234,7 +234,7 @@ The screen calls update(dt) every frame and draws what it finds here.</div>
  double&nbsp;x,
  double&nbsp;y)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Where species may go: tanks on the road (close to its middle, inside the map), everyone
+<div class="block">Where species may go: defenders on the road (close to its middle, inside the map), everyone
 else on free grass.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
@@ -310,14 +310,14 @@ else on free grass.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWave()" class="member-name-link">getWave</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasStarted()" class="member-name-link">hasStarted</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasDefenders()" class="member-name-link">hasDefenders</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">True once START has been pressed (the waves now come by themselves).</div>
+<div class="block">True if at least one defender is on the map.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTanks()" class="member-name-link">hasTanks</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasStarted()" class="member-name-link">hasStarted</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">True if at least one tank is on the map.</div>
+<div class="block">True once START has been pressed (the waves now come by themselves).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isGameOver()" class="member-name-link">isGameOver</a>()</code></div>
@@ -468,7 +468,7 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 <h3>BLOCK_REACH</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">BLOCK_REACH</span></div>
-<div class="block">A ball this far (pixels along the road) behind a tank is pushing against it.</div>
+<div class="block">A ball this far (pixels along the road) behind a defender is pushing against it.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -481,16 +481,16 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="TANK_SNAP">
-<h3>TANK_SNAP</h3>
+<section class="detail" id="DEFENSE_SNAP">
+<h3>DEFENSE_SNAP</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">TANK_SNAP</span></div>
-<div class="block">A tank must be placed this close to the middle of the road.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">DEFENSE_SNAP</span></div>
+<div class="block">A defender must be placed this close to the middle of the road.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list">
-<li><a href="../../constant-values.html#logic.game.GameLogic.TANK_SNAP">Constant Field Values</a></li>
+<li><a href="../../constant-values.html#logic.game.GameLogic.DEFENSE_SNAP">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -584,11 +584,11 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="hasTanks()">
-<h3>hasTanks</h3>
+<section class="detail" id="hasDefenders()">
+<h3>hasDefenders</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasTanks</span>()</div>
-<div class="block">True if at least one tank is on the map.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasDefenders</span>()</div>
+<div class="block">True if at least one defender is on the map.</div>
 </div>
 </section>
 </li>
@@ -599,7 +599,7 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canPlace</span><wbr><span class="parameters">(<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&nbsp;species,
  double&nbsp;x,
  double&nbsp;y)</span></div>
-<div class="block">Where species may go: tanks on the road (close to its middle, inside the map), everyone
+<div class="block">Where species may go: defenders on the road (close to its middle, inside the map), everyone
 else on free grass. Two Pokemon can never stand on top of each other.</div>
 </div>
 </section>

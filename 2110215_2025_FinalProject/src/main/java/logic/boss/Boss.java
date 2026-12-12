@@ -69,7 +69,7 @@ public class Boss extends Enemy {
         return wave;
     }
 
-    /** A boss pushes a tank hard, more in later waves (titans twice as hard). */
+    /** A boss pushes a defender hard, more in later waves (titans twice as hard). */
     @Override
     public double getContactDps() {
         return (4 + getWave() / 2.0) * (getLegendary().isTitan() ? 2 : 1);

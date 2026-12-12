@@ -8,9 +8,9 @@ Gigantamax Charizard|G-MAX: burns EVERY ball in range
 Mega Charizard Y|explodes on the balls near the target
 Gible|dashes in and bites one ball
 Gabite|harder dragon claws
-Garchomp|Dragon Rush: a big hit that also knocks the balls around it
-Mega Garchomp|Earthquake: hits EVERY ball in range (slow)
-Mega Garchomp Z|Outrage: very fast dragon slashes on up to 3 balls
+Garchomp|a big hit that also knocks the balls around it
+Mega Garchomp|hits EVERY ball in range (slow)
+Mega Garchomp Z|very fast dragon slashes on up to 3 balls
 Froakie|bubbles at one ball
 Frogadier|throws several shuriken, each at a different ball
 Greninja|more shuriken at once

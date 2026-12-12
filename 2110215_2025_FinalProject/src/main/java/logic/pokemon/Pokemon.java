@@ -388,8 +388,8 @@ public abstract class Pokemon extends Entity implements Evolvable {
     }
 
     /**
-     * Extra facts about one form for the team select guide, e.g. a tank's health.
-     * Most Pokemon have none; TankPokemon overrides this (polymorphism).
+     * Extra facts about one form for the team select guide, e.g. a defender's health.
+     * Most Pokemon have none; DefensePokemon overrides this (polymorphism).
      *
      * @param stageIndex index in {@link #getStages()}
      */
@@ -492,7 +492,7 @@ public abstract class Pokemon extends Entity implements Evolvable {
         return stageIndex;
     }
 
-    /** Only tanks stand on the road and block the balls; everyone else stands on the grass. */
+    /** Only defenders stand on the road and block the balls; everyone else stands on the grass. */
     public boolean blocksRoad() {
         return false;
     }

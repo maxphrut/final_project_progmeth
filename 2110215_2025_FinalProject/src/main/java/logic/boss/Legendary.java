@@ -4,17 +4,15 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * The legendary and mythical Pokemon that come as bosses. Every wave ends with one.
+ * The legendary and mythical Pokemon that come as bosses. Every one of the 20 waves ends with one.
  * <ul>
- *   <li>Normal waves: the legendary, mythical and sub-legendary Pokemon in Pokedex order
- *   (Mew, Articuno, Zapdos, Moltres, Mewtwo, Raikou, Entei, Suicune, Lugia ... up to Pecharunt),
- *   then round again. Ordinary Pokemon and pseudo-legendaries are never bosses.</li>
- *   <li>Every 10th wave (10, 20, 30 ...): a <b>titan</b> instead, the strongest form of a legendary
- *   (Armored Mewtwo, Mega Rayquaza, Mega Mewtwo Y, Primal Kyogre, the Origin Forme trio, Ultra Necrozma ...), with {@link #TITAN_HP_MULTIPLIER} times the
- *   health, then round again.</li>
+ *   <li>Normal waves: 18 legendaries in Pokedex order, from Mew (wave 1) to Groudon (wave 19).</li>
+ *   <li>Waves 10 and 20: a <b>titan</b> instead, the strongest form of a legendary
+ *   (Armored Mewtwo, then Mega Rayquaza), with {@link #TITAN_HP_MULTIPLIER} times the health.</li>
  * </ul>
  */
 public enum Legendary {
+    // Normal bosses, in Pokedex order
     MEW("Mew", "mew", 44),
     ARTICUNO("Articuno", "articuno", 42),
     ZAPDOS("Zapdos", "zapdos", 44),
@@ -33,95 +31,10 @@ public enum Legendary {
     LATIOS("Latios", "latios", 46),
     KYOGRE("Kyogre", "kyogre", 38),
     GROUDON("Groudon", "groudon", 36),
-    RAYQUAZA("Rayquaza", "rayquaza", 48),
-    JIRACHI("Jirachi", "jirachi", 38),
-    DEOXYS("Deoxys", "deoxys", 50),
-    UXIE("Uxie", "uxie", 38),
-    MESPRIT("Mesprit", "mesprit", 38),
-    AZELF("Azelf", "azelf", 40),
-    DIALGA("Dialga", "dialga", 36),
-    PALKIA("Palkia", "palkia", 38),
-    HEATRAN("Heatran", "heatran", 34),
-    REGIGIGAS("Regigigas", "regigigas", 28),
-    GIRATINA("Giratina", "giratina", 40),
-    CRESSELIA("Cresselia", "cresselia", 38),
-    MANAPHY("Manaphy", "manaphy", 38),
-    DARKRAI("Darkrai", "darkrai", 42),
-    SHAYMIN("Shaymin", "shaymin", 38),
-    ARCEUS("Arceus", "arceus", 40),
-    VICTINI("Victini", "victini", 42),
-    COBALION("Cobalion", "cobalion", 40),
-    TERRAKION("Terrakion", "terrakion", 40),
-    VIRIZION("Virizion", "virizion", 42),
-    TORNADUS("Tornadus", "tornadus", 46),
-    THUNDURUS("Thundurus", "thundurus", 46),
-    RESHIRAM("Reshiram", "reshiram", 40),
-    ZEKROM("Zekrom", "zekrom", 42),
-    LANDORUS("Landorus", "landorus", 40),
-    KYUREM("Kyurem", "kyurem", 36),
-    KELDEO("Keldeo", "keldeo", 44),
-    MELOETTA("Meloetta", "meloetta", 40),
-    GENESECT("Genesect", "genesect", 44),
-    XERNEAS("Xerneas", "xerneas", 44),
-    YVELTAL("Yveltal", "yveltal", 44),
-    ZYGARDE("Zygarde", "zygarde", 40),
-    DIANCIE("Diancie", "diancie", 36),
-    HOOPA("Hoopa", "hoopa", 38),
-    VOLCANION("Volcanion", "volcanion", 36),
-    SILVALLY("Silvally", "silvally", 42),
-    TAPU_KOKO("Tapu Koko", "tapukoko", 48),
-    TAPU_LELE("Tapu Lele", "tapulele", 42),
-    TAPU_BULU("Tapu Bulu", "tapubulu", 34),
-    TAPU_FINI("Tapu Fini", "tapufini", 38),
-    SOLGALEO("Solgaleo", "solgaleo", 42),
-    LUNALA("Lunala", "lunala", 42),
-    NECROZMA("Necrozma", "necrozma", 36),
-    MAGEARNA("Magearna", "magearna", 36),
-    MARSHADOW("Marshadow", "marshadow", 48),
-    ZERAORA("Zeraora", "zeraora", 50),
-    MELMETAL("Melmetal", "melmetal", 28),
-    ZACIAN("Zacian", "zacian", 48),
-    ZAMAZENTA("Zamazenta", "zamazenta", 38),
-    ETERNATUS("Eternatus", "eternatus", 34),
-    URSHIFU("Urshifu", "urshifu", 44),
-    ZARUDE("Zarude", "zarude", 42),
-    REGIELEKI("Regieleki", "regieleki", 54),
-    REGIDRAGO("Regidrago", "regidrago", 30),
-    GLASTRIER("Glastrier", "glastrier", 32),
-    SPECTRIER("Spectrier", "spectrier", 48),
-    CALYREX("Calyrex", "calyrex", 36),
-    ENAMORUS("Enamorus", "enamorus", 42),
-    WO_CHIEN("Wo-Chien", "wochien", 30),
-    CHIEN_PAO("Chien-Pao", "chienpao", 46),
-    TING_LU("Ting-Lu", "tinglu", 30),
-    CHI_YU("Chi-Yu", "chiyu", 42),
-    KORAIDON("Koraidon", "koraidon", 46),
-    MIRAIDON("Miraidon", "miraidon", 46),
-    OKIDOGI("Okidogi", "okidogi", 38),
-    MUNKIDORI("Munkidori", "munkidori", 44),
-    FEZANDIPITI("Fezandipiti", "fezandipiti", 42),
-    OGERPON("Ogerpon", "ogerpon", 44),
-    TERAPAGOS("Terapagos", "terapagos", 34),
-    PECHARUNT("Pecharunt", "pecharunt", 32),
 
-    // Titans: every 10th wave (10, 20, 30 ...)
+    // Titans: waves 10 and 20
     ARMORED_MEWTWO("Armored Mewtwo", "armoredmewtwo", 34, true),
-    MEGA_RAYQUAZA("Mega Rayquaza", "megarayquaza", 38, true),
-    MEGA_MEWTWO_Y("Mega Mewtwo Y", "megamewtwoy", 40, true),
-    MEGA_MEWTWO_X("Mega Mewtwo X", "megamewtwox", 38, true),
-    PRIMAL_KYOGRE("Primal Kyogre", "primalkyogre", 30, true),
-    PRIMAL_GROUDON("Primal Groudon", "primalgroudon", 28, true),
-    ORIGIN_DIALGA("Origin Dialga", "origindialga", 30, true),
-    ORIGIN_PALKIA("Origin Palkia", "originpalkia", 32, true),
-    ORIGIN_GIRATINA("Origin Giratina", "origingiratina", 38, true),
-    WHITE_KYUREM("White Kyurem", "whitekyurem", 32, true),
-    BLACK_KYUREM("Black Kyurem", "blackkyurem", 32, true),
-    HOOPA_UNBOUND("Hoopa Unbound", "hoopaunbound", 34, true),
-    MEGA_ZYGARDE("Mega Zygarde", "megazygarde", 30, true),
-    ULTRA_NECROZMA("Ultra Necrozma", "ultranecrozma", 36, true),
-    CROWNED_ZACIAN("Crowned Zacian", "crownedzacian", 40, true),
-    CROWNED_ZAMAZENTA("Crowned Zamazenta", "crownedzamazenta", 34, true),
-    ETERNAMAX_ETERNATUS("Eternamax Eternatus", "eternamaxeternatus", 26, true);
+    MEGA_RAYQUAZA("Mega Rayquaza", "megarayquaza", 38, true);
 
     /** Every TITAN_EVERY waves a titan comes instead of a normal legendary. */
     public static final int TITAN_EVERY = 10;
@@ -145,9 +58,10 @@ public enum Legendary {
     }
 
     /**
-     * The boss of a wave (null only for wave 0 or less). Waves 10, 20 ... get the next titan;
-     * every other wave gets the next normal legendary, so wave 1 is Mew, wave 2 Articuno,
-     * wave 9 Lugia, wave 10 a titan and wave 11 Ho-Oh.
+     * The boss of a wave (null for wave 0 or less). Waves 10 and 20 get a titan; every other wave
+     * gets the next normal legendary, so wave 1 is Mew, wave 9 Lugia, wave 10 Armored Mewtwo,
+     * wave 11 Ho-Oh, wave 19 Groudon and wave 20 Mega Rayquaza. (Past the last one the list would
+     * simply start again, but the game ends at wave 20.)
      */
     public static Legendary forWave(int wave) {
         if (wave <= 0) {

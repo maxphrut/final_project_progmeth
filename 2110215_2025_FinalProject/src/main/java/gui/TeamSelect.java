@@ -167,7 +167,7 @@ public class TeamSelect extends HBox {
         title.setTextFill(Color.WHITE);
         title.setEffect(shadow("#8a2810", 2));
 
-        Label count = new Label(PokemonSpecies.values().length + " LINES • SCROLL FOR MORE");
+        Label count = new Label(PokemonSpecies.values().length + " LINES • PICK 3");
         count.setFont(Font.font("Consolas", FontWeight.BOLD, 12));
         count.setTextFill(Color.web("#ffe8d0"));
         count.setEffect(shadow("#8a2810", 1));
@@ -305,7 +305,7 @@ public class TeamSelect extends HBox {
         StackPane.setMargin(badge, new Insets(0, 0, 0, 32)); // next to the role badge
         badges.put(s, badge);
 
-        // role badge in the top-left corner: red sword attacker, green handshake support, blue armour tank
+        // role badge in the top-left corner: red sword attacker, green handshake support, blue armour defender
         Node role = roleBadge(s.getRole(), 30);
         StackPane.setAlignment(role, Pos.TOP_LEFT);
 

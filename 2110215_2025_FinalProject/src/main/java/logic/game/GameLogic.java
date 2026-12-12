@@ -11,7 +11,7 @@ import logic.base.Entity;
 import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
 import logic.pokemon.TargetMode;
-import logic.pokemon.TankPokemon;
+import logic.pokemon.DefensePokemon;
 import logic.pokemon.Role;
 
 import java.util.ArrayList;
@@ -33,10 +33,10 @@ public class GameLogic {
     /** The game is won once this wave is cleared. */
     public static final int FINAL_WAVE = 20;
     public static final double MIN_DISTANCE_BETWEEN_POKEMON = 40;
-    /** A ball this far (pixels along the road) behind a tank is pushing against it. */
+    /** A ball this far (pixels along the road) behind a defender is pushing against it. */
     public static final double BLOCK_REACH = 26;
-    /** A tank must be placed this close to the middle of the road. */
-    public static final double TANK_SNAP = GameMap.TILE * 0.55;
+    /** A defender must be placed this close to the middle of the road. */
+    public static final double DEFENSE_SNAP = GameMap.TILE * 0.55;
     /** Coins earned every second once the game has started. */
     public static final int COINS_PER_SECOND = 1;
     /** Seconds of rest between two waves once the game has started; then the next wave comes by itself. */
@@ -113,8 +113,8 @@ public class GameLogic {
             }
         }
 
-        // Tanks block the road: a ball right behind a standing tank stops and pushes against it.
-        blockByTanks(dt);
+        // Defenders block the road: a ball right behind a standing defender stops and pushes against it.
+        blockByDefenders(dt);
 
         // Polymorphism: every Entity updates itself in its own way (enemies move, Pokemon cool down).
         List<Entity> all = new ArrayList<>(pokemon);
@@ -123,7 +123,7 @@ public class GameLogic {
             e.update(dt);
         }
 
-        // Polymorphism: each Pokemon attacks with its own move (tanks override tryAttack and never do).
+        // Polymorphism: each Pokemon attacks with its own move (defenders override tryAttack and never do).
         for (Pokemon p : pokemon) {
             p.tryAttack(enemies, effects);
         }
@@ -134,15 +134,15 @@ public class GameLogic {
     }
 
     /**
-     * Each enemy that has reached a standing tank (within {@link #BLOCK_REACH} behind it on the road)
-     * stops for this frame and hurts the tank by its contact damage. When the tank faints the
+     * Each enemy that has reached a standing defender (within {@link #BLOCK_REACH} behind it on the road)
+     * stops for this frame and hurts the defender by its contact damage. When the defender faints the
      * balls walk on.
      */
-    private void blockByTanks(double dt) {
+    private void blockByDefenders(double dt) {
         for (Enemy e : enemies) {
             e.setBlocked(false);
             for (Pokemon p : pokemon) {
-                if (p instanceof TankPokemon tank && tank.blocksRoad()) {
+                if (p instanceof DefensePokemon tank && tank.blocksRoad()) {
                     double gap = tank.getPathDistance() - e.getDistanceTravelled();
                     if (gap >= 0 && gap <= BLOCK_REACH) {
                         e.setBlocked(true);
@@ -154,13 +154,13 @@ public class GameLogic {
         }
     }
 
-    /** True if at least one tank is on the map. */
-    public boolean hasTanks() {
-        return pokemon.stream().anyMatch(p -> p instanceof TankPokemon);
+    /** True if at least one defender is on the map. */
+    public boolean hasDefenders() {
+        return pokemon.stream().anyMatch(p -> p instanceof DefensePokemon);
     }
 
     /**
-     * Where species may go: tanks on the road (close to its middle, inside the map), everyone
+     * Where species may go: defenders on the road (close to its middle, inside the map), everyone
      * else on free grass. Two Pokemon can never stand on top of each other.
      */
     public boolean canPlace(PokemonSpecies species, double x, double y) {
@@ -169,7 +169,7 @@ public class GameLogic {
         }
         double margin = GameMap.TILE / 2;
         if (x < margin || y < margin || x > GameMap.WIDTH - margin || y > GameMap.HEIGHT - margin
-                || map.getPath().distanceToPath(x, y) > TANK_SNAP) {
+                || map.getPath().distanceToPath(x, y) > DEFENSE_SNAP) {
             return false;
         }
         Point spot = map.getPath().pointAt(map.getPath().project(x, y));
@@ -237,7 +237,7 @@ public class GameLogic {
             double along = map.getPath().project(x, y);
             Point spot = map.getPath().pointAt(along);
             p = species.create(spot.x(), spot.y());
-            ((TankPokemon) p).setPathDistance(along);
+            ((DefensePokemon) p).setPathDistance(along);
         } else {
             p = species.create(x, y);
         }
@@ -264,12 +264,12 @@ public class GameLogic {
     /** Buys a Poke Mart item: every Pokemon gets its boost for {@link Item#DURATION} more seconds. */
     public boolean buyItem(Item item) {
         if (item.isInstant()) {
-            // X HP: heal every tank right now (only worth buying when there is a tank)
-            if (isGameOver() || !hasTanks() || !wallet.spend(item.getCost())) {
+            // X HP: heal every defender right now (only worth buying when there is a defender)
+            if (isGameOver() || !hasDefenders() || !wallet.spend(item.getCost())) {
                 return false;
             }
             for (Pokemon p : pokemon) {
-                if (p instanceof TankPokemon tank) {
+                if (p instanceof DefensePokemon tank) {
                     tank.heal();
                     effects.add(new PopEffect(tank.getX(), tank.getY(), "#66bb6a"));
                 }

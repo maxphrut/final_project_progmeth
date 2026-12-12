@@ -25,8 +25,6 @@ public record Decoration(Kind kind, int col, int row, int w, int h) {
         POKE_MART(true),
         TREE(true),
         POND(true),
-        /** Sea around an island. */
-        WATER(true),
         FLOWERS(false),
         TALL_GRASS(false);
 

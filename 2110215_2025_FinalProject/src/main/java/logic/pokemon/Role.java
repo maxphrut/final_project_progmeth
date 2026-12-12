@@ -6,10 +6,10 @@ package logic.pokemon;
  */
 public enum Role {
     /** Deals the damage (red sword badge). */
-    ATTACK("Attack", "#ff5a4a", "#b3141e", "role_attacker",
+    ATTACK("Attack", "#ff5a4a", "#b3141e", "role_attack",
             "Put it on the grass beside the road: it hits the balls that come into its range."),
     /** Placed on the road: balls must break through it before they can pass (blue armour badge). */
-    DEFENSE("Defense", "#4fb3ff", "#0b4fd6", "role_tank",
+    DEFENSE("Defense", "#4fb3ff", "#0b4fd6", "role_defense",
             "Put it ON the road: it never attacks, it just stops the balls. Fainted? Up again after 12 s. Heal it with X HP.");
 
     private final String label;

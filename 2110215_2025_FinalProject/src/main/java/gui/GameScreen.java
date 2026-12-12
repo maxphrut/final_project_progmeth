@@ -25,7 +25,7 @@ import logic.game.GameLogic;
 import logic.game.GameMap;
 import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
-import logic.pokemon.TankPokemon;
+import logic.pokemon.DefensePokemon;
 import sharedobject.ResourceLoader;
 import sharedobject.SoundManager;
 
@@ -259,7 +259,7 @@ public class GameScreen extends BorderPane {
             double gx = mouseX;
             double gy = mouseY;
             if (species.getRole() == logic.pokemon.Role.DEFENSE) {
-                // tanks snap to the middle of the road
+                // defenders snap to the middle of the road
                 var spot = game.getMap().getPath().pointAt(game.getMap().getPath().project(mouseX, mouseY));
                 gx = spot.x();
                 gy = spot.y();
@@ -268,8 +268,8 @@ public class GameScreen extends BorderPane {
         }
 
         for (Pokemon p : game.getPokemon()) {
-            boolean fainted = p instanceof TankPokemon t && t.isDead();
-            gc.setGlobalAlpha(fainted ? 0.45 : 1); // a fainted tank lies there faded
+            boolean fainted = p instanceof DefensePokemon t && t.isDead();
+            gc.setGlobalAlpha(fainted ? 0.45 : 1); // a fainted defender lies there faded
             drawPokemon(gc, p);
             gc.setGlobalAlpha(1);
         }
@@ -284,10 +284,10 @@ public class GameScreen extends BorderPane {
         for (AttackEffect e : game.getEffects()) {
             e.render(gc);
         }
-        // tank health on top of every sprite and move label, so it is never hidden
+        // defender health on top of every sprite and move label, so it is never hidden
         for (Pokemon p : game.getPokemon()) {
-            if (p instanceof TankPokemon tank) {
-                drawTankStatus(gc, tank);
+            if (p instanceof DefensePokemon tank) {
+                drawDefenseStatus(gc, tank);
             }
         }
         ambience.drawSky(gc, time);
@@ -355,8 +355,8 @@ public class GameScreen extends BorderPane {
         }
     }
 
-    /** A tank's health bar above it, or a grey "FAINTED" plate with the seconds until it gets up. */
-    private void drawTankStatus(GraphicsContext gc, TankPokemon tank) {
+    /** A defender's health bar above it, or a grey "FAINTED" plate with the seconds until it gets up. */
+    private void drawDefenseStatus(GraphicsContext gc, DefensePokemon tank) {
         double w = 44;
         double x = tank.getX() - w / 2;
         double y = tank.getY() + 22;
@@ -364,7 +364,7 @@ public class GameScreen extends BorderPane {
         gc.fillRoundRect(x - 2, y - 2, w + 4, 9, 4, 4);
         if (tank.isDead()) {
             gc.setFill(Color.web("#9e9e9e"));
-            gc.fillRoundRect(x, y, w * (1 - tank.getReviveIn() / TankPokemon.REVIVE_TIME), 5, 3, 3);
+            gc.fillRoundRect(x, y, w * (1 - tank.getReviveIn() / DefensePokemon.REVIVE_TIME), 5, 3, 3);
             gc.setFont(Font.font("Consolas", FontWeight.BOLD, 10));
             gc.setTextAlign(TextAlignment.CENTER);
             gc.setFill(Color.web("#eeeeee"));

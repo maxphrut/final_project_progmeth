@@ -60,8 +60,8 @@ public enum GameMap {
     }
 
     /**
-     * The hand-placed town, then a border on every free edge tile (trees, or sea on an island),
-     * then flowers and tall grass (and palm trees on an island) scattered on free tiles. A fixed seed per map gives the same picture every game.
+     * The hand-placed town, then a border of trees on every free edge tile, then flowers and tall
+     * grass scattered on free tiles. A fixed seed per map gives the same picture every game.
      */
     private List<Decoration> buildScenery(Decoration[] town) {
         List<Decoration> list = new ArrayList<>(List.of(town));
@@ -73,8 +73,7 @@ public enum GameMap {
             for (int r = 0; r < ROWS; r++) {
                 boolean edge = c == 0 || r == 0 || c == COLUMNS - 1 || r == ROWS - 1;
                 if (edge && !used[c][r] && tileClearance(c, r) >= SCENERY_CLEARANCE) {
-                    Kind border = theme == Theme.ISLAND ? Kind.WATER : Kind.TREE;
-                    Decoration tree = new Decoration(border, c, r, 1, 1);
+                    Decoration tree = new Decoration(Kind.TREE, c, r, 1, 1);
                     list.add(tree);
                     mark(used, tree);
                 }
@@ -87,11 +86,7 @@ public enum GameMap {
                 if (used[c][r] || tileClearance(c, r) < PLANT_CLEARANCE) {
                     continue;
                 }
-                if (theme == Theme.ISLAND && roll > 0.93 && tileClearance(c, r) >= SCENERY_CLEARANCE) {
-                    Decoration palm = new Decoration(Kind.TREE, c, r, 1, 1);
-                    list.add(palm);
-                    mark(used, palm);
-                } else if (roll < 0.12) {
+                if (roll < 0.12) {
                     list.add(new Decoration(Kind.FLOWERS, c, r, 1, 1));
                 } else if (roll < 0.22) {
                     list.add(new Decoration(Kind.TALL_GRASS, c, r, 1, 1));
@@ -135,7 +130,7 @@ public enum GameMap {
         return decorations;
     }
 
-    /** What the map looks like: town, cave, island, volcano or snow. */
+    /** What the map looks like: town or volcano. */
     public Theme getTheme() {
         return theme;
     }

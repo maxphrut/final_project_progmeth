@@ -22,7 +22,7 @@ public abstract class Enemy extends Entity implements Damageable {
     private double distanceTravelled;
     private boolean reachedEnd;
     private double flashTimer;
-    /** Set by the game each frame while a tank stands right in front of this enemy. */
+    /** Set by the game each frame while a defender stands right in front of this enemy. */
     private boolean blocked;
 
     /** An enemy with maxHp health, already startDistance pixels along the road. */
@@ -57,7 +57,7 @@ public abstract class Enemy extends Entity implements Damageable {
             flashTimer = Math.max(0, flashTimer - dt);
         }
         if (isDestroyed() || blocked) {
-            return; // pushing against a tank: it cannot move on until the tank faints
+            return; // pushing against a defender: it cannot move on until the defender faints
         }
         moveAlong(getSpeed() * dt);
     }
@@ -124,7 +124,7 @@ public abstract class Enemy extends Entity implements Damageable {
         return flashTimer > 0;
     }
 
-    /** The game sets this every frame: true while a standing tank blocks the way. */
+    /** The game sets this every frame: true while a standing defender blocks the way. */
     public void setBlocked(boolean blocked) {
         this.blocked = blocked;
     }
@@ -134,7 +134,7 @@ public abstract class Enemy extends Entity implements Damageable {
     }
 
     /**
-     * Damage per second this enemy does to a tank it pushes against. Balls and bosses override it
+     * Damage per second this enemy does to a defender it pushes against. Balls and bosses override it
      * (polymorphism): stronger balls and later bosses push harder.
      */
     public double getContactDps() {

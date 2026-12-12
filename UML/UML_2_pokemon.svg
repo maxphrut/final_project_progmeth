@@ -5,7 +5,7 @@
  -->
 <!-- Title: UML_2_pokemon Pages: 1 -->
 <svg width="1372pt" height="1985pt"
- viewBox="0.00 0.00 1372.00 1985.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:c2pa="http://c2pa.org/manifest">
+ viewBox="0.00 0.00 1372.00 1985.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1981)">
 <title>UML_2_pokemon</title>
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-1981 1368,-1981 1368,4 -4,4"/>
@@ -27,7 +27,7 @@
 <text text-anchor="start" x="932" y="-833.5" font-family="Helvetica,sans-Serif" font-size="10.00"># performAttack(Enemy, List&lt;? extends Enemy&gt;, List&lt;AttackEffect&gt;) : void</text>
 </g>
 <!-- logic.pokemon.Pokemon -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>logic.pokemon.Pokemon</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="472,-1929.5 472,-1956.5 857,-1956.5 857,-1929.5 472,-1929.5"/>
 <polygon fill="none" stroke="black" points="472,-1929.5 472,-1956.5 857,-1956.5 857,-1929.5 472,-1929.5"/>
@@ -128,8 +128,45 @@
 <path fill="none" stroke="black" stroke-width="1.3" d="M1093.51,-898.85C1049.66,-960.68 958.12,-1089.76 870.78,-1212.92"/>
 <polygon fill="none" stroke="black" stroke-width="1.3" points="867.69,-1211.22 864.77,-1221.4 873.4,-1215.27 867.69,-1211.22"/>
 </g>
-<!-- logic.pokemon.FormGuide -->
+<!-- logic.pokemon.DefensePokemon -->
 <g id="node2" class="node">
+<title>logic.pokemon.DefensePokemon</title>
+<polygon fill="#e3f2fd" stroke="transparent" points="205,-967.5 205,-994.5 589,-994.5 589,-967.5 205,-967.5"/>
+<polygon fill="none" stroke="black" points="205,-967.5 205,-994.5 589,-994.5 589,-967.5 205,-967.5"/>
+<text text-anchor="start" x="372.5" y="-984.3" font-family="Helvetica,sans-Serif" font-size="9.00">«abstract»</text>
+<text text-anchor="start" x="348.5" y="-974.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="10.00">DefensePokemon</text>
+<polygon fill="none" stroke="black" points="205,-909.5 205,-967.5 589,-967.5 589,-909.5 205,-909.5"/>
+<text text-anchor="start" x="209" y="-956.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ REVIVE_TIME : double</text>
+<text text-anchor="start" x="209" y="-946.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; maxHp : int[]</text>
+<text text-anchor="start" x="209" y="-936.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; damage : double</text>
+<text text-anchor="start" x="209" y="-926.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; faintTimer : double</text>
+<text text-anchor="start" x="209" y="-916.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pathDistance : double</text>
+<polygon fill="none" stroke="black" points="205,-725.5 205,-909.5 589,-909.5 589,-725.5 205,-725.5"/>
+<text text-anchor="start" x="209" y="-897.5" font-family="Helvetica,sans-Serif" font-size="10.00"># DefensePokemon(double, double, List&lt;Stage&gt;, int...)</text>
+<text text-anchor="start" x="209" y="-886.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getMaxHp() : int</text>
+<text text-anchor="start" x="209" y="-875.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getHp() : int</text>
+<text text-anchor="start" x="209" y="-864.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ takeHit(double) : void</text>
+<text text-anchor="start" x="209" y="-853.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ takeDamage(int) : void</text>
+<text text-anchor="start" x="209" y="-842.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ heal(double) : double</text>
+<text text-anchor="start" x="209" y="-831.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ heal() : void</text>
+<text text-anchor="start" x="209" y="-820.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isDead() : boolean</text>
+<text text-anchor="start" x="209" y="-809.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getReviveIn() : double</text>
+<text text-anchor="start" x="209" y="-798.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ update(double) : void</text>
+<text text-anchor="start" x="209" y="-787.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ tryAttack(List&lt;? extends Enemy&gt;, List&lt;AttackEffect&gt;) : boolean</text>
+<text text-anchor="start" x="209" y="-776.5" font-family="Helvetica,sans-Serif" font-size="10.00"># performAttack(Enemy, List&lt;? extends Enemy&gt;, List&lt;AttackEffect&gt;) : void</text>
+<text text-anchor="start" x="209" y="-765.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ blocksRoad() : boolean</text>
+<text text-anchor="start" x="209" y="-754.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPathDistance() : double</text>
+<text text-anchor="start" x="209" y="-743.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPathDistance(double) : void</text>
+<text text-anchor="start" x="209" y="-732.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ describeStage(int) : String</text>
+</g>
+<!-- logic.pokemon.DefensePokemon&#45;&gt;logic.pokemon.Pokemon -->
+<g id="edge2" class="edge">
+<title>logic.pokemon.DefensePokemon&#45;&gt;logic.pokemon.Pokemon</title>
+<path fill="none" stroke="black" stroke-width="1.3" d="M454.11,-999.05C459.61,-1012.29 465.37,-1026.15 471.33,-1040.49"/>
+<polygon fill="none" stroke="black" stroke-width="1.3" points="468.2,-1042.09 475.27,-1049.99 474.66,-1039.41 468.2,-1042.09"/>
+</g>
+<!-- logic.pokemon.FormGuide -->
+<g id="node3" class="node">
 <title>logic.pokemon.FormGuide</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="1118,-218.5 1118,-237.5 1340,-237.5 1340,-218.5 1118,-218.5"/>
 <polygon fill="none" stroke="black" points="1118,-218.5 1118,-237.5 1340,-237.5 1340,-218.5 1118,-218.5"/>
@@ -147,7 +184,7 @@
 <text text-anchor="start" x="1122" y="-119.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">&#45; notes() : Map&lt;String, String&gt;</text>
 </g>
 <!-- logic.pokemon.PokemonSpecies -->
-<g id="node8" class="node">
+<g id="node9" class="node">
 <title>logic.pokemon.PokemonSpecies</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="1082,-632 1082,-659 1340,-659 1340,-632 1082,-632"/>
 <polygon fill="none" stroke="black" points="1082,-632 1082,-659 1340,-659 1340,-632 1082,-632"/>
@@ -183,7 +220,7 @@
 </g>
 <!-- logic.pokemon.FormGuide&#45;&gt;logic.pokemon.PokemonSpecies -->
 <!-- logic.pokemon.Froakie -->
-<g id="node3" class="node">
+<g id="node4" class="node">
 <title>logic.pokemon.Froakie</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="657,-543 657,-562 1041,-562 1041,-543 657,-543"/>
 <polygon fill="none" stroke="black" points="657,-543 657,-562 1041,-562 1041,-543 657,-543"/>
@@ -198,13 +235,13 @@
 <text text-anchor="start" x="661" y="-470" font-family="Helvetica,sans-Serif" font-size="10.00">~ throwAt(Enemy) : ProjectileEffect</text>
 </g>
 <!-- logic.pokemon.Froakie&#45;&gt;logic.pokemon.Pokemon -->
-<g id="edge3" class="edge">
+<g id="edge4" class="edge">
 <title>logic.pokemon.Froakie&#45;&gt;logic.pokemon.Pokemon</title>
 <path fill="none" stroke="black" stroke-width="1.3" d="M816.73,-566.65C793.32,-607.5 763.05,-666.35 747,-722 717.89,-822.93 698.78,-933.83 686.28,-1039.6"/>
 <polygon fill="none" stroke="black" stroke-width="1.3" points="682.78,-1039.48 685.1,-1049.82 689.73,-1040.29 682.78,-1039.48"/>
 </g>
 <!-- logic.pokemon.Gible -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>logic.pokemon.Gible</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="693,-190.5 693,-209.5 1077,-209.5 1077,-190.5 693,-190.5"/>
 <polygon fill="none" stroke="black" points="693,-190.5 693,-209.5 1077,-209.5 1077,-190.5 693,-190.5"/>
@@ -216,13 +253,13 @@
 <text text-anchor="start" x="697" y="-148.5" font-family="Helvetica,sans-Serif" font-size="10.00"># performAttack(Enemy, List&lt;? extends Enemy&gt;, List&lt;AttackEffect&gt;) : void</text>
 </g>
 <!-- logic.pokemon.Gible&#45;&gt;logic.pokemon.Pokemon -->
-<g id="edge4" class="edge">
+<g id="edge5" class="edge">
 <title>logic.pokemon.Gible&#45;&gt;logic.pokemon.Pokemon</title>
 <path fill="none" stroke="black" stroke-width="1.3" d="M823.5,-213.67C756.8,-255.45 657.12,-322.69 637,-363 606.46,-424.18 616.68,-751.06 632.61,-1039.43"/>
 <polygon fill="none" stroke="black" stroke-width="1.3" points="629.13,-1039.88 633.17,-1049.67 636.11,-1039.49 629.13,-1039.88"/>
 </g>
 <!-- logic.pokemon.Munchlax -->
-<g id="node5" class="node">
+<g id="node6" class="node">
 <title>logic.pokemon.Munchlax</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="432,-522 432,-541 579,-541 579,-522 432,-522"/>
 <polygon fill="none" stroke="black" points="432,-522 432,-541 579,-541 579,-522 432,-522"/>
@@ -232,45 +269,14 @@
 <polygon fill="none" stroke="black" points="432,-484 432,-503 579,-503 579,-484 432,-484"/>
 <text text-anchor="start" x="436" y="-491" font-family="Helvetica,sans-Serif" font-size="10.00">+ Munchlax(double, double)</text>
 </g>
-<!-- logic.pokemon.TankPokemon -->
-<g id="node11" class="node">
-<title>logic.pokemon.TankPokemon</title>
-<polygon fill="#e3f2fd" stroke="transparent" points="205,-967.5 205,-994.5 589,-994.5 589,-967.5 205,-967.5"/>
-<polygon fill="none" stroke="black" points="205,-967.5 205,-994.5 589,-994.5 589,-967.5 205,-967.5"/>
-<text text-anchor="start" x="372.5" y="-984.3" font-family="Helvetica,sans-Serif" font-size="9.00">«abstract»</text>
-<text text-anchor="start" x="358" y="-974.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-style="italic" font-size="10.00">TankPokemon</text>
-<polygon fill="none" stroke="black" points="205,-909.5 205,-967.5 589,-967.5 589,-909.5 205,-909.5"/>
-<text text-anchor="start" x="209" y="-956.5" font-family="Helvetica,sans-Serif" text-decoration="underline" font-size="10.00">+ REVIVE_TIME : double</text>
-<text text-anchor="start" x="209" y="-946.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; maxHp : int[]</text>
-<text text-anchor="start" x="209" y="-936.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; damage : double</text>
-<text text-anchor="start" x="209" y="-926.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; faintTimer : double</text>
-<text text-anchor="start" x="209" y="-916.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pathDistance : double</text>
-<polygon fill="none" stroke="black" points="205,-725.5 205,-909.5 589,-909.5 589,-725.5 205,-725.5"/>
-<text text-anchor="start" x="209" y="-897.5" font-family="Helvetica,sans-Serif" font-size="10.00"># TankPokemon(double, double, List&lt;Stage&gt;, int...)</text>
-<text text-anchor="start" x="209" y="-886.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getMaxHp() : int</text>
-<text text-anchor="start" x="209" y="-875.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getHp() : int</text>
-<text text-anchor="start" x="209" y="-864.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ takeHit(double) : void</text>
-<text text-anchor="start" x="209" y="-853.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ takeDamage(int) : void</text>
-<text text-anchor="start" x="209" y="-842.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ heal(double) : double</text>
-<text text-anchor="start" x="209" y="-831.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ heal() : void</text>
-<text text-anchor="start" x="209" y="-820.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ isDead() : boolean</text>
-<text text-anchor="start" x="209" y="-809.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getReviveIn() : double</text>
-<text text-anchor="start" x="209" y="-798.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ update(double) : void</text>
-<text text-anchor="start" x="209" y="-787.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ tryAttack(List&lt;? extends Enemy&gt;, List&lt;AttackEffect&gt;) : boolean</text>
-<text text-anchor="start" x="209" y="-776.5" font-family="Helvetica,sans-Serif" font-size="10.00"># performAttack(Enemy, List&lt;? extends Enemy&gt;, List&lt;AttackEffect&gt;) : void</text>
-<text text-anchor="start" x="209" y="-765.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ blocksRoad() : boolean</text>
-<text text-anchor="start" x="209" y="-754.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPathDistance() : double</text>
-<text text-anchor="start" x="209" y="-743.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setPathDistance(double) : void</text>
-<text text-anchor="start" x="209" y="-732.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ describeStage(int) : String</text>
-</g>
-<!-- logic.pokemon.Munchlax&#45;&gt;logic.pokemon.TankPokemon -->
-<g id="edge5" class="edge">
-<title>logic.pokemon.Munchlax&#45;&gt;logic.pokemon.TankPokemon</title>
+<!-- logic.pokemon.Munchlax&#45;&gt;logic.pokemon.DefensePokemon -->
+<g id="edge6" class="edge">
+<title>logic.pokemon.Munchlax&#45;&gt;logic.pokemon.DefensePokemon</title>
 <path fill="none" stroke="black" stroke-width="1.3" d="M495.13,-545.58C483.27,-583.53 462.53,-649.85 443.17,-711.79"/>
 <polygon fill="none" stroke="black" stroke-width="1.3" points="439.72,-711.1 440.08,-721.69 446.4,-713.19 439.72,-711.1"/>
 </g>
 <!-- logic.pokemon.Onix -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>logic.pokemon.Onix</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="530,-184.5 530,-203.5 652,-203.5 652,-184.5 530,-184.5"/>
 <polygon fill="none" stroke="black" points="530,-184.5 530,-203.5 652,-203.5 652,-184.5 530,-184.5"/>
@@ -280,14 +286,14 @@
 <polygon fill="none" stroke="black" points="530,-146.5 530,-165.5 652,-165.5 652,-146.5 530,-146.5"/>
 <text text-anchor="start" x="534" y="-153.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ Onix(double, double)</text>
 </g>
-<!-- logic.pokemon.Onix&#45;&gt;logic.pokemon.TankPokemon -->
-<g id="edge6" class="edge">
-<title>logic.pokemon.Onix&#45;&gt;logic.pokemon.TankPokemon</title>
+<!-- logic.pokemon.Onix&#45;&gt;logic.pokemon.DefensePokemon -->
+<g id="edge7" class="edge">
+<title>logic.pokemon.Onix&#45;&gt;logic.pokemon.DefensePokemon</title>
 <path fill="none" stroke="black" stroke-width="1.3" d="M578.23,-208.12C564.88,-237.98 541.47,-282.45 510,-312 473.92,-345.88 437.36,-321.11 411,-363 375.7,-419.09 377.75,-586.83 385.01,-711.91"/>
 <polygon fill="none" stroke="black" stroke-width="1.3" points="381.53,-712.2 385.62,-721.98 388.51,-711.79 381.53,-712.2"/>
 </g>
 <!-- logic.pokemon.Stage -->
-<g id="node10" class="node">
+<g id="node11" class="node">
 <title>logic.pokemon.Stage</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="217,-280.5 217,-307.5 490,-307.5 490,-280.5 217,-280.5"/>
 <polygon fill="none" stroke="black" points="217,-280.5 217,-307.5 490,-307.5 490,-280.5 217,-280.5"/>
@@ -318,7 +324,7 @@
 <text text-anchor="start" x="221" y="-49.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ heightM() : double</text>
 </g>
 <!-- logic.pokemon.Pokemon&#45;&gt;logic.pokemon.Stage -->
-<g id="edge7" class="edge">
+<g id="edge8" class="edge">
 <title>logic.pokemon.Pokemon&#45;&gt;logic.pokemon.Stage</title>
 <path fill="none" stroke="#78909c" d="M463.27,-1195.7C409.36,-1131.39 346.48,-1069.43 277,-1024 241.54,-1000.81 210.73,-1032.66 185,-999 110.23,-901.2 119.93,-826.51 185,-722 200.71,-696.77 288.07,-687.42 305,-663 342.09,-609.49 351.96,-445.35 353.92,-322.43"/>
 <polygon fill="#78909c" stroke="#78909c" points="354.07,-312.16 358.42,-322.22 354,-317.16 353.92,-322.16 353.92,-322.16 353.92,-322.16 354,-317.16 349.42,-322.09 354.07,-312.16 354.07,-312.16"/>
@@ -339,14 +345,14 @@
 <text text-anchor="start" x="28" y="-140.5" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 </g>
 <!-- logic.pokemon.Pokemon&#45;&gt;logic.pokemon.TargetMode -->
-<g id="edge8" class="edge">
+<g id="edge9" class="edge">
 <title>logic.pokemon.Pokemon&#45;&gt;logic.pokemon.TargetMode</title>
 <path fill="none" stroke="#78909c" d="M463.4,-1377.16C341.83,-1287.67 196.93,-1156.11 126,-999 5.99,-733.18 60.85,-368.29 88,-231.36"/>
 <polygon fill="#78909c" stroke="#78909c" points="89.98,-221.51 92.42,-232.2 88.99,-226.41 88,-231.31 88,-231.31 88,-231.31 88.99,-226.41 83.59,-230.43 89.98,-221.51 89.98,-221.51"/>
 <text text-anchor="middle" x="79" y="-690.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#546e7a">targetMode</text>
 </g>
 <!-- logic.pokemon.Role -->
-<g id="node9" class="node">
+<g id="node10" class="node">
 <title>logic.pokemon.Role</title>
 <polygon fill="#e3f2fd" stroke="transparent" points="768,-919.5 768,-946.5 887,-946.5 887,-919.5 768,-919.5"/>
 <polygon fill="none" stroke="black" points="768,-919.5 768,-946.5 887,-946.5 887,-919.5 768,-919.5"/>
@@ -368,11 +374,5 @@
 <text text-anchor="start" x="772" y="-781.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getIconKey() : String</text>
 </g>
 <!-- logic.pokemon.PokemonSpecies&#45;&gt;logic.pokemon.Role -->
-<!-- logic.pokemon.TankPokemon&#45;&gt;logic.pokemon.Pokemon -->
-<g id="edge10" class="edge">
-<title>logic.pokemon.TankPokemon&#45;&gt;logic.pokemon.Pokemon</title>
-<path fill="none" stroke="black" stroke-width="1.3" d="M454.11,-999.05C459.61,-1012.29 465.37,-1026.15 471.33,-1040.49"/>
-<polygon fill="none" stroke="black" stroke-width="1.3" points="468.2,-1042.09 475.27,-1049.99 474.66,-1039.41 468.2,-1042.09"/>
 </g>
-</g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNzc0NTZkZi1jY2QxLTRjZDAtOWZkMS1iMTU5NjcyNDdkNWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLEx3oRFyAiVsYK6lmAob1QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMTQzOGE4MC01ZGM2LTQ4ZmQtOGM3Yy1kZDZmNDlhMTE4NjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopkmJmVPdBpkhuqK8aN5y8AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggyu9oUcwAr5mw9WBN8h/jqJ06AtDeXKMN3Zx6yqSJ22qkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHrMWT7Sf0vU9pzYxilLhesAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHqH4keHag2C36VRxga03zAZWtsWfSckW3IuYK7fgUhwZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZ7nZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ3NzQ1NmRmLWNjZDEtNGNkMC05ZmQxLWIxNTk2NzI0N2Q1YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI0OWMyYzgyLWRkMzEtNGFkMC1hYjI3LTE4M2JmODViN2M3YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDK72hRzACvmbD1YE3yH+OonToC0N5cow3dnHrKpInbaqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggustsHxtRShAomc+ep+LL++297KYVNtS+3POuu61EAjeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOFZRDjqeQMLMyi27YKndOiV8Toh7feLgDh5GGmJAWtF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBZYCO9Pn7n3c4bdPrJFsmPBmKVEI2gVCJf/ZInH4VAZuvHmj/bXlHVvIW0//ixWvT7cBwwFQ9XPg1PPwYAEz7o=</c2pa:manifest></metadata></svg>
+</svg>

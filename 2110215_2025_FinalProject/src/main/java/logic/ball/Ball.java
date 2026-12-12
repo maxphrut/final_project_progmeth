@@ -68,7 +68,7 @@ public class Ball extends Enemy {
         return type.getTotalHp() - (type.getHp() - getHp());
     }
 
-    /** Stronger balls push harder against a tank: about the square root of their health. */
+    /** Stronger balls push harder against a defender: about the square root of their health. */
     @Override
     public double getContactDps() {
         return Math.max(1, Math.round(Math.sqrt(type.getHp())));

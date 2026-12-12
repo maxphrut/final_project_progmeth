@@ -18,8 +18,7 @@ import java.util.List;
  *   soft shadows of clouds drifting by.</li>
  * </ul>
  * What drifts in the air depends on the map's {@link Theme}: butterflies and leaves in town,
- * dust and a dark edge in the cave, embers and ash on the volcano, snowflakes on the peak, waves
- * on the island's sea.
+ * embers and ash on the volcano.
  * Everything is a pure function of the time, so it freezes when the game is paused and costs no
  * game logic.
  */
@@ -35,7 +34,6 @@ public class MapAmbience {
     private final List<Decoration> ponds = new ArrayList<>();
     private final List<Decoration> trees = new ArrayList<>();
     private final List<Decoration> centers = new ArrayList<>();
-    private final List<Decoration> sea = new ArrayList<>();
     private final Theme theme;
 
     public MapAmbience(GameMap map) {
@@ -46,7 +44,6 @@ public class MapAmbience {
                 case POND -> ponds.add(d);
                 case TREE -> trees.add(d);
                 case POKEMON_CENTER -> centers.add(d);
-                case WATER -> sea.add(d);
                 default -> { }
             }
         }
@@ -66,12 +63,6 @@ public class MapAmbience {
                 drawSparkles(gc, d, time);
             }
         }
-        for (Decoration d : sea) {
-            double a = 0.25 + 0.25 * Math.sin(time * 2 + d.col() * 0.9 + d.row() * 1.3);
-            double off = (time * 6 + d.row() * 9) % (T - 14);
-            gc.setFill(Color.web("#e3f6ff", a));
-            gc.fillRect(d.col() * T + 4 + off, d.row() * T + 20, 10, 3);
-        }
         for (Decoration d : centers) {
             double glow = 0.25 + 0.2 * Math.sin(time * 3);
             double doorX = (d.col() + d.w() / 2) * T;
@@ -84,22 +75,10 @@ public class MapAmbience {
     /** Things in the air; draw after the Pokemon, balls and attacks. */
     public void drawSky(GraphicsContext gc, double time) {
         switch (theme) {
-            case CAVE -> {
-                drawDust(gc, time);
-                drawDarkEdges(gc);
-            }
             case VOLCANO -> {
                 drawEmbers(gc, time);
                 gc.setFill(Color.web("#ff5722", 0.05 + 0.02 * Math.sin(time * 1.5)));
                 gc.fillRect(0, 0, GameMap.WIDTH, GameMap.HEIGHT);
-            }
-            case SNOW -> {
-                drawCloudShadows(gc, time);
-                drawSnow(gc, time);
-            }
-            case ISLAND -> {
-                drawCloudShadows(gc, time);
-                drawButterflies(gc, time);
             }
             default -> {
                 drawCloudShadows(gc, time);
@@ -107,27 +86,6 @@ public class MapAmbience {
                 drawButterflies(gc, time);
             }
         }
-    }
-
-    /** Light specks floating slowly in the cave air. */
-    private static void drawDust(GraphicsContext gc, double time) {
-        for (int i = 0; i < 24; i++) {
-            double x = (i * 97 + time * (4 + i % 5)) % GameMap.WIDTH;
-            double y = (i * 61 + Math.sin(time * 0.6 + i) * 20 + GameMap.HEIGHT) % GameMap.HEIGHT;
-            gc.setFill(Color.web("#fff3c4", 0.25 + 0.2 * Math.sin(time * 2 + i)));
-            gc.fillRect(x, y, 3, 3);
-        }
-    }
-
-    /** Darkness creeping in from the cave's edges, so the middle feels lit by lanterns. */
-    private static void drawDarkEdges(GraphicsContext gc) {
-        javafx.scene.paint.RadialGradient dark = new javafx.scene.paint.RadialGradient(0, 0,
-                GameMap.WIDTH / 2, GameMap.HEIGHT / 2, GameMap.WIDTH * 0.62, false,
-                javafx.scene.paint.CycleMethod.NO_CYCLE,
-                new javafx.scene.paint.Stop(0.55, Color.web("#0d0a14", 0)),
-                new javafx.scene.paint.Stop(1, Color.web("#0d0a14", 0.55)));
-        gc.setFill(dark);
-        gc.fillRect(0, 0, GameMap.WIDTH, GameMap.HEIGHT);
     }
 
     /** Embers rising and fading, plus a little grey ash drifting down. */
@@ -145,18 +103,6 @@ public class MapAmbience {
             double y = (i * 83 + time * 18) % GameMap.HEIGHT;
             gc.setFill(Color.web("#bdb3ad", 0.5));
             gc.fillRect(x, y, 3, 2);
-        }
-    }
-
-    /** Snowflakes falling at different speeds and swaying. */
-    private static void drawSnow(GraphicsContext gc, double time) {
-        for (int i = 0; i < 40; i++) {
-            double speed = 25 + (i % 5) * 9;
-            double x = (i * 73 + Math.sin(time + i) * 14 + GameMap.WIDTH) % GameMap.WIDTH;
-            double y = (i * 47 + time * speed) % (GameMap.HEIGHT + 10) - 5;
-            double size = i % 3 == 0 ? 4 : 3;
-            gc.setFill(Color.web("#ffffff", 0.85));
-            gc.fillRect(x, y, size, size);
         }
     }
 
@@ -182,9 +128,7 @@ public class MapAmbience {
      */
     static void drawTallGrass(GraphicsContext gc, double x, double y, double sway, Theme theme) {
         String[] c = switch (theme) {
-            case CAVE -> new String[] {"#4a4a5a", "#34303f", "#7e8f6a"};
             case VOLCANO -> new String[] {"#5a4636", "#3b2c22", "#c08a4a"};
-            case SNOW -> new String[] {"#c9d8e4", "#7f9aa8", "#ffffff"};
             default -> new String[] {"#4f8f42", "#2f6a2a", "#7cc867"};
         };
         gc.setFill(Color.web(c[0]));
