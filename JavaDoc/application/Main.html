@@ -67,7 +67,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#main(java.lang.String%5B%5D)" tabindex="0">main(String[])</a></li>
 <li><a href="#start(javafx.stage.Stage)" tabindex="0">start(Stage)</a></li>
 <li><a href="#showMenu()" tabindex="0">showMenu()</a></li>
-<li><a href="#showHowTo()" tabindex="0">showHowTo()</a></li>
 <li><a href="#showTeamSelect()" tabindex="0">showTeamSelect()</a></li>
 <li><a href="#startGame(java.util.List,logic.game.GameMap)" tabindex="0">startGame(List, GameMap)</a></li>
 </ol>
@@ -141,25 +140,22 @@ main menu -&gt; team and map select -&gt; game.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#main(java.lang.String%5B%5D)" class="member-name-link">main</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showHowTo()" class="member-name-link">showHowTo</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMenu()" class="member-name-link">showMenu</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The How to Play screen (pictures of the game with labels).</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMenu()" class="member-name-link">showMenu</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the main menu.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showTeamSelect()" class="member-name-link">showTeamSelect</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Shows the screen where the player picks 3 Pokemon and a map.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showTeamSelect()" class="member-name-link">showTeamSelect</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#start(javafx.stage.Stage)" class="member-name-link">start</a><wbr>(javafx.stage.Stage&nbsp;primaryStage)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#start(javafx.stage.Stage)" class="member-name-link">start</a><wbr>(javafx.stage.Stage&nbsp;primaryStage)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startGame(java.util.List,logic.game.GameMap)" class="member-name-link">startGame</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../logic/pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;&nbsp;team,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startGame(java.util.List,logic.game.GameMap)" class="member-name-link">startGame</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../logic/pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;&nbsp;team,
  <a href="../logic/game/GameMap.html" title="enum class in logic.game">GameMap</a>&nbsp;map)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the NOW LOADING screen while every picture the team can need is loaded, then starts a
 game with the chosen team and map.</div>
 </div>
@@ -229,19 +225,11 @@ game with the chosen team and map.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="showHowTo()">
-<h3>showHowTo</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showHowTo</span>()</div>
-<div class="block">The How to Play screen (pictures of the game with labels).</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="showTeamSelect()">
 <h3>showTeamSelect</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showTeamSelect</span>()</div>
+<div class="block">Shows the screen where the player picks 3 Pokemon and a map.</div>
 </div>
 </section>
 </li>

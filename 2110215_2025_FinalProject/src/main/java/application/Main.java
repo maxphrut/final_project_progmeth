@@ -39,15 +39,10 @@ public class Main extends Application {
 
     /** Shows the main menu. */
     public void showMenu() {
-        show(new MainMenu(this::showTeamSelect, this::showHowTo, stage::close));
+        show(new MainMenu(this::showTeamSelect, stage::close));
     }
 
     /** Shows the screen where the player picks 3 Pokemon and a map. */
-    /** The How to Play screen (pictures of the game with labels). */
-    public void showHowTo() {
-        show(new gui.HowToPlay(this::showMenu));
-    }
-
     public void showTeamSelect() {
         show(new TeamSelect(this::startGame, this::showMenu));
     }

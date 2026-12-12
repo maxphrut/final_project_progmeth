@@ -17,7 +17,7 @@ import javafx.scene.text.Text;
  */
 public class MainMenu extends VBox {
 
-    public MainMenu(Runnable onPlay, Runnable onHowTo, Runnable onExit) {
+    public MainMenu(Runnable onPlay, Runnable onExit) {
         setAlignment(Pos.CENTER);
         setSpacing(14);
         setPrefSize(GameScreen.WIDTH, GameScreen.HEIGHT);
@@ -31,12 +31,10 @@ public class MainMenu extends VBox {
 
         Button play = menuRow("PLAY");
         play.setOnAction(e -> onPlay.run());
-        Button howTo = menuRow("HOW TO PLAY");
-        howTo.setOnAction(e -> onHowTo.run()); // its own screen with pictures (HowToPlay)
         Button exit = menuRow("EXIT");
         exit.setOnAction(e -> onExit.run());
 
-        VBox menu = new VBox(2, play, howTo, exit);
+        VBox menu = new VBox(2, play, exit);
         menu.setPadding(new Insets(12, 14, 12, 14));
         menu.setMaxWidth(300);
         menu.setStyle(TeamSelect.panel());
