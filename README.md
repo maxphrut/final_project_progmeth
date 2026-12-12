@@ -7,7 +7,7 @@ Final Project, 2110215 Programming Methodology (ภาคการศึกษ�
 - ปัณณทัต มาสันติสุข รหัสนิสิต 6831345621
 - ภฤศ นำศิริกุล รหัสนิสิต 6831357121
 
-เกมป้องกันฐานด้วยโปเกม่อน เขียนด้วย Java 21 และ JavaFX 21 วางโปเกม่อนข้างถนนเพื่อตีลูกโปเกบอลที่ลอยมา รอดให้ครบ 20 wave เพื่อชนะ ทุก wave มีบอสเป็นโปเกม่อนในตำนาน และทุก 10 wave เป็นไททัน
+เกมป้องกันฐานด้วยโปเกม่อน เขียนด้วย Java 21 และ JavaFX 21 เลือกทีม 3 สายจาก 5 สาย (Attack: Charizard, Garchomp, Greninja / Defense: Snorlax, Steelix) วางสาย Attack ข้างถนนเพื่อตีลูกโปเกบอล และวางสาย Defense บนถนนเพื่อขวาง รอดให้ครบ 20 wave เพื่อชนะ ทุก wave มีบอสเป็นโปเกม่อนในตำนาน และทุก 10 wave เป็นไททัน
 
 ## ในนี้มีอะไรบ้าง
 
@@ -34,7 +34,7 @@ java -jar PokemonTowerDefense-1.0.jar
 ```
 cd 2110215_2025_FinalProject
 gradlew run        # เล่นเกม
-gradlew test       # JUnit 5: 99 เทสต์
+gradlew test       # JUnit 5: 85 เทสต์
 gradlew javadoc    # สร้าง JavaDoc ที่ build/docs/javadoc
 gradlew jar        # สร้าง build/libs/PokemonTowerDefense-1.0.jar
 ```
@@ -47,6 +47,5 @@ gradlew jar        # สร้าง build/libs/PokemonTowerDefense-1.0.jar
 | 1–3 | เลือกโปเกม่อนในร้าน แล้วคลิกบนแมพเพื่อวาง |
 | E / S | Evolve / ขายตัวที่เลือก |
 | Q / W / H | ซื้อ X Attack / X Speed / X HP |
-| R | ท่าไม้ตายของนกในตำนาน |
 | F | ความเร็ว x1 / x2 / x3 |
 | M | ปิด/เปิดเสียง |

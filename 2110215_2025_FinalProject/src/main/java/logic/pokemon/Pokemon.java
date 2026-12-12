@@ -59,8 +59,6 @@ public abstract class Pokemon extends Entity implements Evolvable {
     /** Coins paid for this Pokemon so far (buying it plus every evolution). */
     private int spent;
     /** Damage and attack speed multipliers from Poke Mart items (1 = no item). */
-    /** Damage multiplier from the weather (1.5 for Water in rain, Fire in sun). */
-    private double weatherBoost = 1;
     private double damageBoost = 1;
     private double speedBoost = 1;
 
@@ -391,7 +389,7 @@ public abstract class Pokemon extends Entity implements Evolvable {
 
     /**
      * Extra facts about one form for the team select guide, e.g. a tank's health.
-     * Most Pokemon have none; TankPokemon and HealerPokemon override this (polymorphism).
+     * Most Pokemon have none; TankPokemon overrides this (polymorphism).
      *
      * @param stageIndex index in {@link #getStages()}
      */
@@ -444,18 +442,9 @@ public abstract class Pokemon extends Entity implements Evolvable {
         return getStage().name();
     }
 
-    /** Damage of the current form, raised by X Attack and by weather that suits its type. */
+    /** Damage of the current form, raised by X Attack. */
     public int getDamage() {
-        return (int) Math.round(getStage().damage() * damageBoost * weatherBoost);
-    }
-
-    /** Sets the weather boost for this Pokemon's type (1 = none). The game calls this every frame. */
-    public void setWeatherBoost(double boost) {
-        this.weatherBoost = Math.max(1, boost);
-    }
-
-    public double getWeatherBoost() {
-        return weatherBoost;
+        return (int) Math.round(getStage().damage() * damageBoost);
     }
 
     /** Sets the item boosts (1 = none). The game calls this every frame. */

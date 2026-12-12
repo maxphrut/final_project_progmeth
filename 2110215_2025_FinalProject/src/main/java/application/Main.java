@@ -10,7 +10,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import logic.game.GameMap;
-import logic.ultimate.Bird;
 import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
 
@@ -55,17 +54,17 @@ public class Main extends Application {
 
     /**
      * Shows the NOW LOADING screen while every picture the team can need is loaded, then starts a
-     * game with the chosen team, map and legendary bird.
+     * game with the chosen team and map.
      */
-    public void startGame(List<PokemonSpecies> team, GameMap map, Bird bird) {
-        List<String> keys = new ArrayList<>(List.of("coin", bird.create().getSpriteKey()));
+    public void startGame(List<PokemonSpecies> team, GameMap map) {
+        List<String> keys = new ArrayList<>(List.of("coin"));
         for (PokemonSpecies s : team) {
             for (String form : s.create(0, 0).getAllFormNames()) {
                 keys.add(Pokemon.spriteKeyOf(form));
             }
         }
         LoadingScreen loading = new LoadingScreen(keys, () -> {
-            GameScreen screen = new GameScreen(map, team, bird, this::showMenu);
+            GameScreen screen = new GameScreen(map, team, this::showMenu);
             show(screen);
             screen.start();
         });

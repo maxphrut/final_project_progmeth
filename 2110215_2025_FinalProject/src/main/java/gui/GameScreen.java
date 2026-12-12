@@ -22,13 +22,10 @@ import logic.ball.BallType;
 import logic.base.Enemy;
 import logic.boss.Boss;
 import logic.game.GameLogic;
-import logic.game.FirePatch;
 import logic.game.GameMap;
 import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
 import logic.pokemon.TankPokemon;
-import logic.ultimate.Bird;
-import logic.ultimate.UltimateSkill;
 import sharedobject.ResourceLoader;
 import sharedobject.SoundManager;
 
@@ -73,12 +70,7 @@ public class GameScreen extends BorderPane {
     private double time;
 
     public GameScreen(GameMap map, List<PokemonSpecies> team, Runnable onBackToMenu) {
-        this(map, team, Bird.ARTICUNO, onBackToMenu);
-    }
-
-    /** A game screen whose ultimate gauge belongs to bird. */
-    public GameScreen(GameMap map, List<PokemonSpecies> team, Bird bird, Runnable onBackToMenu) {
-        this.game = new GameLogic(map, team, bird);
+        this.game = new GameLogic(map, team);
         this.hud = new Hud(game);
         this.background = MapRenderer.render(map, false); // tall grass is drawn by the ambience
         this.ambience = new MapAmbience(map);
@@ -93,8 +85,6 @@ public class GameScreen extends BorderPane {
         canvas.setOnMouseClicked(e -> {
             if (e.getButton() == MouseButton.SECONDARY) {
                 cancelPlacing(); // right click: stop placing
-            } else if (Math.hypot(e.getX() - GAUGE_X, e.getY() - GAUGE_Y) <= GAUGE_R) {
-                game.useUltimate(); // the legendary bird's gauge
             } else {
                 handleClick(e.getX(), e.getY());
             }
@@ -158,8 +148,6 @@ public class GameScreen extends BorderPane {
             hud.getEvolveButton().fire();
         } else if (k == KeyCode.S || k == KeyCode.DELETE) {
             hud.getSellButton().fire();
-        } else if (k == KeyCode.R) {
-            game.useUltimate();
         } else if (k == KeyCode.F) {
             hud.getSpeedButton().fire();
         } else if (k == KeyCode.Q) {
@@ -261,9 +249,6 @@ public class GameScreen extends BorderPane {
         }
         gc.drawImage(background, 0, 0);
         ambience.drawGround(gc, time);
-        for (FirePatch f : game.getFires()) {
-            drawFire(gc, f);
-        }
 
         if (selected != null) {
             drawRange(gc, selected.getX(), selected.getY(), selected.getRange(), Color.web("#ffffff", 0.25));
@@ -273,7 +258,7 @@ public class GameScreen extends BorderPane {
             Color ghost = game.canPlace(species, mouseX, mouseY) ? Color.web("#ffffff", 0.3) : Color.web("#ff0000", 0.3);
             double gx = mouseX;
             double gy = mouseY;
-            if (species.getRole() == logic.pokemon.Role.TANK) {
+            if (species.getRole() == logic.pokemon.Role.DEFENSE) {
                 // tanks snap to the middle of the road
                 var spot = game.getMap().getPath().pointAt(game.getMap().getPath().project(mouseX, mouseY));
                 gx = spot.x();
@@ -294,24 +279,6 @@ public class GameScreen extends BorderPane {
             } else if (e instanceof Boss boss) {
                 drawBoss(gc, boss);
             }
-            if (e.isAsleep()) {
-                // Asleep from Sleep Powder: little "z"s floating up beside it
-                gc.setFont(Font.font("Consolas", FontWeight.BOLD, 12));
-                for (int i = 0; i < 3; i++) {
-                    double phase = (time * 0.8 + i / 3.0) % 1;
-                    gc.setFill(Color.web("#e1bee7", 1 - phase));
-                    gc.fillText(i == 2 ? "Z" : "z", e.getX() + 10 + i * 5 + phase * 6, e.getY() - 10 - phase * 22);
-                }
-            }
-            if (e.isSlowed()) {
-                // Frozen by Articuno: an icy ring and a frosty tint
-                double r = e instanceof Boss ? 40 : 15;
-                gc.setFill(Color.web("#b3e5fc", 0.35));
-                gc.fillOval(e.getX() - r, e.getY() - r, 2 * r, 2 * r);
-                gc.setStroke(Color.web("#e1f5fe", 0.9));
-                gc.setLineWidth(2);
-                gc.strokeOval(e.getX() - r, e.getY() - r, 2 * r, 2 * r);
-            }
         }
         // Polymorphism: each effect draws itself in its own way.
         for (AttackEffect e : game.getEffects()) {
@@ -324,9 +291,7 @@ public class GameScreen extends BorderPane {
             }
         }
         ambience.drawSky(gc, time);
-        drawWeather(gc);
         gc.restore();
-        drawUltimateGauge(gc);
         if (rewardFlash > 0) {
             drawBanner(gc, "WAVE " + game.getWave() + "  +" + game.getLastReward() + " COINS", 26, 70);
         }
@@ -373,134 +338,6 @@ public class GameScreen extends BorderPane {
         gc.setTextAlign(TextAlignment.LEFT);
     }
 
-    /**
-     * The sprite if /sprites/<name> exists, otherwise a circle with the name.
-     * Each form is drawn at a size based on its real height (Stage.sizeScale), with its feet on the
-     * ground, so a Charizard stands taller than a Charmander. Like an arena game the Pokemon steps
-     * toward its target, faces it (sprites face left, so they are mirrored for targets on the right)
-     * and bounces and tilts while walking.
-     */
-    /** Centre and radius of the ultimate gauge (bottom-left corner, always on scenery, never on the road). */
-    private static final double GAUGE_X = 52;
-    private static final double GAUGE_Y = GameMap.HEIGHT - 52;
-    private static final double GAUGE_R = 38;
-
-    /**
-     * The legendary bird's gauge: the bird sits faded inside a round window and becomes solid from
-     * the bottom up as the gauge fills. When full the rim glows and pulses, waiting for R or a click.
-     */
-    private void drawUltimateGauge(GraphicsContext gc) {
-        UltimateSkill ult = game.getUltimate();
-        double fill = game.getUltimateFill();
-        boolean ready = game.isUltimateReady();
-        double x = GAUGE_X;
-        double y = GAUGE_Y;
-        double r = GAUGE_R;
-        // Pokemon GO team colours of the bird (Mystic blue, Instinct yellow, Valor red): {name, light, dark}
-        String[] team = TeamSelect.team(Bird.valueOf(ult.getName().toUpperCase()));
-        Color glow = Color.web(team[1]);
-        RadialGradient badge = new RadialGradient(0, 0, x - r * 0.2, y - r * 0.3, r * 1.5, false,
-                CycleMethod.NO_CYCLE, new Stop(0, Color.WHITE), new Stop(0.25, Color.web(team[1])),
-                new Stop(1, Color.web(team[2])));
-        if (ready) {
-            double pulse = 0.5 + 0.5 * Math.sin(time * 6);
-            gc.setFill(Color.web(team[1], 0.3 + 0.35 * pulse));
-            gc.fillOval(x - r - 10, y - r - 10, 2 * r + 20, 2 * r + 20);
-        }
-        gc.setFill(Color.web(Hud.OUTLINE));
-        gc.fillOval(x - r - 4, y - r - 4, 2 * r + 8, 2 * r + 8);
-        // The team badge: bright team colour with a darker middle so the bird stands out.
-        gc.setFill(badge);
-        gc.fillOval(x - r, y - r, 2 * r, 2 * r);
-        gc.setFill(Color.web(team[2], 0.45));
-        gc.fillOval(x - r * 0.78, y - r * 0.78, r * 1.56, r * 1.56);
-        // The part of the gauge that is not filled yet (top) is dimmed: a circle cap above the level.
-        double level = y + r - 2 * r * fill;
-        if (fill < 1) {
-            double a0 = Math.asin(Math.max(-1, Math.min(1, (level - y) / r)));
-            int n = 24;
-            double[] px = new double[n + 1];
-            double[] py = new double[n + 1];
-            for (int i = 0; i <= n; i++) {
-                // from the left end of the level line, over the top, to its right end
-                double a = Math.PI - a0 + (Math.PI + 2 * a0) * i / n;
-                px[i] = x + r * Math.cos(a);
-                py[i] = y + r * Math.sin(a);
-            }
-            gc.setFill(Color.web("#10141f", 0.7));
-            gc.fillPolygon(px, py, n + 1);
-        }
-
-        Image img = ResourceLoader.getImage(ult.getSpriteKey());
-        Rectangle2D body = ResourceLoader.getContentBounds(ult.getSpriteKey());
-        if (img != null && body != null) {
-            double scale = Math.min(2 * r * 0.86 / body.getWidth(), 2 * r * 0.86 / body.getHeight());
-            double w = body.getWidth() * scale;
-            double h = body.getHeight() * scale;
-            double left = x - w / 2;
-            double top = y - h / 2;
-            gc.save();
-            gc.setGlobalAlpha(0.3); // the faded bird
-            gc.drawImage(img, body.getMinX(), body.getMinY(), body.getWidth(), body.getHeight(), left, top, w, h);
-            gc.setGlobalAlpha(1);
-            // The filled part of the bird, from the level down: a dark outline first, then the bird
-            double from = Math.max(top, level);
-            if (from < top + h) {
-                double sy = body.getMinY() + (from - top) / scale;
-                double sh = body.getMaxY() - sy;
-                double dh = top + h - from;
-                gc.setEffect(new javafx.scene.effect.ColorAdjust(0, 0, -1, 0)); // black silhouette
-                for (double[] d : new double[][] {{-1.5, 0}, {1.5, 0}, {0, -1.5}, {0, 1.5}}) {
-                    gc.drawImage(img, body.getMinX(), sy, body.getWidth(), sh, left + d[0], from + d[1], w, dh);
-                }
-                gc.setEffect(null);
-                gc.drawImage(img, body.getMinX(), sy, body.getWidth(), sh, left, from, w, dh);
-            }
-            gc.restore();
-        }
-        // Rim: a ring that fills clockwise, gold when ready
-        gc.setStroke(Color.web("#3a4256"));
-        gc.setLineWidth(5);
-        gc.strokeOval(x - r, y - r, 2 * r, 2 * r);
-        gc.setStroke(ready ? Color.web("#ffd54f") : glow);
-        gc.strokeArc(x - r, y - r, 2 * r, 2 * r, 90, -360 * fill, javafx.scene.shape.ArcType.OPEN);
-        // Move name centred above the gauge; below it the percentage, or "PRESS R" once it is full
-        gaugeLabel(gc, ult.getMoveName().toUpperCase(), x, y - r - 22, ready ? "#ffd54f" : "#ffffff");
-        gaugeLabel(gc, ready ? "PRESS R" : (int) (fill * 100) + "%", x, y + r - 4,
-                ready ? "#ffd54f" : "#ffffff");
-    }
-
-    /** A small dark label with centred text (used above and below the ultimate gauge). */
-    private static void gaugeLabel(GraphicsContext gc, String text, double cx, double top, String color) {
-        gc.setFont(Font.font("Consolas", FontWeight.BOLD, 11));
-        double tw = text.length() * 6.6 + 12;
-        double tx = Math.max(2, cx - tw / 2);
-        gc.setFill(Color.web(Hud.OUTLINE));
-        gc.fillRoundRect(tx, top, tw, 16, 6, 6);
-        gc.setFill(Color.web(color));
-        gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText(text, tx + tw / 2, top + 12);
-        gc.setTextAlign(TextAlignment.LEFT);
-    }
-
-    /** A Moltres fire: a few flickering flame tongues that shrink as it burns out. */
-    private void drawFire(GraphicsContext gc, FirePatch f) {
-        double s = 0.5 + 0.5 * f.getStrength();
-        gc.setFill(Color.web("#ff5722", 0.25 * s));
-        gc.fillOval(f.getX() - FirePatch.RADIUS, f.getY() - FirePatch.RADIUS * 0.6,
-                2 * FirePatch.RADIUS, 1.2 * FirePatch.RADIUS);
-        for (int i = 0; i < 5; i++) {
-            double dx = (i - 2) * 8;
-            double h = (18 + 8 * Math.sin(time * 12 + i * 1.7 + f.getX())) * s;
-            double bx = f.getX() + dx;
-            double by = f.getY() + 8;
-            gc.setFill(Color.web("#ff7043", 0.9));
-            gc.fillPolygon(new double[] {bx - 6, bx, bx + 6}, new double[] {by, by - h, by}, 3);
-            gc.setFill(Color.web("#ffd54f", 0.95));
-            gc.fillPolygon(new double[] {bx - 3, bx, bx + 3}, new double[] {by, by - h * 0.6, by}, 3);
-        }
-    }
-
     /** Glowing rings at the feet while X Attack (red) or X Speed (blue) is on. */
     private void drawBoostRings(GraphicsContext gc, Pokemon p, double cx, double groundY) {
         double pulse = 0.5 + 0.5 * Math.sin(time * 6 + p.getX());
@@ -517,74 +354,6 @@ public class GameScreen extends BorderPane {
     }
 
     /** A tank's health bar above it, or a grey "FAINTED" plate with the seconds until it gets up. */
-    /**
-     * The weather over the map: slanted rain, warm sunlight with rays, or drifting snow,
-     * with a label at the top saying what it does.
-     */
-    private void drawWeather(GraphicsContext gc) {
-        logic.game.Weather weather = game.getWeather();
-        if (weather == logic.game.Weather.CLEAR) {
-            return;
-        }
-        double w = GameMap.WIDTH;
-        double h = GameMap.HEIGHT;
-        String label;
-        switch (weather) {
-            case RAIN -> {
-                gc.setFill(Color.web("#1a3a6b", 0.18));
-                gc.fillRect(0, 0, w, h);
-                gc.setStroke(Color.web("#bbdefb", 0.55));
-                gc.setLineWidth(1.5);
-                for (int i = 0; i < 140; i++) {
-                    double sx = (i * 73.13) % w;
-                    double fall = ((i * 37.7) % h + time * 520) % (h + 40) - 20;
-                    double dx = sx + fall * 0.25 - (time * 130) % w;
-                    double px = ((dx % w) + w) % w;
-                    gc.strokeLine(px, fall, px - 5, fall + 14);
-                }
-                label = "RAIN  -  WATER MOVES x1.5";
-            }
-            case SUN -> {
-                gc.setFill(Color.web("#ff9800", 0.12));
-                gc.fillRect(0, 0, w, h);
-                gc.setFill(Color.web("#fff59d", 0.10));
-                for (int i = 0; i < 6; i++) {
-                    double a = Math.toRadians(20 + i * 12 + Math.sin(time * 0.6 + i) * 2);
-                    double len = w * 1.4;
-                    gc.fillPolygon(new double[]{0, Math.cos(a - 0.04) * len, Math.cos(a + 0.04) * len},
-                            new double[]{0, Math.sin(a - 0.04) * len, Math.sin(a + 0.04) * len}, 3);
-                }
-                gc.setFill(Color.web("#fffde7", 0.35));
-                gc.fillOval(-60, -60, 120, 120);
-                label = "HARSH SUNLIGHT  -  FIRE MOVES x1.5";
-            }
-            default -> { // SNOW
-                gc.setFill(Color.web("#e3f2fd", 0.16));
-                gc.fillRect(0, 0, w, h);
-                gc.setFill(Color.web("#ffffff", 0.85));
-                for (int i = 0; i < 110; i++) {
-                    double fall = ((i * 53.9) % h + time * 45 * (0.6 + (i % 5) * 0.12)) % (h + 10) - 5;
-                    double px = ((i * 97.31) % w + Math.sin(time * 1.3 + i) * 12 + w) % w;
-                    double r = 1.5 + (i % 3);
-                    gc.fillOval(px - r, fall - r, 2 * r, 2 * r);
-                }
-                label = "SNOW  -  EVERY BALL SLOWER";
-            }
-        }
-        gc.setFont(Font.font("Consolas", FontWeight.BOLD, 12));
-        double tw = label.length() * 7.2 + 24;
-        double lx = 8; // top-left, clear of the banners in the middle
-        gc.setFill(Color.web(Hud.OUTLINE, 0.85));
-        gc.fillRoundRect(lx, 6, tw, 22, 10, 10);
-        gc.setStroke(Color.web(weather.getColor()));
-        gc.setLineWidth(2);
-        gc.strokeRoundRect(lx, 6, tw, 22, 10, 10);
-        gc.setFill(Color.web(weather.getColor()));
-        gc.setTextAlign(TextAlignment.CENTER);
-        gc.fillText(label, lx + tw / 2, 21);
-        gc.setTextAlign(TextAlignment.LEFT);
-    }
-
     private void drawTankStatus(GraphicsContext gc, TankPokemon tank) {
         double w = 44;
         double x = tank.getX() - w / 2;
@@ -606,6 +375,13 @@ public class GameScreen extends BorderPane {
         gc.fillRoundRect(x, y, w * share, 5, 3, 3);
     }
 
+    /**
+     * The sprite if /sprites/<name> exists, otherwise a circle with the name.
+     * Each form is drawn at a size based on its real height (Stage.sizeScale), with its feet on the
+     * ground, so a Charizard stands taller than a Charmander. Like an arena game the Pokemon steps
+     * toward its target, faces it (sprites face left, so they are mirrored for targets on the right)
+     * and bounces and tilts while walking.
+     */
     private void drawPokemon(GraphicsContext gc, Pokemon p) {
         Image img = ResourceLoader.getImage(p.getSpriteKey());
         Rectangle2D body = ResourceLoader.getContentBounds(p.getSpriteKey());

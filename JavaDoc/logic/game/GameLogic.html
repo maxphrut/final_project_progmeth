@@ -62,7 +62,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#START_LIVES" tabindex="0">START_LIVES</a></li>
 <li><a href="#FINAL_WAVE" tabindex="0">FINAL_WAVE</a></li>
 <li><a href="#MIN_DISTANCE_BETWEEN_POKEMON" tabindex="0">MIN_DISTANCE_BETWEEN_POKEMON</a></li>
-<li><a href="#ULTIMATE_CHARGE" tabindex="0">ULTIMATE_CHARGE</a></li>
 <li><a href="#BLOCK_REACH" tabindex="0">BLOCK_REACH</a></li>
 <li><a href="#TANK_SNAP" tabindex="0">TANK_SNAP</a></li>
 <li><a href="#MAX_SPEED" tabindex="0">MAX_SPEED</a></li>
@@ -71,29 +70,19 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(logic.game.GameMap,java.util.List)" tabindex="0">GameLogic(GameMap, List)</a></li>
-<li><a href="#%3Cinit%3E(logic.game.GameMap,java.util.List,logic.ultimate.Bird)" tabindex="0">GameLogic(GameMap, List, Bird)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#update(double)" tabindex="0">update(double)</a></li>
-<li><a href="#getWeather()" tabindex="0">getWeather()</a></li>
 <li><a href="#hasTanks()" tabindex="0">hasTanks()</a></li>
 <li><a href="#canPlace(logic.pokemon.PokemonSpecies,double,double)" tabindex="0">canPlace(PokemonSpecies, double, double)</a></li>
-<li><a href="#resolveBroken()" tabindex="0">resolveBroken()</a></li>
 <li><a href="#step(double)" tabindex="0">step(double)</a></li>
 <li><a href="#cycleSpeed()" tabindex="0">cycleSpeed()</a></li>
 <li><a href="#getSpeed()" tabindex="0">getSpeed()</a></li>
 <li><a href="#placePokemon(logic.pokemon.PokemonSpecies,double,double)" tabindex="0">placePokemon(PokemonSpecies, double, double)</a></li>
 <li><a href="#sellPokemon(logic.pokemon.Pokemon)" tabindex="0">sellPokemon(Pokemon)</a></li>
 <li><a href="#buyItem(logic.game.Item)" tabindex="0">buyItem(Item)</a></li>
-<li><a href="#getUltimate()" tabindex="0">getUltimate()</a></li>
-<li><a href="#getUltimateFill()" tabindex="0">getUltimateFill()</a></li>
-<li><a href="#isUltimateReady()" tabindex="0">isUltimateReady()</a></li>
-<li><a href="#useUltimate()" tabindex="0">useUltimate()</a></li>
-<li><a href="#chargeUltimate(double)" tabindex="0">chargeUltimate(double)</a></li>
-<li><a href="#addFire(logic.game.FirePatch)" tabindex="0">addFire(FirePatch)</a></li>
-<li><a href="#getFires()" tabindex="0">getFires()</a></li>
 <li><a href="#getItemTime(logic.game.Item)" tabindex="0">getItemTime(Item)</a></li>
 <li><a href="#isItemActive(logic.game.Item)" tabindex="0">isItemActive(Item)</a></li>
 <li><a href="#canPlaceAt(double,double)" tabindex="0">canPlaceAt(double, double)</a></li>
@@ -184,11 +173,6 @@ The screen calls update(dt) every frame and draws what it finds here.</div>
 <div class="col-last even-row-color">
 <div class="block">A tank must be placed this close to the middle of the road.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#ULTIMATE_CHARGE" class="member-name-link">ULTIMATE_CHARGE</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Damage the team must deal to fill the ultimate gauge once.</div>
-</div>
 </div>
 </section>
 </li>
@@ -203,13 +187,7 @@ The screen calls update(dt) every frame and draws what it finds here.</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(logic.game.GameMap,java.util.List)" class="member-name-link">GameLogic</a><wbr>(<a href="GameMap.html" title="enum class in logic.game">GameMap</a>&nbsp;map,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;&nbsp;team)</code></div>
 <div class="col-last even-row-color">
-<div class="block">team = the 3 different species the player picked before the game.</div>
-</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(logic.game.GameMap,java.util.List,logic.ultimate.Bird)" class="member-name-link">GameLogic</a><wbr>(<a href="GameMap.html" title="enum class in logic.game">GameMap</a>&nbsp;map,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;&nbsp;team,
- <a href="../ultimate/Bird.html" title="enum class in logic.ultimate">Bird</a>&nbsp;bird)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">A game on map with a team of 3 and the legendary bird whose ultimate the player uses.</div>
+<div class="block">A game on map with team = the 3 different species the player picked before the game.</div>
 </div>
 </div>
 </section>
@@ -228,46 +206,36 @@ The screen calls update(dt) every frame and draws what it finds here.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addEffect(effect.AttackEffect)" class="member-name-link">addEffect</a><wbr>(<a href="../../effect/AttackEffect.html" title="class in effect">AttackEffect</a>&nbsp;effect)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a picture to show (used by the ultimates).</div>
+<div class="block">Adds a picture to show.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addEnemy(logic.base.Enemy)" class="member-name-link">addEnemy</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;ball)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a ball directly (used by tests).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addFire(logic.game.FirePatch)" class="member-name-link">addFire</a><wbr>(<a href="FirePatch.html" title="class in logic.game">FirePatch</a>&nbsp;fire)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#buyItem(logic.game.Item)" class="member-name-link">buyItem</a><wbr>(<a href="Item.html" title="enum class in logic.game">Item</a>&nbsp;item)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Starts a fire on the road (Moltres).</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#buyItem(logic.game.Item)" class="member-name-link">buyItem</a><wbr>(<a href="Item.html" title="enum class in logic.game">Item</a>&nbsp;item)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Buys a Poke Mart item: every Pokemon gets its boost for <a href="Item.html#DURATION"><code>Item.DURATION</code></a> more seconds.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canPlace(logic.pokemon.PokemonSpecies,double,double)" class="member-name-link">canPlace</a><wbr>(<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&nbsp;species,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canPlace(logic.pokemon.PokemonSpecies,double,double)" class="member-name-link">canPlace</a><wbr>(<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&nbsp;species,
  double&nbsp;x,
  double&nbsp;y)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Where species may go: tanks on the road (close to its middle, inside the map), everyone
 else on free grass.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canPlaceAt(double,double)" class="member-name-link">canPlaceAt</a><wbr>(double&nbsp;x,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canPlaceAt(double,double)" class="member-name-link">canPlaceAt</a><wbr>(double&nbsp;x,
  double&nbsp;y)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">On the grass and not on top of another Pokemon.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canStartWave()" class="member-name-link">canStartWave</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">True when the next wave can be started (the map is clear and the game is still on).</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#chargeUltimate(double)" class="member-name-link">chargeUltimate</a><wbr>(double&nbsp;amount)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canStartWave()" class="member-name-link">canStartWave</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Fills the gauge by amount points of damage (also used by tests).</div>
+<div class="block">True when the next wave can be started (the map is clear and the game is still on).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#coinsForWave(int)" class="member-name-link">coinsForWave</a><wbr>(int&nbsp;w)</code></div>
@@ -300,60 +268,42 @@ wave 20).</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnemies()" class="member-name-link">getEnemies</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="FirePatch.html" title="class in logic.game">FirePatch</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFires()" class="member-name-link">getFires</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItemTime(logic.game.Item)" class="member-name-link">getItemTime</a><wbr>(<a href="Item.html" title="enum class in logic.game">Item</a>&nbsp;item)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItemTime(logic.game.Item)" class="member-name-link">getItemTime</a><wbr>(<a href="Item.html" title="enum class in logic.game">Item</a>&nbsp;item)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Seconds left on an item (0 if it is not on).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastReward()" class="member-name-link">getLastReward</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLastReward()" class="member-name-link">getLastReward</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Coins the last START paid (0 before the first).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLives()" class="member-name-link">getLives</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GameMap.html" title="enum class in logic.game">GameMap</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMap()" class="member-name-link">getMap</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../pokemon/Pokemon.html" title="class in logic.pokemon">Pokemon</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPokemon()" class="member-name-link">getPokemon</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPopped()" class="member-name-link">getPopped</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLives()" class="member-name-link">getLives</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShake()" class="member-name-link">getShake</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GameMap.html" title="enum class in logic.game">GameMap</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMap()" class="member-name-link">getMap</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../pokemon/Pokemon.html" title="class in logic.pokemon">Pokemon</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPokemon()" class="member-name-link">getPokemon</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPopped()" class="member-name-link">getPopped</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShake()" class="member-name-link">getShake</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">How hard the screen shakes this frame: the strongest shake of any effect.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSpeed()" class="member-name-link">getSpeed</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTeam()" class="member-name-link">getTeam</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSpeed()" class="member-name-link">getSpeed</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../ultimate/UltimateSkill.html" title="class in logic.ultimate">UltimateSkill</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUltimate()" class="member-name-link">getUltimate</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The chosen bird's ultimate move.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUltimateFill()" class="member-name-link">getUltimateFill</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">How full the ultimate gauge is, from 0 to 1.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWave()" class="member-name-link">getWave</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTeam()" class="member-name-link">getTeam</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Weather.html" title="enum class in logic.game">Weather</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWeather()" class="member-name-link">getWeather</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Current weather over the map.</div>
-</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWave()" class="member-name-link">getWave</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasStarted()" class="member-name-link">hasStarted</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -376,34 +326,25 @@ wave 20).</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPaused()" class="member-name-link">isPaused</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUltimateReady()" class="member-name-link">isUltimateReady</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isVictory()" class="member-name-link">isVictory</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isVictory()" class="member-name-link">isVictory</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">All <a href="#FINAL_WAVE"><code>FINAL_WAVE</code></a> waves are cleared with HP left.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isWaveRunning()" class="member-name-link">isWaveRunning</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#placePokemon(logic.pokemon.PokemonSpecies,double,double)" class="member-name-link">placePokemon</a><wbr>(<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&nbsp;species,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isWaveRunning()" class="member-name-link">isWaveRunning</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#placePokemon(logic.pokemon.PokemonSpecies,double,double)" class="member-name-link">placePokemon</a><wbr>(<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&nbsp;species,
  double&nbsp;x,
  double&nbsp;y)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Buys a Pokemon from the team and puts it on the grass.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../pokemon/Pokemon.html" title="class in logic.pokemon">Pokemon</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pokemonAt(double,double,double)" class="member-name-link">pokemonAt</a><wbr>(double&nbsp;x,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../pokemon/Pokemon.html" title="class in logic.pokemon">Pokemon</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pokemonAt(double,double,double)" class="member-name-link">pokemonAt</a><wbr>(double&nbsp;x,
  double&nbsp;y,
  double&nbsp;radius)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolveBroken()" class="member-name-link">resolveBroken</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Takes broken and escaped enemies off the map right now (coins, lives, pop effects) and returns
-the balls that came out of the broken ones.</div>
-</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sellPokemon(logic.pokemon.Pokemon)" class="member-name-link">sellPokemon</a><wbr>(<a href="../pokemon/Pokemon.html" title="class in logic.pokemon">Pokemon</a>&nbsp;p)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -434,11 +375,6 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(double)" class="member-name-link">update</a><wbr>(double&nbsp;dt)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">One frame of the game.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useUltimate()" class="member-name-link">useUltimate</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Uses the ultimate if the gauge is full (and the game is running); the gauge starts again from 0.</div>
 </div>
 </div>
 </div>
@@ -523,23 +459,6 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="ULTIMATE_CHARGE">
-<h3>ULTIMATE_CHARGE</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ULTIMATE_CHARGE</span></div>
-<div class="block">Damage the team must deal to fill the ultimate gauge once.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../constant-values.html#logic.game.GameLogic.ULTIMATE_CHARGE">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="BLOCK_REACH">
 <h3>BLOCK_REACH</h3>
 <div class="horizontal-scroll">
@@ -604,18 +523,7 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GameLogic</span><wbr><span class="parameters">(<a href="GameMap.html" title="enum class in logic.game">GameMap</a>&nbsp;map,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;&nbsp;team)</span></div>
-<div class="block">team = the 3 different species the player picked before the game.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="&lt;init&gt;(logic.game.GameMap,java.util.List,logic.ultimate.Bird)">
-<h3>GameLogic</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GameLogic</span><wbr><span class="parameters">(<a href="GameMap.html" title="enum class in logic.game">GameMap</a>&nbsp;map,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../pokemon/PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;&nbsp;team,
- <a href="../ultimate/Bird.html" title="enum class in logic.ultimate">Bird</a>&nbsp;bird)</span></div>
-<div class="block">A game on map with a team of 3 and the legendary bird whose ultimate the player uses.</div>
+<div class="block">A game on map with team = the 3 different species the player picked before the game.</div>
 </div>
 </section>
 </li>
@@ -637,15 +545,6 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="getWeather()">
-<h3>getWeather</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Weather.html" title="enum class in logic.game">Weather</a></span>&nbsp;<span class="element-name">getWeather</span>()</div>
-<div class="block">Current weather over the map.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="hasTanks()">
 <h3>hasTanks</h3>
 <div class="horizontal-scroll">
@@ -663,16 +562,6 @@ steps, so nothing moves far enough in one step to skip a hit.</div>
  double&nbsp;y)</span></div>
 <div class="block">Where species may go: tanks on the road (close to its middle, inside the map), everyone
 else on free grass. Two Pokemon can never stand on top of each other.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="resolveBroken()">
-<h3>resolveBroken</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&gt;</span>&nbsp;<span class="element-name">resolveBroken</span>()</div>
-<div class="block">Takes broken and escaped enemies off the map right now (coins, lives, pop effects) and returns
-the balls that came out of the broken ones. Used by ultimates that break many balls at once.</div>
 </div>
 </section>
 </li>
@@ -730,67 +619,6 @@ everything paid for it. Returns the coins given back (0 if p is not on the map).
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">buyItem</span><wbr><span class="parameters">(<a href="Item.html" title="enum class in logic.game">Item</a>&nbsp;item)</span></div>
 <div class="block">Buys a Poke Mart item: every Pokemon gets its boost for <a href="Item.html#DURATION"><code>Item.DURATION</code></a> more seconds.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getUltimate()">
-<h3>getUltimate</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ultimate/UltimateSkill.html" title="class in logic.ultimate">UltimateSkill</a></span>&nbsp;<span class="element-name">getUltimate</span>()</div>
-<div class="block">The chosen bird's ultimate move.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getUltimateFill()">
-<h3>getUltimateFill</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getUltimateFill</span>()</div>
-<div class="block">How full the ultimate gauge is, from 0 to 1.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isUltimateReady()">
-<h3>isUltimateReady</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isUltimateReady</span>()</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="useUltimate()">
-<h3>useUltimate</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">useUltimate</span>()</div>
-<div class="block">Uses the ultimate if the gauge is full (and the game is running); the gauge starts again from 0.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="chargeUltimate(double)">
-<h3>chargeUltimate</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">chargeUltimate</span><wbr><span class="parameters">(double&nbsp;amount)</span></div>
-<div class="block">Fills the gauge by amount points of damage (also used by tests).</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="addFire(logic.game.FirePatch)">
-<h3>addFire</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addFire</span><wbr><span class="parameters">(<a href="FirePatch.html" title="class in logic.game">FirePatch</a>&nbsp;fire)</span></div>
-<div class="block">Starts a fire on the road (Moltres).</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getFires()">
-<h3>getFires</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FirePatch.html" title="class in logic.game">FirePatch</a>&gt;</span>&nbsp;<span class="element-name">getFires</span>()</div>
 </div>
 </section>
 </li>
@@ -980,7 +808,7 @@ wave 20). It matches what a wave used to bring in through income and broken ball
 <h3>addEffect</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addEffect</span><wbr><span class="parameters">(<a href="../../effect/AttackEffect.html" title="class in effect">AttackEffect</a>&nbsp;effect)</span></div>
-<div class="block">Adds a picture to show (used by the ultimates).</div>
+<div class="block">Adds a picture to show.</div>
 </div>
 </section>
 </li>

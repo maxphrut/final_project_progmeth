@@ -75,7 +75,7 @@ public class Boss extends Enemy {
         return (4 + getWave() / 2.0) * (getLegendary().isTitan() ? 2 : 1);
     }
 
-    /** Bosses shake off sleep three times faster. */
+    /** A boss is a boss (shown with its own health bar and banner). */
     @Override
     public boolean isBoss() {
         return true;

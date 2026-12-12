@@ -5,30 +5,22 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * The 9 evolution lines the player picks a team of 3 from ("/" marks a split where the player
- * chooses the next form).
+ * The 5 evolution lines the player picks a team of 3 from ("/" marks a split where the player
+ * chooses the next form): three attack lines and two defense lines.
  * The shop needs a name and a price before a Pokemon exists, so they live here.
  * The team select screen shows each line by its best-known final form ("Charizard line").
  */
 public enum PokemonSpecies {
     CHARMANDER("Charmander", "Charizard", "Charmander > Charmeleon > Charizard > Mega X / Mega Y", "Fire", "#f08030",
             "Close claws, then Mega X claws or Mega Y blast"),
+    GIBLE("Gible", "Garchomp", "Gible > Gabite > Garchomp > Mega / Mega Z", "Dragon", "#7038f8",
+            "Dashing dragon slashes, then Earthquake or Outrage"),
     FROAKIE("Froakie", "Greninja", "Froakie > Frogadier > Greninja > Ash / Mega", "Water", "#6890f0",
             "Water shuriken at several balls"),
     MUNCHLAX("Munchlax", "Snorlax", "Munchlax > Snorlax > Gigantamax Snorlax", "Normal", "#a8a878",
-            "Slow body slams that hit an area"),
+            "Blocks the road with its huge body"),
     ONIX("Onix", "Steelix", "Onix > Steelix > Mega Steelix", "Rock", "#b8a038",
-            "Huge and slow, slams the whole area"),
-    CATERPIE("Caterpie", "Butterfree", "Caterpie > Metapod > Butterfree > Gigantamax", "Bug", "#a8b820",
-            "Sleep Powder: balls stop and doze off"),
-    HAPPINY("Happiny", "Blissey", "Happiny > Chansey > Blissey", "Normal", "#a8a878",
-            "Heals the tanks around it every 2 s"),
-    POLIWAG("Poliwag", "Politoed", "Poliwag > Poliwhirl > Politoed", "Water", "#6890f0",
-            "Politoed's Drizzle: rain, Water moves 1.5x"),
-    SNORUNT("Snorunt", "Froslass", "Snorunt > Froslass > Mega Froslass", "Ice", "#98d8d8",
-            "Mega Froslass brings snow: every ball slower"),
-    TORKOAL("Torkoal", "Torkoal", "Torkoal", "Fire", "#f08030",
-            "Drought on landing: sun, Fire moves 1.5x");
+            "A long rock wall across the road");
 
     public static final int TEAM_SIZE = 3;
 
@@ -88,14 +80,10 @@ public enum PokemonSpecies {
     public Pokemon create(double x, double y) {
         return switch (this) {
             case CHARMANDER -> new Charmander(x, y);
+            case GIBLE -> new Gible(x, y);
             case FROAKIE -> new Froakie(x, y);
             case MUNCHLAX -> new Munchlax(x, y);
             case ONIX -> new Onix(x, y);
-            case CATERPIE -> new Caterpie(x, y);
-            case HAPPINY -> new Happiny(x, y);
-            case POLIWAG -> new Poliwag(x, y);
-            case SNORUNT -> new Snorunt(x, y);
-            case TORKOAL -> new Torkoal(x, y);
         };
     }
 
@@ -109,13 +97,12 @@ public enum PokemonSpecies {
         throw new IllegalArgumentException("Unknown Pokemon " + p.getName());
     }
 
-    /** Role order for "sort by role": attackers, tanks (with their healers), supports, weather. */
-    public static final List<Role> ROLE_ORDER =
-            List.of(Role.ATTACKER, Role.TANK, Role.HEALER, Role.SUPPORT, Role.WEATHER);
+    /** Role order for "sort by role": attack lines first, then defense lines. */
+    public static final List<Role> ROLE_ORDER = List.of(Role.ATTACK, Role.DEFENSE);
 
     /**
-     * Every line in team select order: by Pokedex number, or by role (attacker, tank, healer,
-     * support, weather controller) and by Pokedex number inside each role.
+     * Every line in team select order: by Pokedex number, or by role (attack, then defense)
+     * and by Pokedex number inside each role.
      */
     public static List<PokemonSpecies> sorted(boolean byRole) {
         Comparator<PokemonSpecies> dex = Comparator.comparingInt(PokemonSpecies::getDexNumber);
@@ -129,38 +116,29 @@ public enum PokemonSpecies {
     public int getDexNumber() {
         return switch (this) {
             case CHARMANDER -> 4;
+            case GIBLE -> 443;
             case FROAKIE -> 656;
             case MUNCHLAX -> 446;
             case ONIX -> 95;
-            case CATERPIE -> 10;
-            case HAPPINY -> 440;
-            case POLIWAG -> 60;
-            case SNORUNT -> 361;
-            case TORKOAL -> 324;
         };
     }
 
-    /** Attacker, support, tank, healer or weather controller (the badge in the corner of the card). */
+    /** Attack or defense (the badge in the corner of the card). */
     public Role getRole() {
         return switch (this) {
-            case MUNCHLAX, ONIX -> Role.TANK;
-            case CATERPIE -> Role.SUPPORT;
-            case POLIWAG, SNORUNT, TORKOAL -> Role.WEATHER;
-            case HAPPINY -> Role.HEALER;
-            default -> Role.ATTACKER;
+            case MUNCHLAX, ONIX -> Role.DEFENSE;
+            default -> Role.ATTACK;
         };
     }
 
     /**
-     * Coins to place one. Most lines cost {@link Pokemon#BASE_COST}; lines that bring something
-     * extra from the start (weather, sleep, healing, a big tank) cost more, Munchlax less.
+     * Coins to place one. Attack lines cost {@link Pokemon#BASE_COST} (Garchomp a little more,
+     * it hits harder early on); Onix costs more for its early health, Munchlax less.
      */
     public int getCost() {
         return switch (this) {
-            case TORKOAL -> 60;                 // sun from the first second, no evolution to pay for
-            case ONIX -> 55;                    // the tank with the most health early on
-            case POLIWAG, SNORUNT -> 50;        // weather for the whole team later on
-            case CATERPIE, HAPPINY -> 45;       // sleep that stops whole waves / heals the tanks
+            case ONIX -> 55;                    // the defense line with the most health early on
+            case GIBLE -> 45;                   // strong dragon from the start
             case MUNCHLAX -> 30;                // slow to grow
             default -> Pokemon.BASE_COST;       // Charmander, Froakie
         };

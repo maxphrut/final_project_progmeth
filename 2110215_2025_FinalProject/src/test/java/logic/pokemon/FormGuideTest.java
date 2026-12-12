@@ -28,11 +28,9 @@ class FormGuideTest {
     }
 
     @Test
-    void tanksAndHealersShowTheirNumbersPerLevel() {
+    void defenseLinesShowTheirHealthPerLevel() {
         String snorlax = String.join("\n", FormGuide.describe(PokemonSpecies.MUNCHLAX));
         assertTrue(snorlax.contains("30 HP") && snorlax.contains("80 HP") && snorlax.contains("200 HP"), snorlax);
-        String blissey = String.join("\n", FormGuide.describe(PokemonSpecies.HAPPINY));
-        assertTrue(blissey.contains("heals 10 HP / 2 s"), blissey);
         assertTrue(FormGuide.describe(PokemonSpecies.CHARMANDER).get(1).startsWith("HOW TO USE:"));
     }
 
@@ -51,21 +49,19 @@ class FormGuideTest {
     void cardsSortByPokedexOrByRoleThenPokedex() {
         List<PokemonSpecies> dex = PokemonSpecies.sorted(false);
         assertEquals(PokemonSpecies.CHARMANDER, dex.get(0)); // #4
-        assertEquals(PokemonSpecies.CATERPIE, dex.get(1)); // #10
+        assertEquals(PokemonSpecies.ONIX, dex.get(1)); // #95
         for (int i = 1; i < dex.size(); i++) {
             assertTrue(dex.get(i - 1).getDexNumber() < dex.get(i).getDexNumber());
         }
         List<PokemonSpecies> byRole = PokemonSpecies.sorted(true);
-        assertEquals(List.of(PokemonSpecies.CHARMANDER, PokemonSpecies.FROAKIE, // attackers
-                PokemonSpecies.ONIX, PokemonSpecies.MUNCHLAX,                   // tanks
-                PokemonSpecies.HAPPINY,                                         // healer
-                PokemonSpecies.CATERPIE,                                        // support
-                PokemonSpecies.POLIWAG, PokemonSpecies.TORKOAL, PokemonSpecies.SNORUNT), byRole); // weather
+        assertEquals(List.of(PokemonSpecies.CHARMANDER, PokemonSpecies.GIBLE, PokemonSpecies.FROAKIE, // attack
+                PokemonSpecies.ONIX, PokemonSpecies.MUNCHLAX), byRole);                                // defense
     }
 
     @Test
-    void theFinalProjectHasNineLinesOneOrMorePerRole() {
-        assertEquals(9, PokemonSpecies.values().length);
+    void theFinalProjectHasFiveLinesOneOrMorePerRole() {
+        assertEquals(5, PokemonSpecies.values().length);
+        assertEquals(2, Role.values().length);
         for (Role r : Role.values()) {
             assertTrue(java.util.Arrays.stream(PokemonSpecies.values()).anyMatch(s -> s.getRole() == r), r.name());
         }

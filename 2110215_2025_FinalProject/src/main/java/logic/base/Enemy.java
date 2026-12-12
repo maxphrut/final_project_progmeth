@@ -22,13 +22,6 @@ public abstract class Enemy extends Entity implements Damageable {
     private double distanceTravelled;
     private boolean reachedEnd;
     private double flashTimer;
-    /** Speed multiplier while slowed (Articuno's ultimate), and seconds left. */
-    private double slowFactor = 1;
-    /** Speed multiplier from the weather (snow slows everyone a little). */
-    private double weatherSpeed = 1;
-    private double slowTimer;
-    /** Seconds left asleep (Butterfree's Sleep Powder): an enemy that is asleep does not move. */
-    private double sleepTimer;
     /** Set by the game each frame while a tank stands right in front of this enemy. */
     private boolean blocked;
 
@@ -63,17 +56,10 @@ public abstract class Enemy extends Entity implements Damageable {
         if (flashTimer > 0) {
             flashTimer = Math.max(0, flashTimer - dt);
         }
-        if (slowTimer > 0) {
-            slowTimer = Math.max(0, slowTimer - dt);
-        }
-        if (sleepTimer > 0) {
-            sleepTimer = Math.max(0, sleepTimer - dt);
-            return; // fast asleep: stays where it is
-        }
         if (isDestroyed() || blocked) {
             return; // pushing against a tank: it cannot move on until the tank faints
         }
-        moveAlong(getSpeed() * (isSlowed() ? slowFactor : 1) * weatherSpeed * dt);
+        moveAlong(getSpeed() * dt);
     }
 
     private void moveAlong(double step) {
@@ -138,30 +124,6 @@ public abstract class Enemy extends Entity implements Damageable {
         return flashTimer > 0;
     }
 
-    /** Moves at factor (e.g. 0.5 = half speed) for the next seconds seconds. */
-    /** Sets the weather speed multiplier (1 = normal). The game calls this every frame. */
-    public void setWeatherSpeed(double factor) {
-        weatherSpeed = Math.max(0.05, Math.min(1, factor));
-    }
-
-    public double getWeatherSpeed() {
-        return weatherSpeed;
-    }
-
-    public void applySlow(double factor, double seconds) {
-        slowFactor = Math.max(0.05, Math.min(1, factor));
-        slowTimer = Math.max(slowTimer, seconds);
-    }
-
-    /**
-     * Puts the enemy to sleep: it stops moving for seconds seconds. Bosses are too strong to
-     * sleep for long, so they only nod off for a third of the time.
-     */
-    public void sleep(double seconds) {
-        double t = isBoss() ? seconds / 3 : seconds;
-        sleepTimer = Math.max(sleepTimer, t);
-    }
-
     /** The game sets this every frame: true while a standing tank blocks the way. */
     public void setBlocked(boolean blocked) {
         this.blocked = blocked;
@@ -179,19 +141,9 @@ public abstract class Enemy extends Entity implements Damageable {
         return 1;
     }
 
-    /** True while asleep (drawn with "Zzz"). */
-    public boolean isAsleep() {
-        return sleepTimer > 0;
-    }
-
-    /** Bosses override this; sleep and other effects are weaker on them. */
+    /** Bosses override this (polymorphism). */
     public boolean isBoss() {
         return false;
-    }
-
-    /** True while frozen slow (drawn with an icy tint). */
-    public boolean isSlowed() {
-        return slowTimer > 0;
     }
 
     public boolean hasReachedEnd() {

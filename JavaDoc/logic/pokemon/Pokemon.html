@@ -116,8 +116,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#getStageCount()" tabindex="0">getStageCount()</a></li>
 <li><a href="#getName()" tabindex="0">getName()</a></li>
 <li><a href="#getDamage()" tabindex="0">getDamage()</a></li>
-<li><a href="#setWeatherBoost(double)" tabindex="0">setWeatherBoost(double)</a></li>
-<li><a href="#getWeatherBoost()" tabindex="0">getWeatherBoost()</a></li>
 <li><a href="#setBoosts(double,double)" tabindex="0">setBoosts(double, double)</a></li>
 <li><a href="#getDamageBoost()" tabindex="0">getDamageBoost()</a></li>
 <li><a href="#getSpeedBoost()" tabindex="0">getSpeedBoost()</a></li>
@@ -150,7 +148,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="Caterpie.html" title="class in logic.pokemon">Caterpie</a>, <a href="Charmander.html" title="class in logic.pokemon">Charmander</a>, <a href="Froakie.html" title="class in logic.pokemon">Froakie</a>, <a href="HealerPokemon.html" title="class in logic.pokemon">HealerPokemon</a>, <a href="Poliwag.html" title="class in logic.pokemon">Poliwag</a>, <a href="Snorunt.html" title="class in logic.pokemon">Snorunt</a>, <a href="TankPokemon.html" title="class in logic.pokemon">TankPokemon</a>, <a href="Torkoal.html" title="class in logic.pokemon">Torkoal</a></code></dd>
+<dd><code><a href="Charmander.html" title="class in logic.pokemon">Charmander</a>, <a href="Froakie.html" title="class in logic.pokemon">Froakie</a>, <a href="Gible.html" title="class in logic.pokemon">Gible</a>, <a href="TankPokemon.html" title="class in logic.pokemon">TankPokemon</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -326,7 +324,7 @@ the form after it).</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDamage()" class="member-name-link">getDamage</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Damage of the current form, raised by X Attack and by weather that suits its type.</div>
+<div class="block">Damage of the current form, raised by X Attack.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDamageBoost()" class="member-name-link">getDamageBoost</a>()</code></div>
@@ -420,71 +418,63 @@ the form after it).</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWalkOffsetY()" class="member-name-link">getWalkOffsetY</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWeatherBoost()" class="member-name-link">getWeatherBoost</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hit(logic.base.Enemy,int,effect.AttackEffect,java.util.List)" class="member-name-link">hit</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;target,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hit(logic.base.Enemy,int,effect.AttackEffect,java.util.List)" class="member-name-link">hit</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;target,
  int&nbsp;damage,
  <a href="../../effect/AttackEffect.html" title="class in effect">AttackEffect</a>&nbsp;effect,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../effect/AttackEffect.html" title="class in effect">AttackEffect</a>&gt;&nbsp;effects)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Helper for subclasses: hit one ball, show the move's effect and a damage number.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hop()" class="member-name-link">hop</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hop()" class="member-name-link">hop</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Ground moves: a small jump straight up.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inRange(logic.base.Enemy)" class="member-name-link">inRange</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;ball)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFacingRight()" class="member-name-link">isFacingRight</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inRange(logic.base.Enemy)" class="member-name-link">inRange</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;ball)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFacingRight()" class="member-name-link">isFacingRight</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sprites face left; the screen flips them when the target is to the right.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isForm(java.lang.String)" class="member-name-link">isForm</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isForm(java.lang.String)" class="member-name-link">isForm</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">True if the current form is called name, e.g.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isWalking()" class="member-name-link">isWalking</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isWalking()" class="member-name-link">isWalking</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">True while the Pokemon is still stepping (used for the walking bounce).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lunge(logic.base.Enemy)" class="member-name-link">lunge</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;target)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lunge(logic.base.Enemy)" class="member-name-link">lunge</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;target)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Melee moves: the Pokemon dashes part of the way to the target and springs back.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#performAttack(logic.base.Enemy,java.util.List,java.util.List)" class="member-name-link">performAttack</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;target,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#performAttack(logic.base.Enemy,java.util.List,java.util.List)" class="member-name-link">performAttack</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;target,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&gt;&nbsp;enemies,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../effect/AttackEffect.html" title="class in effect">AttackEffect</a>&gt;&nbsp;effects)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Each species attacks with its own move.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../base/Enemy.html" title="class in logic.base">Enemy</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selectTarget(java.util.List)" class="member-name-link">selectTarget</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&gt;&nbsp;enemies)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../base/Enemy.html" title="class in logic.base">Enemy</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selectTarget(java.util.List)" class="member-name-link">selectTarget</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&gt;&nbsp;enemies)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The ball in range picked by the current TargetMode, or null.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBoosts(double,double)" class="member-name-link">setBoosts</a><wbr>(double&nbsp;damage,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBoosts(double,double)" class="member-name-link">setBoosts</a><wbr>(double&nbsp;damage,
  double&nbsp;speed)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the item boosts (1 = none).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTargetMode(logic.pokemon.TargetMode)" class="member-name-link">setTargetMode</a><wbr>(<a href="TargetMode.html" title="enum class in logic.pokemon">TargetMode</a>&nbsp;targetMode)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setWeatherBoost(double)" class="member-name-link">setWeatherBoost</a><wbr>(double&nbsp;boost)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the weather boost for this Pokemon's type (1 = none).</div>
-</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTargetMode(logic.pokemon.TargetMode)" class="member-name-link">setTargetMode</a><wbr>(<a href="TargetMode.html" title="enum class in logic.pokemon">TargetMode</a>&nbsp;targetMode)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#splash(logic.base.Enemy,double,int,java.util.List)" class="member-name-link">splash</a><wbr>(<a href="../base/Enemy.html" title="class in logic.base">Enemy</a>&nbsp;center,
  double&nbsp;radius,
@@ -1032,7 +1022,7 @@ Pictures of the attack are added to effects. Returns true if it attacked.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">describeStage</span><wbr><span class="parameters">(int&nbsp;stageIndex)</span></div>
 <div class="block">Extra facts about one form for the team select guide, e.g. a tank's health.
-Most Pokemon have none; TankPokemon and HealerPokemon override this (polymorphism).</div>
+Most Pokemon have none; TankPokemon overrides this (polymorphism).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stageIndex</code> - index in <a href="#getStages()"><code>getStages()</code></a></dd>
@@ -1115,24 +1105,7 @@ Most Pokemon have none; TankPokemon and HealerPokemon override this (polymorphis
 <h3>getDamage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getDamage</span>()</div>
-<div class="block">Damage of the current form, raised by X Attack and by weather that suits its type.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setWeatherBoost(double)">
-<h3>setWeatherBoost</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setWeatherBoost</span><wbr><span class="parameters">(double&nbsp;boost)</span></div>
-<div class="block">Sets the weather boost for this Pokemon's type (1 = none). The game calls this every frame.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getWeatherBoost()">
-<h3>getWeatherBoost</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getWeatherBoost</span>()</div>
+<div class="block">Damage of the current form, raised by X Attack.</div>
 </div>
 </section>
 </li>

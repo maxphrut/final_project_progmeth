@@ -58,11 +58,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#enum-constant-detail" tabindex="0">Enum Constant Details</a>
 <ol class="toc-list">
-<li><a href="#ATTACKER" tabindex="0">ATTACKER</a></li>
-<li><a href="#SUPPORT" tabindex="0">SUPPORT</a></li>
-<li><a href="#TANK" tabindex="0">TANK</a></li>
-<li><a href="#HEALER" tabindex="0">HEALER</a></li>
-<li><a href="#WEATHER" tabindex="0">WEATHER</a></li>
+<li><a href="#ATTACK" tabindex="0">ATTACK</a></li>
+<li><a href="#DEFENSE" tabindex="0">DEFENSE</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -98,8 +95,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public enum </span><span class="element-name type-name-label">Role</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Role.html" title="enum class in logic.pokemon">Role</a>&gt;</span></div>
 <div class="block">What a Pokemon line is for, shown as a round badge on its card:
-attackers hit hard, supports slow or sleep the balls, tanks stand on the road and block it,
-healers keep the tanks standing, weather controllers change the weather over the whole map.</div>
+attack lines stand on the grass and hit the balls, defense lines stand on the road and stop them.</div>
 </div>
 </section>
 <section class="summary">
@@ -121,25 +117,13 @@ healers keep the tanks standing, weather controllers change the weather over the
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="#ATTACKER" class="member-name-link">ATTACKER</a></code></div>
+<div class="col-first even-row-color"><code><a href="#ATTACK" class="member-name-link">ATTACK</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Deals most of the damage (red sword badge).</div>
+<div class="block">Deals the damage (red sword badge).</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#HEALER" class="member-name-link">HEALER</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Heals the tanks around it every few seconds (pink cross badge).</div>
-</div>
-<div class="col-first even-row-color"><code><a href="#SUPPORT" class="member-name-link">SUPPORT</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Slows, sleeps or weakens the balls (green handshake badge).</div>
-</div>
-<div class="col-first odd-row-color"><code><a href="#TANK" class="member-name-link">TANK</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#DEFENSE" class="member-name-link">DEFENSE</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">Placed on the road: balls must break through it before they can pass (blue armour badge).</div>
-</div>
-<div class="col-first even-row-color"><code><a href="#WEATHER" class="member-name-link">WEATHER</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Changes the weather over the whole map: rain, sun or snow (amber sun-and-cloud badge).</div>
 </div>
 </div>
 </section>
@@ -210,47 +194,20 @@ the order they are declared.</div>
 <h2>Enum Constant Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="ATTACKER">
-<h3>ATTACKER</h3>
+<section class="detail" id="ATTACK">
+<h3>ATTACK</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">ATTACKER</span></div>
-<div class="block">Deals most of the damage (red sword badge).</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">ATTACK</span></div>
+<div class="block">Deals the damage (red sword badge).</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="SUPPORT">
-<h3>SUPPORT</h3>
+<section class="detail" id="DEFENSE">
+<h3>DEFENSE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">SUPPORT</span></div>
-<div class="block">Slows, sleeps or weakens the balls (green handshake badge).</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="TANK">
-<h3>TANK</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">TANK</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">DEFENSE</span></div>
 <div class="block">Placed on the road: balls must break through it before they can pass (blue armour badge).</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="HEALER">
-<h3>HEALER</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">HEALER</span></div>
-<div class="block">Heals the tanks around it every few seconds (pink cross badge).</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="WEATHER">
-<h3>WEATHER</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">WEATHER</span></div>
-<div class="block">Changes the weather over the whole map: rain, sun or snow (amber sun-and-cloud badge).</div>
 </div>
 </section>
 </li>

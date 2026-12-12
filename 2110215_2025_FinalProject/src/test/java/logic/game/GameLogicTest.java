@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class GameLogicTest {
 
     private static final List<PokemonSpecies> TEAM =
-            List.of(PokemonSpecies.CHARMANDER, PokemonSpecies.FROAKIE, PokemonSpecies.CATERPIE);
+            List.of(PokemonSpecies.CHARMANDER, PokemonSpecies.FROAKIE, PokemonSpecies.GIBLE);
     /** Pallet Meadow, tile (2, 6): open grass. */
     private static final double GX = 2 * GameMap.TILE + 24;
     private static final double GY = 6 * GameMap.TILE + 24;

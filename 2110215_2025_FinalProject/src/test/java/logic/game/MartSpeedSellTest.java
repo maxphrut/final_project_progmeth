@@ -18,7 +18,7 @@ class MartSpeedSellTest {
 
     private GameLogic newGame() {
         return new GameLogic(GameMap.PALLET_MEADOW,
-                List.of(PokemonSpecies.CHARMANDER, PokemonSpecies.FROAKIE, PokemonSpecies.CATERPIE));
+                List.of(PokemonSpecies.CHARMANDER, PokemonSpecies.FROAKIE, PokemonSpecies.GIBLE));
     }
 
     @Test

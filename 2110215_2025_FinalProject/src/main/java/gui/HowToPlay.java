@@ -25,7 +25,6 @@ import javafx.scene.text.Text;
 import logic.boss.Legendary;
 import logic.game.Item;
 import logic.pokemon.Role;
-import logic.ultimate.Bird;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,8 +36,8 @@ import java.util.function.Supplier;
  * <ol>
  *   <li>The battle screen: a real screenshot with numbered markers and a legend saying what each part is.</li>
  *   <li>The team select screen, marked up the same way.</li>
- *   <li>Roles and weather, with each role's badge and example Pokemon.</li>
- *   <li>Bosses, the legendary birds, the Poke Mart and the keys.</li>
+ *   <li>The two roles (attack and defense) and all 5 evolution lines.</li>
+ *   <li>Bosses, the Poke Mart and the keys.</li>
  * </ol>
  */
 public class HowToPlay extends VBox {
@@ -67,7 +66,7 @@ public class HowToPlay extends VBox {
         pages.add(this::teamPage);
         pages.add(this::rolesPage);
         pages.add(this::bossesPage);
-        String[] names = {"1  THE BATTLE", "2  PICK YOUR TEAM", "3  ROLES & WEATHER", "4  BOSSES, ITEMS & KEYS"};
+        String[] names = {"1  THE BATTLE", "2  PICK YOUR TEAM", "3  ROLES & LINES", "4  BOSSES, ITEMS & KEYS"};
 
         HBox tabRow = new HBox(6);
         for (int i = 0; i < names.length; i++) {
@@ -136,14 +135,8 @@ public class HowToPlay extends VBox {
                         "Poke Balls walk along it; each that gets through costs HP."),
                 new Callout(132, 334, 98, 86, "YOUR POKEMON",
                         "Click a shop card, then the grass. It hits balls in range."),
-                new Callout(128, 86, 68, 66, "TANK (ON THE ROAD)",
+                new Callout(128, 86, 68, 66, "DEFENSE (ON THE ROAD)",
                         "Stands ON the road and never attacks: balls stop at it."),
-                new Callout(142, 158, 54, 58, "HEALER",
-                        "Heals the tanks near it every 2 s."),
-                new Callout(526, 230, 54, 56, "WEATHER CONTROLLER",
-                        "Torkoal's sun: Fire hits x1.5 (named at the top left)."),
-                new Callout(8, 460, 94, 116, "ULTIMATE GAUGE",
-                        "Fills as you hit. At 100% press R: a move on the whole map."),
                 new Callout(966, 6, 228, 58, "WAVE, COINS & HP",
                         "Coins come ONLY from START. HP 0 = game over."),
                 new Callout(966, 72, 228, 152, "SHOP (1, 2, 3)",
@@ -162,7 +155,7 @@ public class HowToPlay extends VBox {
     private Node teamPage() {
         List<Callout> c = List.of(
                 new Callout(24, 80, 40, 36, "ROLE BADGE",
-                        "What it is for: attacker, tank, healer, support, weather."),
+                        "What it is for: Attack (hits balls) or Defense (blocks the road)."),
                 new Callout(118, 90, 46, 22, "PRICE",
                         "Coins to place one. Gold = more than the usual 40."),
                 new Callout(180, 76, 152, 158, "A POKEMON LINE",
@@ -173,9 +166,7 @@ public class HowToPlay extends VBox {
                         "Order the cards by Pokedex number or by role."),
                 new Callout(912, 50, 264, 70, "YOUR TEAM",
                         "Your 3 picks. Click one again to take it out."),
-                new Callout(912, 122, 264, 52, "LEGENDARY BIRD",
-                        "The bird whose ultimate you bring (see page 4)."),
-                new Callout(912, 200, 264, 84, "MAP",
+                new Callout(912, 130, 264, 84, "MAP",
                         "2 maps: Pallet Meadow (town) and Cinnabar Volcano."),
                 new Callout(912, 472, 264, 44, "START",
                         "Lights up once 3 Pokemon are picked."));
@@ -276,31 +267,36 @@ public class HowToPlay extends VBox {
         return p;
     }
 
-    // ---------- page 3: roles and weather ----------
+    // ---------- page 3: roles and the 5 lines ----------
 
     private Node rolesPage() {
-        VBox roles = new VBox(6, section("ROLES - the badge in the corner of every card"));
-        roleRow(roles, Role.ATTACKER, "charizard", "Charizard", "#f08030", "greninja", "Greninja", "#6890f0");
-        roleRow(roles, Role.TANK, "snorlax", "Snorlax", "#a8a878", "steelix", "Steelix", "#b8b8d0");
-        roleRow(roles, Role.HEALER, "chansey", "Chansey", "#ee99ac", "blissey", "Blissey", "#ee99ac");
-        roleRow(roles, Role.SUPPORT, "metapod", "Metapod", "#a8b820", "butterfree", "Butterfree", "#a8b820");
-        roleRow(roles, Role.WEATHER, "politoed", "Politoed", "#6890f0", "torkoal", "Torkoal", "#f08030");
-        roles.setPrefWidth(640);
+        VBox roles = new VBox(8, section("ROLES - the badge in the corner of every card"));
+        roleRow(roles, Role.ATTACK, "charizard", "Charizard", "#f08030", "garchomp", "Garchomp", "#7038f8");
+        roleRow(roles, Role.DEFENSE, "snorlax", "Snorlax", "#a8a878", "steelix", "Steelix", "#b8b8d0");
+        Label note = small("Take at least one Defense line: it holds the balls still while your attackers "
+                + "finish them. X HP in the Poke Mart heals every defender at once.", TeamSelect.INK);
+        note.setMaxWidth(560);
+        roles.getChildren().add(note);
+        roles.setPrefWidth(600);
 
-        VBox weather = new VBox(8, section("WEATHER - the newest one wins"));
-        weather.getChildren().addAll(
-                weatherCard("RAIN", "#4fa3ff", "politoed", "Politoed",
-                        "Water-type Pokemon hit 1.5x harder."),
-                weatherCard("HARSH SUNLIGHT", "#ffb300", "torkoal", "Torkoal / Mega Charizard Y",
-                        "Fire-type Pokemon hit 1.5x harder."),
-                weatherCard("SNOW", "#81d4fa", "megafroslass", "Mega Froslass",
-                        "Every ball and boss walks at 85% speed."));
-        Label note = small("The weather lasts while its Pokemon is on the field. Sell it and the sky clears "
-                + "(or the other weather comes back).", TeamSelect.INK);
-        note.setMaxWidth(470);
-        weather.getChildren().add(note);
-        HBox page = new HBox(20, roles, weather);
-        return page;
+        VBox lines = new VBox(6, section("THE 5 LINES - pick 3"));
+        for (logic.pokemon.PokemonSpecies sp : logic.pokemon.PokemonSpecies.sorted(true)) {
+            Label head = new Label(sp.getLineName().toUpperCase() + "  -  " + sp.getRole().getLabel().toUpperCase()
+                    + "  -  " + sp.getCost() + " coins");
+            head.setFont(Font.font("Consolas", FontWeight.BOLD, 13));
+            head.setTextFill(Color.web(sp.getRole().getDark()));
+            Label evo = small(sp.getEvolutionLine(), TeamSelect.INK);
+            evo.setMaxWidth(420);
+            Label how = small(sp.getDescription(), TeamSelect.INK);
+            how.setMaxWidth(420);
+            HBox row = new HBox(10, TeamSelect.spriteNode(sp.getCoverSpriteKey(), sp.getCoverForm(), sp.getColor(), 46),
+                    new VBox(0, head, evo, how));
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.setPadding(new Insets(2, 8, 2, 4));
+            row.setStyle("-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6;");
+            lines.getChildren().add(row);
+        }
+        return new HBox(20, roles, lines);
     }
 
     private static void roleRow(VBox list, Role role, String k1, String n1, String c1, String k2, String n2, String c2) {
@@ -320,27 +316,7 @@ public class HowToPlay extends VBox {
         list.getChildren().add(row);
     }
 
-    private static Node weatherCard(String title, String color, String key, String who, String effect) {
-        Label head = new Label(title);
-        head.setFont(Font.font("Consolas", FontWeight.BOLD, 15));
-        head.setTextFill(Color.WHITE);
-        head.setEffect(TeamSelect.shadow("#283050", 1));
-        Label from = small("from " + who, "#ffffff");
-        Label what = new Label(effect);
-        what.setFont(Font.font("Consolas", FontWeight.BOLD, 13));
-        what.setTextFill(Color.web(TeamSelect.DARK));
-        what.setWrapText(true);
-        what.setMaxWidth(300);
-        VBox words = new VBox(2, head, from, what);
-        HBox card = new HBox(12, TeamSelect.spriteNode(key, who, color, 64), words);
-        card.setAlignment(Pos.CENTER_LEFT);
-        card.setPadding(new Insets(6, 12, 6, 8));
-        card.setStyle("-fx-background-color: " + TeamSelect.DARK + ", linear-gradient(to right, " + color
-                + ", derive(" + color + ", 45%)); -fx-background-insets: 0, 2; -fx-background-radius: 8, 6;");
-        return card;
-    }
-
-    // ---------- page 4: bosses, birds, items and keys ----------
+    // ---------- page 4: bosses, items and keys ----------
 
     private Node bossesPage() {
         FlowPane normal = new FlowPane(5, 4);
@@ -368,22 +344,6 @@ public class HowToPlay extends VBox {
             }
         }
 
-        VBox birds = new VBox(4, section("YOUR LEGENDARY BIRD (R)"));
-        for (Bird b : Bird.values()) {
-            var skill = b.create();
-            String[] team = TeamSelect.team(b);
-            String what = switch (b) {
-                case ARTICUNO -> "hits the whole map and slows every ball";
-                case ZAPDOS -> "lightning strips 2 layers off every ball";
-                case MOLTRES -> "fires on the road burn whatever walks in";
-            };
-            Label line = small(skill.getName() + " - " + skill.getMoveName() + ": " + what, TeamSelect.INK);
-            line.setMaxWidth(520);
-            HBox row = new HBox(8, TeamSelect.spriteNode(skill.getSpriteKey(), skill.getName(), team[1], 40), line);
-            row.setAlignment(Pos.CENTER_LEFT);
-            birds.getChildren().add(row);
-        }
-
         VBox mart = new VBox(4, section("POKE MART"));
         for (Item item : Item.values()) {
             Label line = small(item.getDisplayName() + " (" + item.getCost() + " coins) - " + item.getDescription(),
@@ -399,15 +359,15 @@ public class HowToPlay extends VBox {
         keys.setVgap(2);
         String[][] list = {
                 {"1 2 3", "pick a Pokemon from the shop"}, {"E", "evolve the selected one"},
-                {"S", "sell it (70% back)"}, {"R", "use the bird's ultimate"},
-                {"Q / W / H", "X Attack / X Speed / X HP"}, {"F", "speed x1 > x2 > x3"},
+                {"S", "sell it (70% back)"}, {"F", "speed x1 > x2 > x3"},
+                {"Q / W / H", "X Attack / X Speed / X HP"},
                 {"SPACE", "start a wave (+coins) / pause"}, {"M", "sound on / off"},
                 {"ESC", "cancel (or right click)"}};
         for (int i = 0; i < list.length; i++) {
             keys.add(keyCap(list[i][0]), (i % 2) * 2, i / 2);
             keys.add(small(list[i][1], TeamSelect.INK), (i % 2) * 2 + 1, i / 2);
         }
-        VBox right = new VBox(6, birds, mart, section("KEYS"), keys);
+        VBox right = new VBox(6, mart, section("KEYS"), keys);
         HBox page = new HBox(18, bosses, right);
         return page;
     }

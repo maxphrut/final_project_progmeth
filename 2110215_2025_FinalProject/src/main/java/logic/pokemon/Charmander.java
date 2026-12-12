@@ -11,11 +11,10 @@ import java.util.List;
 /**
  * Charmander line: fast single hits up close, then Charizard splits into two Mega forms:
  * Mega Charizard X (Dragon Claw, a fast glowing melee hit) or Mega Charizard Y
- * (Blast Burn, a slower fire explosion that burns every ball around the target; its Drought
- * brings harsh sunlight, so every Fire-type hits harder). From either Mega it can go on to
+ * (Blast Burn, a slower fire explosion that burns every ball around the target). From either Mega it can go on to
  * Gigantamax Charizard (500 coins): G-Max Wildfire burns every ball in range at once.
  */
-public class Charmander extends Pokemon implements WeatherSetter {
+public class Charmander extends Pokemon {
 
     /** How far Blast Burn's explosion reaches around the target. */
     public static final double BLAST_RADIUS = 50;
@@ -29,13 +28,6 @@ public class Charmander extends Pokemon implements WeatherSetter {
                 new Stage("Mega Charizard X", "Dragon Claw", 5, 110, 0.35, 300, 1.7),
                 new Stage("Mega Charizard Y", "Blast Burn", 5, 130, 0.9, 300, 1.7)),
                 new Stage("Gigantamax Charizard", "G-Max Wildfire", 8, 140, 0.6, 500, 28.0));
-    }
-
-    /** Mega Charizard Y's Drought: harsh sunlight while it is on the field. */
-    @Override
-    public logic.game.Weather getWeather() {
-        // the sun stays when a Mega Charizard Y goes on to Gigantamax
-        return "Mega Charizard Y".equals(getBranchName()) ? logic.game.Weather.SUN : null;
     }
 
     @Override

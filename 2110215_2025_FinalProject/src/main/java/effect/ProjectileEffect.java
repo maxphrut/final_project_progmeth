@@ -3,14 +3,14 @@ package effect;
 import javafx.scene.canvas.GraphicsContext;
 
 /**
- * Something thrown at a ball (stays solid in flight instead of fading): a glowing orb (Shadow Ball, Aura Sphere, Bubble),
- * a spinning Water Shuriken, or a Razor Leaf. It flies from the Pokemon to the target
+ * Something thrown at a ball (stays solid in flight instead of fading): a glowing orb (Bubble)
+ * or a spinning Water Shuriken. It flies from the Pokemon to the target
  * with a short fading trail.
  */
 public class ProjectileEffect extends AttackEffect {
 
     /** What the projectile looks like. */
-    public enum Style { ORB, SHURIKEN, LEAF }
+    public enum Style { ORB, SHURIKEN }
 
     private static final int TRAIL = 4;
 
@@ -43,12 +43,11 @@ public class ProjectileEffect extends AttackEffect {
         return lerp(fromY, toY, getProgress());
     }
 
-    /** A whoosh for shuriken, rustling for leaves, a soft hum for orbs. */
+    /** A whoosh for shuriken, a soft hum for orbs. */
     @Override
     public String getSoundKey() {
         return switch (style) {
             case SHURIKEN -> "shuriken";
-            case LEAF -> "leaf";
             default -> "orb";
         };
     }
@@ -70,14 +69,6 @@ public class ProjectileEffect extends AttackEffect {
         switch (style) {
             case SHURIKEN:
                 drawStar(gc, px, py, s, p * 25, alpha);
-                break;
-            case LEAF:
-                gc.translate(px, py);
-                gc.rotate(Math.toDegrees(p * 18));
-                gc.setFill(solid(color, alpha));
-                gc.fillOval(-s / 2, -s / 4, s, s / 2);
-                gc.rotate(-Math.toDegrees(p * 18));
-                gc.translate(-px, -py);
                 break;
             default:
                 gc.setFill(solid(color, alpha * 0.35));

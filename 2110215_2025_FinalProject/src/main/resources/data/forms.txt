@@ -4,30 +4,21 @@ Charmander|quick claw hits on one ball up close
 Charmeleon|faster, harder slashes
 Charizard|burns one ball from further away
 Mega Charizard X|very fast glowing claw on one ball
-Gigantamax Charizard|G-MAX: burns EVERY ball in range (keeps the sun)
-Mega Charizard Y|explodes on the balls near the target; SUN (Fire x1.5)
+Gigantamax Charizard|G-MAX: burns EVERY ball in range
+Mega Charizard Y|explodes on the balls near the target
+Gible|dashes in and bites one ball
+Gabite|harder dragon claws
+Garchomp|Dragon Rush: a big hit that also knocks the balls around it
+Mega Garchomp|Earthquake: hits EVERY ball in range (slow)
+Mega Garchomp Z|Outrage: very fast dragon slashes on up to 3 balls
 Froakie|bubbles at one ball
 Frogadier|throws several shuriken, each at a different ball
 Greninja|more shuriken at once
 Ash-Greninja|5 huge shuriken at 5 balls
 Mega Greninja|a storm of 8 shuriken, one for every ball in range
-Munchlax|TANK on the road: never attacks, just blocks (30 HP)
-Snorlax|TANK: a bigger wall (80 HP)
-Gigantamax Snorlax|G-MAX TANK: a huge wall (200 HP)
-Onix|TANK on the road: never attacks, the sturdiest start (50 HP)
-Steelix|TANK: a steel wall (110 HP)
-Mega Steelix|TANK: the hardest wall to break early (180 HP)
-Caterpie|SUPPORT: String Shot slows a ball
-Metapod|SUPPORT: Bug Bite
-Butterfree|SUPPORT: Sleep Powder - the ball stops on the road for a while
-Gigantamax Butterfree|G-MAX SUPPORT: puts EVERY ball in range to sleep
-Happiny|HEALER: heals tanks near it
-Chansey|HEALER: heals tanks more
-Blissey|HEALER: the strongest healing
-Poliwag|bubbles
-Poliwhirl|Water Gun
-Politoed|WEATHER: brings RAIN - every Water-type hits 1.5x harder
-Snorunt|powder snow
-Froslass|Icy Wind chills its target
-Mega Froslass|WEATHER: brings SNOW - every ball walks a little slower
-Torkoal|WEATHER: SUN from the moment it lands - Fire-types hit 1.5x harder
+Munchlax|DEFENSE on the road: never attacks, just blocks (30 HP)
+Snorlax|DEFENSE: a bigger wall (80 HP)
+Gigantamax Snorlax|G-MAX DEFENSE: a huge wall (200 HP)
+Onix|DEFENSE on the road: never attacks, the sturdiest start (50 HP)
+Steelix|DEFENSE: a steel wall (110 HP)
+Mega Steelix|DEFENSE: the hardest wall to break early (180 HP)

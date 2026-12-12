@@ -290,35 +290,36 @@ class PokemonTest {
     }
 
     @Test
-    void butterfreeSleepPowderStopsABallForAWhile() {
-        Caterpie c = new Caterpie(0, 0);
-        c.evolve();
-        c.evolve();
-        assertEquals("Butterfree", c.getName());
-        Ball b = beastAt(50);
-        assertTrue(c.tryAttack(List.of(b), effects));
-        assertTrue(b.isAsleep());
-        double before = b.getDistanceTravelled();
-        b.update(1.0);
-        assertEquals(before, b.getDistanceTravelled(), 1e-9); // did not move while asleep
-        b.update(Caterpie.SLEEP_TIME);
-        assertFalse(b.isAsleep());
-        b.update(0.5);
-        assertTrue(b.getDistanceTravelled() > before); // walks again after waking up
-        assertSame(PokemonSpecies.CATERPIE, PokemonSpecies.of(c));
-        for (String form : c.getAllFormNames()) {
-            assertNotNull(getClass().getResource("/sprites/" + Pokemon.spriteKeyOf(form) + ".gif"), form);
-        }
-    }
+    void garchompMegaEvolvesIntoEarthquakeOrOutrage() {
+        Gible g = new Gible(0, 0);
+        assertSame(PokemonSpecies.GIBLE, PokemonSpecies.of(g));
+        g.evolve();
+        g.evolve(); // Garchomp
+        assertEquals(List.of("Mega Garchomp", "Mega Garchomp Z"), g.getEvolveOptionNames());
 
-    @Test
-    void bossesOnlyNodOffBriefly() {
-        logic.boss.Boss boss = new logic.boss.Boss(logic.boss.Legendary.MEWTWO, 5,
-                logic.game.GameMap.PALLET_MEADOW.getPath());
-        boss.sleep(3);
-        assertTrue(boss.isAsleep());
-        boss.update(1.01);
-        assertFalse(boss.isAsleep());
+        Gible quake = new Gible(0, 0);
+        quake.evolve();
+        quake.evolve();
+        quake.evolve(0);
+        assertEquals("Earthquake", quake.getStage().move());
+        List<Ball> crowd = List.of(beastAt(20), beastAt(60), beastAt(100), beastAt(400));
+        quake.tryAttack(crowd, effects);
+        assertEquals(3, damaged(crowd)); // every ball in range, none outside it
+
+        effects.clear();
+        Gible outrage = new Gible(0, 0);
+        outrage.evolve();
+        outrage.evolve();
+        outrage.evolve(1);
+        assertEquals("Mega Garchomp Z", outrage.getName());
+        List<Ball> line = List.of(beastAt(10), beastAt(30), beastAt(50), beastAt(70), beastAt(90));
+        outrage.tryAttack(line, effects);
+        assertEquals(Gible.OUTRAGE_TARGETS, damaged(line));
+        for (String form : outrage.getAllFormNames()) {
+            String key = Pokemon.spriteKeyOf(form);
+            assertTrue(getClass().getResource("/sprites/" + key + ".gif") != null
+                    || getClass().getResource("/sprites/" + key + ".png") != null, "missing sprite " + key);
+        }
     }
 
     @Test

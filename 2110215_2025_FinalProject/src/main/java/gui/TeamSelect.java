@@ -40,8 +40,6 @@ import logic.pokemon.Pokemon;
 import logic.pokemon.Role;
 import logic.pokemon.FormGuide;
 import logic.pokemon.PokemonSpecies;
-import logic.ultimate.Bird;
-import logic.ultimate.UltimateSkill;
 import sharedobject.ResourceLoader;
 
 import java.nio.charset.StandardCharsets;
@@ -52,7 +50,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Before the game: pick exactly 3 evolution lines, a legendary bird and one map.
+ * Before the game: pick exactly 3 evolution lines and one map.
  * <p>
  * Styled like the menus of the GBA Pokemon games: a striped navy page, an orange-red header bar,
  * one party-slot card per line (final form standing on a battle platform, name, type badge and
@@ -108,9 +106,6 @@ public class TeamSelect extends HBox {
     private final Label dialog = new Label();
     private Transition typing;
     private GameMap selectedMap = GameMap.PALLET_MEADOW;
-    /** The legendary bird whose ultimate the player brings. */
-    private Bird selectedBird = Bird.ARTICUNO;
-    private final Map<Bird, Circle> birdRings = new EnumMap<>(Bird.class);
     private PokemonSpecies justPicked;
     /** The card grid, refilled when the sort order changes. */
     private final GridPane grid = new GridPane();
@@ -118,10 +113,10 @@ public class TeamSelect extends HBox {
     private boolean sortByRole;
     private PokemonSpecies hovered;
 
-    /** What happens when Start Game is pressed: the 3 Pokemon, the map and the bird. */
+    /** What happens when Start Game is pressed: the 3 Pokemon and the map. */
     @FunctionalInterface
     public interface StartHandler {
-        void start(List<PokemonSpecies> team, GameMap map, Bird bird);
+        void start(List<PokemonSpecies> team, GameMap map);
     }
 
     public TeamSelect(StartHandler onStart, Runnable onBack) {
@@ -189,7 +184,7 @@ public class TeamSelect extends HBox {
             sortByRole = !sortByRole;
             label.run();
             layoutCards();
-            say(sortByRole ? "Sorted by role: Attacker > Tank > Healer > Support > Weather Controller."
+            say(sortByRole ? "Sorted by role: Attack first, then Defense."
                     : "Sorted by Pokedex number.");
         });
         UiFx.pressable(sort);
@@ -248,7 +243,7 @@ public class TeamSelect extends HBox {
 
     private String idleMessage() {
         int left = PokemonSpecies.TEAM_SIZE - chosen.size();
-        return left == 0 ? "Your team is ready! Pick a bird and a map, then press START."
+        return left == 0 ? "Your team is ready! Pick a map, then press START."
                 : "Which Pokemon will you take? Pick " + left + " more. Every one evolves during the game.";
     }
 
@@ -352,20 +347,10 @@ public class TeamSelect extends HBox {
         refresh();
     }
 
-    // ---------- right: team slots, bird, maps, buttons ----------
+    // ---------- right: team slots, maps, buttons ----------
 
     private VBox buildSidePanel(StartHandler onStart, Runnable onBack) {
         slots.setAlignment(Pos.CENTER);
-
-        Label birds = tab("BIRD");
-        birds.setMinWidth(62);
-        birds.setMaxWidth(62);
-        HBox birdRow = new HBox(10);
-        birdRow.setAlignment(Pos.CENTER_LEFT);
-        birdRow.getChildren().add(birds);
-        for (Bird b : Bird.values()) {
-            birdRow.getChildren().add(buildBirdChoice(b));
-        }
 
         // Two map cards per row
         GridPane mapRow = new GridPane();
@@ -387,7 +372,7 @@ public class TeamSelect extends HBox {
         start.setStyle(button("#f88060", "#d03820"));
         start.setOnMouseEntered(e -> scale(start, 1.04));
         start.setOnMouseExited(e -> scale(start, 1.0));
-        start.setOnAction(e -> onStart.start(List.copyOf(chosen), selectedMap, selectedBird));
+        start.setOnAction(e -> onStart.start(List.copyOf(chosen), selectedMap));
         UiFx.pressable(start);
 
         Button back = new Button("BACK");
@@ -402,7 +387,7 @@ public class TeamSelect extends HBox {
 
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
-        VBox side = new VBox(6, tab("YOUR TEAM"), slots, birdRow, tab("MAP"), mapRow, spacer, start, back);
+        VBox side = new VBox(6, tab("YOUR TEAM"), slots, tab("MAP"), mapRow, spacer, start, back);
         side.setPadding(new Insets(13));
         side.setPrefWidth(SIDE_W);
         side.setMinWidth(SIDE_W);
@@ -410,13 +395,8 @@ public class TeamSelect extends HBox {
         return side;
     }
 
-    /** A round window with the bird inside; the chosen one gets a gold ring. Tooltip: its move. */
     /**
-     * Team colours like Pokemon GO: Articuno leads Team Mystic (blue), Zapdos Team Instinct (yellow),
-     * Moltres Team Valor (red). {name, light, dark}.
-     */
-    /**
-     * A round role badge like the bird buttons: a bright disc in the role's colour with a dark edge
+     * A round role badge: a bright disc in the role's colour with a dark edge
      * and the white role icon on top.
      */
     static StackPane roleBadge(Role role, double size) {
@@ -437,44 +417,6 @@ public class TeamSelect extends HBox {
         badge.setMouseTransparent(true);
         Tooltip.install(badge, new Tooltip(role.getLabel()));
         return badge;
-    }
-
-    static String[] team(Bird bird) {
-        return switch (bird) {
-            case ARTICUNO -> new String[] {"Team Mystic", "#4fc3ff", "#0b4fd6"};
-            case ZAPDOS -> new String[] {"Team Instinct", "#fff35a", "#f7a400"};
-            case MOLTRES -> new String[] {"Team Valor", "#ff6a4d", "#c8102e"};
-        };
-    }
-
-    private StackPane buildBirdChoice(Bird bird) {
-        UltimateSkill skill = bird.create();
-        String[] t = team(bird);
-        // a bright team-coloured disc with a light centre, like the team badges in Pokemon GO
-        Circle back = new Circle(22, new RadialGradient(0, 0, 0.4, 0.35, 0.75, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.WHITE), new Stop(0.25, Color.web(t[1])), new Stop(1, Color.web(t[2]))));
-        back.setStrokeWidth(4);
-        birdRings.put(bird, back);
-        Node sprite = spriteNode(skill.getSpriteKey(), skill.getName(), skill.getColor(), 42);
-        // a thin dark outline so the bird stands out on its own team colour
-        sprite.setEffect(new DropShadow(BlurType.ONE_PASS_BOX, Color.web(DARK), 4, 1.0, 0, 0));
-        // darker middle of the badge, so the Pokemon is clearer than the colour around it
-        Circle middle = new Circle(18, Color.web(t[2], 0.8));
-        middle.setMouseTransparent(true);
-        StackPane choice = new StackPane(back, middle, sprite);
-        choice.setStyle("-fx-cursor: hand;");
-        Tooltip.install(choice, new Tooltip(t[0] + ": " + skill.getName() + " - " + skill.getMoveName()
-                + "\n" + skill.getDescription()));
-        choice.setOnMouseEntered(e -> say(t[0].toUpperCase() + " - " + skill.getName().toUpperCase() + " - "
-                + skill.getMoveName() + "\n" + skill.getDescription()));
-        choice.setOnMouseExited(e -> say(idleMessage()));
-        choice.setOnMouseClicked(e -> {
-            selectedBird = bird;
-            UiFx.popIn(choice);
-            refresh();
-        });
-        UiFx.pressable(choice);
-        return choice;
     }
 
     private VBox buildMapCard(GameMap m) {
@@ -508,17 +450,6 @@ public class TeamSelect extends HBox {
             boolean on = e.getKey() == selectedMap;
             e.getValue().setStyle("-fx-background-color: " + DARK + ", " + (on ? GOLD : SLATE) + ", #2f3e52;"
                     + "-fx-background-insets: 0, 2, 5; -fx-background-radius: 8, 7, 4; -fx-cursor: hand;");
-        }
-        for (Map.Entry<Bird, Circle> e : birdRings.entrySet()) {
-            boolean on = e.getKey() == selectedBird;
-            String[] t = team(e.getKey());
-            Circle ring = e.getValue();
-            ring.setStroke(Color.web(on ? "#ffffff" : DARK));
-            ring.setEffect(on ? new DropShadow(16, Color.web(t[1])) : null);
-            // the chosen team stands out: full colour and a bit bigger; the others fade back a little
-            ring.getParent().setOpacity(on ? 1 : 0.85);
-            ring.setScaleX(on ? 1.15 : 1);
-            ring.setScaleY(on ? 1.15 : 1);
         }
         slots.getChildren().clear();
         for (int i = 0; i < PokemonSpecies.TEAM_SIZE; i++) {

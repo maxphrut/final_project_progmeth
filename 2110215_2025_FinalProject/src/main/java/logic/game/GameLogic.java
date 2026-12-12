@@ -5,7 +5,6 @@ import effect.BossBanner;
 import effect.EvolveEffect;
 import effect.CoinText;
 import effect.PopEffect;
-import effect.UltimateBanner;
 import logic.base.Enemy;
 import logic.boss.Boss;
 import logic.base.Entity;
@@ -13,18 +12,11 @@ import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
 import logic.pokemon.TargetMode;
 import logic.pokemon.TankPokemon;
-import logic.pokemon.HealerPokemon;
 import logic.pokemon.Role;
-import logic.pokemon.WeatherSetter;
-import logic.ultimate.Bird;
-import logic.ultimate.UltimateSkill;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
-import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.Set;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -41,8 +33,6 @@ public class GameLogic {
     /** The game is won once this wave is cleared. */
     public static final int FINAL_WAVE = 20;
     public static final double MIN_DISTANCE_BETWEEN_POKEMON = 40;
-    /** Damage the team must deal to fill the ultimate gauge once. */
-    public static final int ULTIMATE_CHARGE = 200;
     /** A ball this far (pixels along the road) behind a tank is pushing against it. */
     public static final double BLOCK_REACH = 26;
     /** A tank must be placed this close to the middle of the road. */
@@ -57,12 +47,6 @@ public class GameLogic {
     private final List<Pokemon> pokemon = new ArrayList<>();
     private final List<Enemy> enemies = new ArrayList<>();
     private final List<AttackEffect> effects = new ArrayList<>();
-    /** Weather over the map, decided by the Weather Controllers on the field. */
-    private Weather weather = Weather.CLEAR;
-    /** The weathers brought last frame, to tell which one just arrived. */
-    private final Set<Weather> weathersBefore = EnumSet.noneOf(Weather.class);
-    /** Type of each Pokemon class, looked up once. */
-    private final Map<Class<?>, String> typeOf = new HashMap<>();
     private int lives = START_LIVES;
     /** Coins the last START paid. */
     private int lastReward;
@@ -72,26 +56,15 @@ public class GameLogic {
     private int speed = 1;
     /** Seconds left on each Poke Mart item (0 = not on). */
     private final Map<Item, Double> itemTime = new EnumMap<>(Item.class);
-    /** The legendary bird's map-wide move and how full its gauge is (damage dealt so far). */
-    private final UltimateSkill ultimate;
-    private double ultimateCharge;
-    /** Fires on the road from Moltres. */
-    private final List<FirePatch> fires = new ArrayList<>();
 
-    /** team = the 3 different species the player picked before the game. */
+    /** A game on map with team = the 3 different species the player picked before the game. */
     public GameLogic(GameMap map, List<PokemonSpecies> team) {
-        this(map, team, Bird.ARTICUNO);
-    }
-
-    /** A game on map with a team of 3 and the legendary bird whose ultimate the player uses. */
-    public GameLogic(GameMap map, List<PokemonSpecies> team, Bird bird) {
         if (team.size() != PokemonSpecies.TEAM_SIZE || new HashSet<>(team).size() != team.size()) {
             throw new IllegalArgumentException("Pick exactly " + PokemonSpecies.TEAM_SIZE + " different Pokemon");
         }
         this.map = map;
         this.team = List.copyOf(team);
         this.waves = new WaveManager(map.getPath());
-        this.ultimate = bird.create();
     }
 
     /** One frame of the game. */
@@ -104,10 +77,8 @@ public class GameLogic {
         }
         double damage = isItemActive(Item.X_ATTACK) ? Item.BOOST : 1;
         double rate = isItemActive(Item.X_SPEED) ? Item.BOOST : 1;
-        updateWeather();
         for (Pokemon p : pokemon) {
             p.setBoosts(damage, rate);
-            p.setWeatherBoost(weather.damageFor(typeOf(p)));
         }
 
         for (Enemy e : waves.update(dt)) {
@@ -118,9 +89,6 @@ public class GameLogic {
             }
         }
 
-        for (Enemy e : enemies) {
-            e.setWeatherSpeed(weather.getEnemySpeed());
-        }
         // Tanks block the road: a ball right behind a standing tank stops and pushes against it.
         blockByTanks(dt);
 
@@ -131,62 +99,14 @@ public class GameLogic {
             e.update(dt);
         }
 
-        // Polymorphism: each Pokemon attacks with its own move.
-        List<Enemy> onMap = new ArrayList<>(enemies);
-        int hpBefore = totalHp(onMap);
+        // Polymorphism: each Pokemon attacks with its own move (tanks override tryAttack and never do).
         for (Pokemon p : pokemon) {
             p.tryAttack(enemies, effects);
         }
 
         effects.forEach(e -> e.update(dt));
         effects.removeIf(AttackEffect::isFinished);
-        // What the team just dealt (moves that hit at once and projectiles that landed) fills the
-        // ultimate gauge. Fires from Moltres come after this so the move cannot recharge itself.
-        chargeUltimate(hpBefore - totalHp(onMap));
-        // Healers keep the tanks standing (polymorphism: only HealerPokemon heal).
-        for (Pokemon p : pokemon) {
-            if (p instanceof HealerPokemon healer) {
-                healer.updateHealing(dt, pokemon, effects);
-            }
-        }
-        for (FirePatch f : fires) {
-            f.update(dt, enemies);
-        }
-        fires.removeIf(FirePatch::isOut);
         removeFinishedEnemies();
-    }
-
-    /**
-     * Works out the weather from the Weather Controllers on the field (interface WeatherSetter).
-     * A weather that was not there last frame takes over (the newest arrival wins, like in the games);
-     * when its Pokemon leaves, another weather still on the field comes back, or the sky clears.
-     */
-    private void updateWeather() {
-        Set<Weather> now = EnumSet.noneOf(Weather.class);
-        for (Pokemon p : pokemon) {
-            if (p instanceof WeatherSetter setter && setter.getWeather() != null) {
-                now.add(setter.getWeather());
-            }
-        }
-        for (Weather w : now) {
-            if (!weathersBefore.contains(w)) {
-                weather = w;
-            }
-        }
-        if (!now.contains(weather)) {
-            weather = now.isEmpty() ? Weather.CLEAR : now.iterator().next();
-        }
-        weathersBefore.clear();
-        weathersBefore.addAll(now);
-    }
-
-    private String typeOf(Pokemon p) {
-        return typeOf.computeIfAbsent(p.getClass(), c -> PokemonSpecies.of(p).getTypeName());
-    }
-
-    /** Current weather over the map. */
-    public Weather getWeather() {
-        return weather;
     }
 
     /**
@@ -220,7 +140,7 @@ public class GameLogic {
      * else on free grass. Two Pokemon can never stand on top of each other.
      */
     public boolean canPlace(PokemonSpecies species, double x, double y) {
-        if (species.getRole() != Role.TANK) {
+        if (species.getRole() != Role.DEFENSE) {
             return canPlaceAt(x, y);
         }
         double margin = GameMap.TILE / 2;
@@ -235,22 +155,6 @@ public class GameLogic {
             }
         }
         return true;
-    }
-
-    private static int totalHp(List<Enemy> list) {
-        int sum = 0;
-        for (Enemy e : list) {
-            sum += e.getHp();
-        }
-        return sum;
-    }
-
-    /**
-     * Takes broken and escaped enemies off the map right now (coins, lives, pop effects) and returns
-     * the balls that came out of the broken ones. Used by ultimates that break many balls at once.
-     */
-    public List<Enemy> resolveBroken() {
-        return removeFinishedEnemies();
     }
 
     private List<Enemy> removeFinishedEnemies() {
@@ -302,7 +206,7 @@ public class GameLogic {
             return false;
         }
         Pokemon p;
-        if (species.getRole() == Role.TANK) {
+        if (species.getRole() == Role.DEFENSE) {
             // stand in the middle of the road
             double along = map.getPath().project(x, y);
             Point spot = map.getPath().pointAt(along);
@@ -352,45 +256,6 @@ public class GameLogic {
         }
         itemTime.put(item, getItemTime(item) + Item.DURATION);
         return true;
-    }
-
-    /** The chosen bird's ultimate move. */
-    public UltimateSkill getUltimate() {
-        return ultimate;
-    }
-
-    /** How full the ultimate gauge is, from 0 to 1. */
-    public double getUltimateFill() {
-        return ultimateCharge / ULTIMATE_CHARGE;
-    }
-
-    public boolean isUltimateReady() {
-        return ultimateCharge >= ULTIMATE_CHARGE;
-    }
-
-    /** Uses the ultimate if the gauge is full (and the game is running); the gauge starts again from 0. */
-    public boolean useUltimate() {
-        if (!isUltimateReady() || isGameOver() || paused) {
-            return false;
-        }
-        ultimateCharge = 0;
-        effects.add(new UltimateBanner(ultimate.getName(), ultimate.getMoveName(), ultimate.getColor()));
-        ultimate.activate(this);
-        return true;
-    }
-
-    /** Fills the gauge by amount points of damage (also used by tests). */
-    public void chargeUltimate(double amount) {
-        ultimateCharge = Math.min(ULTIMATE_CHARGE, ultimateCharge + Math.max(0, amount));
-    }
-
-    /** Starts a fire on the road (Moltres). */
-    public void addFire(FirePatch fire) {
-        fires.add(fire);
-    }
-
-    public List<FirePatch> getFires() {
-        return Collections.unmodifiableList(fires);
     }
 
     /** Seconds left on an item (0 if it is not on). */
@@ -525,7 +390,7 @@ public class GameLogic {
         return Collections.unmodifiableList(enemies);
     }
 
-    /** Adds a picture to show (used by the ultimates). */
+    /** Adds a picture to show. */
     public void addEffect(AttackEffect effect) {
         effects.add(effect);
     }

@@ -60,14 +60,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#enum-constant-detail" tabindex="0">Enum Constant Details</a>
 <ol class="toc-list">
 <li><a href="#CHARMANDER" tabindex="0">CHARMANDER</a></li>
+<li><a href="#GIBLE" tabindex="0">GIBLE</a></li>
 <li><a href="#FROAKIE" tabindex="0">FROAKIE</a></li>
 <li><a href="#MUNCHLAX" tabindex="0">MUNCHLAX</a></li>
 <li><a href="#ONIX" tabindex="0">ONIX</a></li>
-<li><a href="#CATERPIE" tabindex="0">CATERPIE</a></li>
-<li><a href="#HAPPINY" tabindex="0">HAPPINY</a></li>
-<li><a href="#POLIWAG" tabindex="0">POLIWAG</a></li>
-<li><a href="#SNORUNT" tabindex="0">SNORUNT</a></li>
-<li><a href="#TORKOAL" tabindex="0">TORKOAL</a></li>
 </ol>
 </li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
@@ -118,8 +114,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public enum </span><span class="element-name type-name-label">PokemonSpecies</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;</span></div>
-<div class="block">The 9 evolution lines the player picks a team of 3 from ("/" marks a split where the player
-chooses the next form).
+<div class="block">The 5 evolution lines the player picks a team of 3 from ("/" marks a split where the player
+chooses the next form): three attack lines and two defense lines.
 The shop needs a name and a price before a Pokemon exists, so they live here.
 The team select screen shows each line by its best-known final form ("Charizard line").</div>
 </div>
@@ -143,23 +139,15 @@ The team select screen shows each line by its best-known final form ("Charizard 
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="#CATERPIE" class="member-name-link">CATERPIE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#CHARMANDER" class="member-name-link">CHARMANDER</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#CHARMANDER" class="member-name-link">CHARMANDER</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#FROAKIE" class="member-name-link">FROAKIE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#FROAKIE" class="member-name-link">FROAKIE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#GIBLE" class="member-name-link">GIBLE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#HAPPINY" class="member-name-link">HAPPINY</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#MUNCHLAX" class="member-name-link">MUNCHLAX</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#MUNCHLAX" class="member-name-link">MUNCHLAX</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#ONIX" class="member-name-link">ONIX</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#POLIWAG" class="member-name-link">POLIWAG</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#SNORUNT" class="member-name-link">SNORUNT</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#TORKOAL" class="member-name-link">TORKOAL</a></code></div>
+<div class="col-first even-row-color"><code><a href="#ONIX" class="member-name-link">ONIX</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -176,7 +164,7 @@ The team select screen shows each line by its best-known final form ("Charizard 
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Role.html" title="enum class in logic.pokemon">Role</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#ROLE_ORDER" class="member-name-link">ROLE_ORDER</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Role order for "sort by role": attackers, tanks (with their healers), supports, weather.</div>
+<div class="block">Role order for "sort by role": attack lines first, then defense lines.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#TEAM_SIZE" class="member-name-link">TEAM_SIZE</a></code></div>
@@ -245,7 +233,7 @@ The team select screen shows each line by its best-known final form ("Charizard 
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Role.html" title="enum class in logic.pokemon">Role</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRole()" class="member-name-link">getRole</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Attacker, support, tank, healer or weather controller (the badge in the corner of the card).</div>
+<div class="block">Attack or defense (the badge in the corner of the card).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSpriteKey()" class="member-name-link">getSpriteKey</a>()</code></div>
@@ -265,8 +253,8 @@ The team select screen shows each line by its best-known final form ("Charizard 
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sorted(boolean)" class="member-name-link">sorted</a><wbr>(boolean&nbsp;byRole)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Every line in team select order: by Pokedex number, or by role (attacker, tank, healer,
-support, weather controller) and by Pokedex number inside each role.</div>
+<div class="block">Every line in team select order: by Pokedex number, or by role (attack, then defense)
+and by Pokedex number inside each role.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
@@ -308,6 +296,14 @@ the order they are declared.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="GIBLE">
+<h3>GIBLE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">GIBLE</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="FROAKIE">
 <h3>FROAKIE</h3>
 <div class="horizontal-scroll">
@@ -328,46 +324,6 @@ the order they are declared.</div>
 <h3>ONIX</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">ONIX</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="CATERPIE">
-<h3>CATERPIE</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">CATERPIE</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="HAPPINY">
-<h3>HAPPINY</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">HAPPINY</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="POLIWAG">
-<h3>POLIWAG</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">POLIWAG</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="SNORUNT">
-<h3>SNORUNT</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">SNORUNT</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="TORKOAL">
-<h3>TORKOAL</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a></span>&nbsp;<span class="element-name">TORKOAL</span></div>
 </div>
 </section>
 </li>
@@ -400,7 +356,7 @@ the order they are declared.</div>
 <h3>ROLE_ORDER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Role.html" title="enum class in logic.pokemon">Role</a>&gt;</span>&nbsp;<span class="element-name">ROLE_ORDER</span></div>
-<div class="block">Role order for "sort by role": attackers, tanks (with their healers), supports, weather.</div>
+<div class="block">Role order for "sort by role": attack lines first, then defense lines.</div>
 </div>
 </section>
 </li>
@@ -534,8 +490,8 @@ not permitted.)</div>
 <h3>sorted</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PokemonSpecies.html" title="enum class in logic.pokemon">PokemonSpecies</a>&gt;</span>&nbsp;<span class="element-name">sorted</span><wbr><span class="parameters">(boolean&nbsp;byRole)</span></div>
-<div class="block">Every line in team select order: by Pokedex number, or by role (attacker, tank, healer,
-support, weather controller) and by Pokedex number inside each role.</div>
+<div class="block">Every line in team select order: by Pokedex number, or by role (attack, then defense)
+and by Pokedex number inside each role.</div>
 </div>
 </section>
 </li>
@@ -553,7 +509,7 @@ support, weather controller) and by Pokedex number inside each role.</div>
 <h3>getRole</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Role.html" title="enum class in logic.pokemon">Role</a></span>&nbsp;<span class="element-name">getRole</span>()</div>
-<div class="block">Attacker, support, tank, healer or weather controller (the badge in the corner of the card).</div>
+<div class="block">Attack or defense (the badge in the corner of the card).</div>
 </div>
 </section>
 </li>
@@ -562,8 +518,8 @@ support, weather controller) and by Pokedex number inside each role.</div>
 <h3>getCost</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCost</span>()</div>
-<div class="block">Coins to place one. Most lines cost <a href="Pokemon.html#BASE_COST"><code>Pokemon.BASE_COST</code></a>; lines that bring something
-extra from the start (weather, sleep, healing, a big tank) cost more, Munchlax less.</div>
+<div class="block">Coins to place one. Attack lines cost <a href="Pokemon.html#BASE_COST"><code>Pokemon.BASE_COST</code></a> (Garchomp a little more,
+it hits harder early on); Onix costs more for its early health, Munchlax less.</div>
 </div>
 </section>
 </li>

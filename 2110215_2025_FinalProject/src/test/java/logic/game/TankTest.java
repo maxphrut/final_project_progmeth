@@ -7,7 +7,6 @@ import logic.pokemon.Pokemon;
 import logic.pokemon.PokemonSpecies;
 import logic.pokemon.Role;
 import logic.pokemon.TankPokemon;
-import logic.pokemon.HealerPokemon;
 import logic.pokemon.Stage;
 import org.junit.jupiter.api.Test;
 
@@ -27,18 +26,19 @@ class TankTest {
 
     private static GameLogic game() {
         return new GameLogic(GameMap.PALLET_MEADOW,
-                List.of(PokemonSpecies.MUNCHLAX, PokemonSpecies.CHARMANDER, PokemonSpecies.CATERPIE));
+                List.of(PokemonSpecies.MUNCHLAX, PokemonSpecies.CHARMANDER, PokemonSpecies.GIBLE));
     }
 
     @Test
     void everyLineHasARole() {
-        assertEquals(Role.TANK, PokemonSpecies.MUNCHLAX.getRole());
-        assertEquals(Role.TANK, PokemonSpecies.ONIX.getRole());
-        assertEquals(Role.SUPPORT, PokemonSpecies.CATERPIE.getRole());
-        assertEquals(Role.ATTACKER, PokemonSpecies.CHARMANDER.getRole());
+        assertEquals(Role.DEFENSE, PokemonSpecies.MUNCHLAX.getRole());
+        assertEquals(Role.DEFENSE, PokemonSpecies.ONIX.getRole());
+        assertEquals(Role.ATTACK, PokemonSpecies.CHARMANDER.getRole());
+        assertEquals(Role.ATTACK, PokemonSpecies.GIBLE.getRole());
+        assertEquals(Role.ATTACK, PokemonSpecies.FROAKIE.getRole());
         for (PokemonSpecies s : PokemonSpecies.values()) {
             // a line is a tank exactly when its Pokemon class is a TankPokemon
-            assertEquals(s.getRole() == Role.TANK, s.create(0, 0) instanceof TankPokemon, s.name());
+            assertEquals(s.getRole() == Role.DEFENSE, s.create(0, 0) instanceof TankPokemon, s.name());
             assertTrue(getClass().getResource("/icons/" + s.getRole().getIconKey() + ".png") != null);
         }
     }
@@ -111,31 +111,6 @@ class TankTest {
     }
 
     @Test
-    void healersHealTanksInRangeEveryTwoSeconds() {
-        GameLogic g = new GameLogic(GameMap.PALLET_MEADOW,
-                List.of(PokemonSpecies.MUNCHLAX, PokemonSpecies.HAPPINY, PokemonSpecies.CHARMANDER));
-        g.grantCoins(100);
-        assertTrue(g.placePokemon(PokemonSpecies.MUNCHLAX, RX, RY));
-        assertTrue(g.placePokemon(PokemonSpecies.HAPPINY, RX, RY + 1.5 * GameMap.TILE));
-        TankPokemon tank = (TankPokemon) g.getPokemon().get(0);
-        logic.pokemon.HealerPokemon healer = (logic.pokemon.HealerPokemon) g.getPokemon().get(1);
-        tank.takeHit(10);
-        int hurt = tank.getHp();
-        g.update(0.1); // first heal comes at once
-        assertEquals(hurt + healer.getHealAmount(), tank.getHp());
-        g.update(0.5); // not again before two seconds
-        assertEquals(hurt + healer.getHealAmount(), tank.getHp());
-        g.update(HealerPokemon.HEAL_INTERVAL);
-        assertEquals(Math.min(tank.getMaxHp(), hurt + 2 * healer.getHealAmount()), tank.getHp());
-        // a fainted tank cannot be healed (only X HP or time brings it back)
-        tank.takeHit(1000);
-        assertEquals(0, tank.heal(5), 1e-9);
-        for (PokemonSpecies s : PokemonSpecies.values()) {
-            assertEquals(s.getRole() == Role.HEALER, s.create(0, 0) instanceof logic.pokemon.HealerPokemon, s.name());
-        }
-    }
-
-    @Test
     void tanksNeverAttack() {
         GameLogic g = game();
         g.grantCoins(1000);
@@ -152,9 +127,8 @@ class TankTest {
         assertEquals(BallType.POKE.getHp(), poke.getHp());
         assertEquals(0, tank.getDamage());
         assertFalse(tank.tryAttack(List.of(poke), new java.util.ArrayList<>()));
-        assertEquals(0, g.getUltimateFill(), 1e-9); // a tank's blocking fills nothing
         for (PokemonSpecies s : PokemonSpecies.values()) {
-            if (s.getRole() == Role.TANK) {
+            if (s.getRole() == Role.DEFENSE) {
                 for (Stage st : s.create(0, 0).getStages()) {
                     assertEquals(0, st.damage(), st.name());
                 }
